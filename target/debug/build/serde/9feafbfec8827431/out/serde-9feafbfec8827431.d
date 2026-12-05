@@ -1,0 +1,14 @@
+C:\Users\ASUS\.gemini\antigravity\scratch\stratasurge\target\debug\build\serde/9feafbfec8827431\out\serde-9feafbfec8827431.d: C:\Users\ASUS\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\lib.rs C:\Users\ASUS\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\integer128.rs C:\Users\ASUS\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\private\mod.rs C:\Users\ASUS\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\private\de.rs C:\Users\ASUS\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\private\ser.rs C:\Users\ASUS\.gemini\antigravity\scratch\stratasurge\target\debug\build\serde/72bfc3d508d9bca4\out/private.rs
+
+C:\Users\ASUS\.gemini\antigravity\scratch\stratasurge\target\debug\build\serde/9feafbfec8827431\out\libserde-9feafbfec8827431.rlib: C:\Users\ASUS\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\lib.rs C:\Users\ASUS\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\integer128.rs C:\Users\ASUS\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\private\mod.rs C:\Users\ASUS\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\private\de.rs C:\Users\ASUS\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\private\ser.rs C:\Users\ASUS\.gemini\antigravity\scratch\stratasurge\target\debug\build\serde/72bfc3d508d9bca4\out/private.rs
+
+C:\Users\ASUS\.gemini\antigravity\scratch\stratasurge\target\debug\build\serde/9feafbfec8827431\out\libserde-9feafbfec8827431.rmeta: C:\Users\ASUS\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\lib.rs C:\Users\ASUS\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\integer128.rs C:\Users\ASUS\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\private\mod.rs C:\Users\ASUS\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\private\de.rs C:\Users\ASUS\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\private\ser.rs C:\Users\ASUS\.gemini\antigravity\scratch\stratasurge\target\debug\build\serde/72bfc3d508d9bca4\out/private.rs
+
+C:\Users\ASUS\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\lib.rs:
+C:\Users\ASUS\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\integer128.rs:
+C:\Users\ASUS\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\private\mod.rs:
+C:\Users\ASUS\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\private\de.rs:
+C:\Users\ASUS\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\private\ser.rs:
+C:\Users\ASUS\.gemini\antigravity\scratch\stratasurge\target\debug\build\serde/72bfc3d508d9bca4\out/private.rs:
+
+# env-dep:OUT_DIR=C:\\Users\\ASUS\\.gemini\\antigravity\\scratch\\stratasurge\\target\\debug\\build\\serde/72bfc3d508d9bca4\\out
