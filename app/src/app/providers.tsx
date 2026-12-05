@@ -1,0 +1,21 @@
+"use client";
+
+import React, { useMemo } from "react";
+import {
+  ConnectionProvider,
+  WalletProvider,
+} from "@solana/wallet-adapter-react";
+import { WalletModalProvider } from "@solana/wallet-adapter-react-ui";
+import { SOLANA_RPC_URL } from "@/lib/constants";
+
+export function Providers({ children }: { children: React.ReactNode }) {
+  const wallets = useMemo(() => [], []);
+
+  return (
+    <ConnectionProvider endpoint={SOLANA_RPC_URL}>
+      <WalletProvider wallets={wallets} autoConnect>
+        <WalletModalProvider>{children}</WalletModalProvider>
+      </WalletProvider>
+    </ConnectionProvider>
+  );
+}

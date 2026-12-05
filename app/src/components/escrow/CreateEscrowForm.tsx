@@ -1,0 +1,249 @@
+"use client";
+
+import React, { useState } from "react";
+import { useRouter } from "next/navigation";
+import { Shield, ArrowRight } from "lucide-react";
+import {
+  DEMO_PROVIDER_PUBKEY,
+  USDC_INR_RATE,
+  formatInrFromUsdc,
+} from "@/lib/constants";
+import { safePublicKey } from "@/lib/pda";
+import { CreateEscrowInput } from "@/types/escrow";
+import { Button } from "@/components/ui/Button";
+import { Input } from "@/components/ui/Input";
+import { Card } from "@/components/ui/Card";
+
+interface CreateEscrowFormProps {
+  onCreate: (input: CreateEscrowInput) => Promise<{ publicKey: string }>;
+  onChangePreview?: (values: {
+    provider: string;
+    title: string;
+    amountUsdc: number;
+    deadlineDays: number;
+  }) => void;
+}
+
+export function CreateEscrowForm({
+  onCreate,
+  onChangePreview,
+}: CreateEscrowFormProps) {
+  const router = useRouter();
+  const [provider, setProvider] = useState(DEMO_PROVIDER_PUBKEY);
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [currencyMode, setCurrencyMode] = useState<"USDC" | "INR">("USDC");
+  const [rawInputAmount, setRawInputAmount] = useState("1500");
+  const [deadlineDays, setDeadlineDays] = useState("7");
+  const [error, setError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+
+  const numericAmount = Number(rawInputAmount) || 0;
+  const amountUsdc =
+    currencyMode === "USDC" ? numericAmount : numericAmount / USDC_INR_RATE;
+
+  const notifyPreview = (
+    nextProvider: string,
+    nextTitle: string,
+    nextUsdc: number,
+    nextDays: number
+  ) => {
+    onChangePreview?.({
+      provider: nextProvider,
+      title: nextTitle,
+      amountUsdc: nextUsdc,
+      deadlineDays: nextDays,
+    });
+  };
+
+  const handleToggleCurrency = () => {
+    if (currencyMode === "USDC") {
+      setCurrencyMode("INR");
+      setRawInputAmount((amountUsdc * USDC_INR_RATE).toFixed(2));
+    } else {
+      setCurrencyMode("USDC");
+      setRawInputAmount(amountUsdc.toFixed(2));
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+
+    if (!safePublicKey(provider)) {
+      setError("Enter a valid Solana base58 public key for the Provider.");
+      return;
+    }
+    if (!title.trim()) {
+      setError("Enter a milestone title.");
+      return;
+    }
+    if (amountUsdc <= 0) {
+      setError("Escrow amount must be greater than 0 USDC.");
+      return;
+    }
+    const days = Math.max(1, Number(deadlineDays) || 7);
+    const deadlineTimestamp = Math.floor(Date.now() / 1000) + days * 86400;
+
+    setSubmitting(true);
+    try {
+      const created = await onCreate({
+        provider: provider.trim(),
+        title: title.trim(),
+        description:
+          description.trim() ||
+          "Atomic Access-Gate milestone deliverable protected by StrataSurge.",
+        amountUsdc,
+        deadlineTimestamp,
+      });
+      router.push(`/escrow/${created.publicKey}`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to create escrow.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <Card className="p-6">
+      <form onSubmit={handleSubmit} className="space-y-5">
+        <div className="flex items-center justify-between border-b border-[#1E2530] pb-4">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#10B981]/15 text-[#10B981]">
+              <Shield className="h-4 w-4" />
+            </div>
+            <div>
+              <h2 className="text-base font-semibold text-[#F8FAFC]">
+                Milestone Parameters
+              </h2>
+              <p className="text-xs text-[#94A3B8]">
+                Lock USDC into a program-derived vault PDA.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <Input
+          label="Provider Wallet Address (Payee)"
+          value={provider}
+          onChange={(e) => {
+            setProvider(e.target.value);
+            notifyPreview(
+              e.target.value,
+              title,
+              amountUsdc,
+              Number(deadlineDays) || 7
+            );
+          }}
+          placeholder="Solana base58 public key"
+          mono
+          hint="Only this address can submit the encrypted deliverable hash & claim settlement."
+        />
+
+        <Input
+          label="Milestone Title"
+          value={title}
+          onChange={(e) => {
+            setTitle(e.target.value);
+            notifyPreview(
+              provider,
+              e.target.value,
+              amountUsdc,
+              Number(deadlineDays) || 7
+            );
+          }}
+          placeholder="e.g., Smart Contract Security Audit & Formal Verification"
+        />
+
+        <div className="space-y-1.5">
+          <label
+            htmlFor="milestone-desc"
+            className="block text-xs font-medium uppercase tracking-wider text-[#94A3B8]"
+          >
+            Deliverable Acceptance Criteria
+          </label>
+          <textarea
+            id="milestone-desc"
+            rows={3}
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            placeholder="Specify exact deliverables, repository commit, or encrypted artifact format..."
+            className="w-full rounded-lg border border-[#1E2530] bg-[#090B0E] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#64748B] focus:border-[#38BDF8] focus:outline-none focus:ring-1 focus:ring-[#38BDF8]"
+          />
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Input
+            label={`Escrow Amount (${currencyMode})`}
+            type="number"
+            step="0.01"
+            min="0.01"
+            mono
+            value={rawInputAmount}
+            onChange={(e) => {
+              setRawInputAmount(e.target.value);
+              const val = Number(e.target.value) || 0;
+              const nextUsdc =
+                currencyMode === "USDC" ? val : val / USDC_INR_RATE;
+              notifyPreview(
+                provider,
+                title,
+                nextUsdc,
+                Number(deadlineDays) || 7
+              );
+            }}
+            rightAddon={
+              <button
+                type="button"
+                onClick={handleToggleCurrency}
+                className="rounded border border-[#1E2530] bg-[#161B24] px-2 py-1 font-mono text-[11px] font-medium text-[#38BDF8] hover:border-[#38BDF8]/50 cursor-pointer"
+              >
+                {currencyMode === "USDC" ? "Switch INR" : "Switch USDC"}
+              </button>
+            }
+            hint={
+              currencyMode === "USDC"
+                ? `≈ ₹${formatInrFromUsdc(amountUsdc)} INR (Customer pays ₹0 extra fee)`
+                : `≈ ${amountUsdc.toFixed(2)} USDC (Customer pays ₹0 extra fee)`
+            }
+          />
+
+          <Input
+            label="Deadline (Days from Lock)"
+            type="number"
+            min="1"
+            max="365"
+            mono
+            value={deadlineDays}
+            onChange={(e) => {
+              setDeadlineDays(e.target.value);
+              notifyPreview(
+                provider,
+                title,
+                amountUsdc,
+                Number(e.target.value) || 7
+              );
+            }}
+            hint="Auto-refundable to Client if Provider misses deadline."
+          />
+        </div>
+
+        {error && (
+          <div className="rounded-lg border border-[#EF4444]/40 bg-[#EF4444]/10 px-3.5 py-2.5 text-xs text-[#EF4444]">
+            {error}
+          </div>
+        )}
+
+        <Button
+          type="submit"
+          size="lg"
+          loading={submitting}
+          className="w-full"
+        >
+          Lock {amountUsdc.toFixed(2)} USDC in Atomic Vault
+          <ArrowRight className="h-4 w-4" />
+        </Button>
+      </form>
+    </Card>
+  );
+}

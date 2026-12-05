@@ -1,0 +1,188 @@
+{
+  "address": "StrtSrg111111111111111111111111111111111111",
+  "metadata": {
+    "name": "stratasurge",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "StrataSurge Atomic Access-Gate Milestone Escrow & Instant Settlement Protocol"
+  },
+  "instructions": [
+    {
+      "name": "initialize_config",
+      "discriminator": [208, 127, 21, 1, 194, 190, 196, 70],
+      "accounts": [
+        { "name": "authority", "writable": true, "signer": true },
+        { "name": "config", "writable": true },
+        { "name": "system_program" }
+      ],
+      "args": [
+        { "name": "arbitrator", "type": "pubkey" },
+        { "name": "treasury", "type": "pubkey" },
+        { "name": "fee_bps", "type": "u16" }
+      ]
+    },
+    {
+      "name": "update_config",
+      "discriminator": [29, 158, 252, 191, 10, 83, 219, 99],
+      "accounts": [
+        { "name": "authority", "signer": true },
+        { "name": "config", "writable": true }
+      ],
+      "args": [
+        { "name": "new_arbitrator", "type": { "option": "pubkey" } },
+        { "name": "new_treasury", "type": { "option": "pubkey" } },
+        { "name": "new_fee_bps", "type": { "option": "u16" } },
+        { "name": "is_paused", "type": { "option": "bool" } }
+      ]
+    },
+    {
+      "name": "create_escrow",
+      "discriminator": [253, 215, 165, 116, 36, 108, 68, 80],
+      "accounts": [
+        { "name": "client", "writable": true, "signer": true },
+        { "name": "provider" },
+        { "name": "config" },
+        { "name": "mint" },
+        { "name": "client_token_account", "writable": true },
+        { "name": "escrow_state", "writable": true },
+        { "name": "vault", "writable": true },
+        { "name": "token_program" },
+        { "name": "system_program" }
+      ],
+      "args": [
+        { "name": "escrow_id", "type": "u64" },
+        { "name": "amount", "type": "u64" },
+        { "name": "deadline", "type": "i64" }
+      ]
+    },
+    {
+      "name": "submit_deliverable",
+      "discriminator": [44, 192, 101, 204, 18, 99, 44, 211],
+      "accounts": [
+        { "name": "provider", "signer": true },
+        { "name": "escrow_state", "writable": true }
+      ],
+      "args": [
+        { "name": "deliverable_hash", "type": { "array": ["u8", 32] } },
+        { "name": "encrypted_key", "type": { "array": ["u8", 64] } },
+        { "name": "key_len", "type": "u8" }
+      ]
+    },
+    {
+      "name": "approve_and_unlock",
+      "discriminator": [174, 92, 141, 22, 68, 215, 79, 103],
+      "accounts": [
+        { "name": "client", "writable": true, "signer": true },
+        { "name": "config" },
+        { "name": "escrow_state", "writable": true },
+        { "name": "vault", "writable": true },
+        { "name": "provider_token_account", "writable": true },
+        { "name": "treasury_token_account", "writable": true },
+        { "name": "mint" },
+        { "name": "token_program" }
+      ],
+      "args": []
+    },
+    {
+      "name": "cancel_expired_escrow",
+      "discriminator": [132, 66, 202, 114, 15, 224, 90, 12],
+      "accounts": [
+        { "name": "client", "writable": true, "signer": true },
+        { "name": "escrow_state", "writable": true },
+        { "name": "vault", "writable": true },
+        { "name": "client_token_account", "writable": true },
+        { "name": "mint" },
+        { "name": "token_program" }
+      ],
+      "args": []
+    },
+    {
+      "name": "raise_dispute",
+      "discriminator": [155, 198, 28, 72, 124, 14, 200, 11],
+      "accounts": [
+        { "name": "caller", "signer": true },
+        { "name": "escrow_state", "writable": true }
+      ],
+      "args": []
+    },
+    {
+      "name": "resolve_dispute",
+      "discriminator": [231, 6, 202, 6, 96, 103, 12, 230],
+      "accounts": [
+        { "name": "arbitrator", "signer": true },
+        { "name": "config" },
+        { "name": "escrow_state", "writable": true },
+        { "name": "vault", "writable": true },
+        { "name": "provider_token_account", "writable": true },
+        { "name": "client_token_account", "writable": true },
+        { "name": "treasury_token_account", "writable": true },
+        { "name": "mint" },
+        { "name": "token_program" }
+      ],
+      "args": [
+        { "name": "provider_amount", "type": "u64" },
+        { "name": "release_key", "type": "bool" }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "ProtocolConfig",
+      "discriminator": [207, 91, 250, 28, 152, 179, 215, 209]
+    },
+    {
+      "name": "EscrowState",
+      "discriminator": [19, 90, 148, 111, 55, 130, 229, 108]
+    }
+  ],
+  "types": [
+    {
+      "name": "ProtocolConfig",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "authority", "type": "pubkey" },
+          { "name": "arbitrator", "type": "pubkey" },
+          { "name": "treasury", "type": "pubkey" },
+          { "name": "fee_bps", "type": "u16" },
+          { "name": "is_paused", "type": "bool" },
+          { "name": "bump", "type": "u8" }
+        ]
+      }
+    },
+    {
+      "name": "EscrowStatus",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          { "name": "Funded" },
+          { "name": "Submitted" },
+          { "name": "Completed" },
+          { "name": "Cancelled" },
+          { "name": "Disputed" },
+          { "name": "Resolved" }
+        ]
+      }
+    },
+    {
+      "name": "EscrowState",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "escrow_id", "type": "u64" },
+          { "name": "client", "type": "pubkey" },
+          { "name": "provider", "type": "pubkey" },
+          { "name": "mint", "type": "pubkey" },
+          { "name": "amount", "type": "u64" },
+          { "name": "deadline", "type": "i64" },
+          { "name": "status", "type": { "defined": { "name": "EscrowStatus" } } },
+          { "name": "deliverable_hash", "type": { "array": ["u8", 32] } },
+          { "name": "encrypted_key", "type": { "array": ["u8", 64] } },
+          { "name": "key_len", "type": "u8" },
+          { "name": "bump", "type": "u8" },
+          { "name": "vault_bump", "type": "u8" }
+        ]
+      }
+    }
+  ]
+}
