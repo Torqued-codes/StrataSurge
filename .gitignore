@@ -1,1 +1,20 @@
+@"
+# Solana / Anchor / Rust build artifacts
+target/
+.anchor/
+test-ledger/
+**/*.rs.bk
+
+# Node / Next.js dependencies & builds
 node_modules/
+app/node_modules/
+app/.next/
+app/out/
+
+# Environment & OS files
+.env
+.env.*
+!.env.local.example
+.DS_Store
+Thumbs.db
+"@ | Set-Content -Path .gitignore
