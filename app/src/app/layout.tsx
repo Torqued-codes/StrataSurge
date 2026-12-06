@@ -46,7 +46,7 @@ export default function RootLayout({
         <SunsetAtmosphere />
         <Providers>
           <Navbar />
-          <main className="flex-1">{children}</main>
+          <main className="relative z-10 flex-1">{children}</main>
           <Footer />
         </Providers>
       </body>

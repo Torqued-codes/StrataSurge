@@ -70,9 +70,12 @@
   }
 }
 
-html,
-body {
+html {
   background-color: var(--ss-bg);
+}
+
+body {
+  background-color: transparent;
   color: var(--ss-text-primary);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -110,6 +113,48 @@ h4 {
 .ss-card-shadow-interactive:hover {
   box-shadow: 0 18px 35px -8px rgba(15, 23, 42, 0.18),
     0 8px 16px -4px rgba(15, 23, 42, 0.1);
+}
+
+/* Lightweight CSS 3D Geometric Vault Elements (Ocean Breeze inner pages) */
+@keyframes ss-orbit-cube {
+  0% {
+    transform: rotateX(-22deg) rotateY(0deg) rotateZ(8deg);
+  }
+  100% {
+    transform: rotateX(-22deg) rotateY(360deg) rotateZ(8deg);
+  }
+}
+
+@keyframes ss-orbit-ring {
+  0% {
+    transform: rotateX(64deg) rotateY(-18deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(64deg) rotateY(-18deg) rotateZ(360deg);
+  }
+}
+
+.ss-3d-scene {
+  perspective: 900px;
+}
+
+.ss-3d-cube {
+  transform-style: preserve-3d;
+  animation: ss-orbit-cube 28s linear infinite;
+  will-change: transform;
+}
+
+.ss-3d-ring {
+  transform-style: preserve-3d;
+  animation: ss-orbit-ring 34s linear infinite reverse;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-3d-cube,
+  .ss-3d-ring {
+    animation: none;
+  }
 }
 
 /* Solana Wallet Adapter theme-adaptive overrides */

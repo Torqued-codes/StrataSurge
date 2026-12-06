@@ -857,20 +857,40 @@
     top: 12vh;
   }
 
+  .top-\[14\%\] {
+    top: 14%;
+  }
+
   .right-2\.5 {
     right: calc(var(--spacing) * 2.5);
+  }
+
+  .right-\[4\%\] {
+    right: 4%;
   }
 
   .bottom-0 {
     bottom: 0;
   }
 
+  .bottom-\[10\%\] {
+    bottom: 10%;
+  }
+
+  .-left-8 {
+    left: calc(var(--spacing) * -8);
+  }
+
   .left-1\/2 {
     left: 50%;
   }
 
-  .-z-10 {
-    z-index: calc(10 * -1);
+  .z-0 {
+    z-index: 0;
+  }
+
+  .z-10 {
+    z-index: 10;
   }
 
   .z-40 {
@@ -879,6 +899,14 @@
 
   .z-50 {
     z-index: 50;
+  }
+
+  .z-\[1\] {
+    z-index: 1;
+  }
+
+  .z-\[2\] {
+    z-index: 2;
   }
 
   .mx-auto {
@@ -988,8 +1016,28 @@
     height: calc(var(--spacing) * 11);
   }
 
+  .h-12 {
+    height: calc(var(--spacing) * 12);
+  }
+
   .h-16 {
     height: calc(var(--spacing) * 16);
+  }
+
+  .h-24 {
+    height: calc(var(--spacing) * 24);
+  }
+
+  .h-28 {
+    height: calc(var(--spacing) * 28);
+  }
+
+  .h-40 {
+    height: calc(var(--spacing) * 40);
+  }
+
+  .h-44 {
+    height: calc(var(--spacing) * 44);
   }
 
   .h-56 {
@@ -1042,6 +1090,26 @@
 
   .w-10 {
     width: calc(var(--spacing) * 10);
+  }
+
+  .w-12 {
+    width: calc(var(--spacing) * 12);
+  }
+
+  .w-24 {
+    width: calc(var(--spacing) * 24);
+  }
+
+  .w-28 {
+    width: calc(var(--spacing) * 28);
+  }
+
+  .w-40 {
+    width: calc(var(--spacing) * 40);
+  }
+
+  .w-44 {
+    width: calc(var(--spacing) * 44);
   }
 
   .w-56 {
@@ -1103,6 +1171,10 @@
   .-translate-x-1\/2 {
     --tw-translate-x: calc(calc(1 / 2 * 100%) * -1);
     translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+
+  .rotate-45 {
+    rotate: 45deg;
   }
 
   .transform {
@@ -1385,6 +1457,12 @@
     border-color: #7fe7d6;
   }
 
+  .border-\[\#7FE7D6\]\/50 {
+    border-color: rgba(127, 231, 214, .5);
+    border-color: color(display-p3 .598177 .896052 .83994 / .5);
+    border-color: lab(85.0398% -34.7574 -1.63046 / .5);
+  }
+
   .border-\[\#7FE7D6\]\/80 {
     border-color: rgba(127, 231, 214, .8);
     border-color: color(display-p3 .598177 .896052 .83994 / .8);
@@ -1483,6 +1561,18 @@
     background-color: rgba(59, 167, 242, .2);
     background-color: color(display-p3 .356797 .646119 .924709 / .2);
     background-color: lab(65.0088% -12.2908 -47.1214 / .2);
+  }
+
+  .bg-\[\#7FE7D6\]\/10 {
+    background-color: rgba(127, 231, 214, .1);
+    background-color: color(display-p3 .598177 .896052 .83994 / .1);
+    background-color: lab(85.0398% -34.7574 -1.6305 / .1);
+  }
+
+  .bg-\[\#7FE7D6\]\/15 {
+    background-color: rgba(127, 231, 214, .15);
+    background-color: color(display-p3 .598177 .896052 .83994 / .15);
+    background-color: lab(85.0398% -34.7574 -1.63046 / .15);
   }
 
   .bg-\[\#7FE7D6\]\/20 {
@@ -1898,6 +1988,14 @@
     opacity: .35;
   }
 
+  .opacity-70 {
+    opacity: .7;
+  }
+
+  .opacity-75 {
+    opacity: .75;
+  }
+
   .shadow-2xl {
     --tw-shadow: 0 25px 50px -12px var(--tw-shadow-color, rgba(0, 0, 0, .25));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -2144,6 +2242,10 @@
   }
 
   @media (min-width: 40rem) {
+    .sm\:block {
+      display: block;
+    }
+
     .sm\:inline-block {
       display: inline-block;
     }
@@ -2204,6 +2306,10 @@
   }
 
   @media (min-width: 48rem) {
+    .md\:block {
+      display: block;
+    }
+
     .md\:flex {
       display: flex;
     }
@@ -2297,11 +2403,15 @@
   }
 }
 
-html, body {
+html {
   background-color: var(--ss-bg);
+}
+
+body {
   color: var(--ss-text-primary);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  background-color: rgba(0, 0, 0, 0);
 }
 
 h1, h2, h3, h4 {
@@ -2325,6 +2435,48 @@ h1, h2, h3, h4 {
 
 .ss-card-shadow-interactive:hover {
   box-shadow: 0 18px 35px -8px rgba(15, 23, 42, .18), 0 8px 16px -4px rgba(15, 23, 42, .1);
+}
+
+@keyframes ss-orbit-cube {
+  0% {
+    transform: rotateX(-22deg)rotateY(0)rotateZ(8deg);
+  }
+
+  100% {
+    transform: rotateX(-22deg)rotateY(360deg)rotateZ(8deg);
+  }
+}
+
+@keyframes ss-orbit-ring {
+  0% {
+    transform: rotateX(64deg)rotateY(-18deg)rotateZ(0);
+  }
+
+  100% {
+    transform: rotateX(64deg)rotateY(-18deg)rotateZ(360deg);
+  }
+}
+
+.ss-3d-scene {
+  perspective: 900px;
+}
+
+.ss-3d-cube {
+  transform-style: preserve-3d;
+  will-change: transform;
+  animation: 28s linear infinite ss-orbit-cube;
+}
+
+.ss-3d-ring {
+  transform-style: preserve-3d;
+  will-change: transform;
+  animation: 34s linear infinite reverse ss-orbit-ring;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-3d-cube, .ss-3d-ring {
+    animation: none;
+  }
 }
 
 .wallet-adapter-button-trigger {

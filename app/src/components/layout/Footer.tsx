@@ -6,7 +6,7 @@ import { shortenAddress } from "@/lib/constants";
 export function Footer() {
   return (
     <footer
-      className="border-t backdrop-blur-md"
+      className="relative z-10 border-t backdrop-blur-md"
       style={{
         borderColor: "var(--ss-border)",
         backgroundColor: "var(--ss-nav-bg)",

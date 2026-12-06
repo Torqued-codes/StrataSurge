@@ -57,7 +57,7 @@ function applyOceanBreezeVariables() {
   root.style.setProperty("--ss-accent-violet", "#0B3D91");
   root.style.setProperty("--ss-btn-primary-bg", "#0B3D91");
   root.style.setProperty("--ss-btn-primary-text", "#FFFFFF");
-  root.style.setProperty("--ss-grid-color", "rgba(11, 61, 145, 0.075)");
+  root.style.setProperty("--ss-grid-color", "rgba(11, 61, 145, 0.09)");
 }
 
 function applySunsetVariables(p: number) {
@@ -139,7 +139,7 @@ function applySunsetVariables(p: number) {
       ? lerp(0.75, 0.85, (p - 0.35) / 0.4)
       : lerp(0.85, 0.35, (p - 0.75) / 0.25);
 
-  const gridLineOpacity = lerp(0.06, 0.045, p);
+  const gridLineOpacity = lerp(0.1, 0.08, p);
   const gridLineColor =
     surfaceT < 0.5
       ? `rgba(124, 58, 237, ${gridLineOpacity.toFixed(3)})`
