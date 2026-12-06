@@ -658,46 +658,46 @@ var __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$s
 ;
 const statusStyles = {
     Funded: {
-        bg: "bg-[#38BDF8]/10",
-        text: "text-[#38BDF8]",
-        dot: "bg-[#38BDF8]",
-        border: "border-[#38BDF8]/30"
+        bg: "bg-[#3BA7F2]/15",
+        text: "text-[#0B3D91]",
+        dot: "bg-[#3BA7F2]",
+        border: "border-[#3BA7F2]/40"
     },
     Submitted: {
-        bg: "bg-[#38BDF8]/15",
-        text: "text-[#7DD3FC]",
-        dot: "bg-[#38BDF8] animate-pulse",
-        border: "border-[#38BDF8]/40"
+        bg: "bg-[#3BA7F2]/20",
+        text: "text-[#0B3D91]",
+        dot: "bg-[#3BA7F2] animate-pulse",
+        border: "border-[#3BA7F2]/50"
     },
     Completed: {
-        bg: "bg-[#10B981]/15",
-        text: "text-[#10B981]",
-        dot: "bg-[#10B981]",
-        border: "border-[#10B981]/40"
+        bg: "bg-[#7FE7D6]/45",
+        text: "text-[#0B3D91]",
+        dot: "bg-[#0B3D91]",
+        border: "border-[#7FE7D6]"
     },
     Cancelled: {
-        bg: "bg-[#64748B]/15",
-        text: "text-[#94A3B8]",
-        dot: "bg-[#64748B]",
-        border: "border-[#64748B]/30"
+        bg: "bg-[#0B3D91]/5",
+        text: "text-[#476C9B]",
+        dot: "bg-[#476C9B]",
+        border: "border-[#0B3D91]/20"
     },
     Disputed: {
         bg: "bg-[#F59E0B]/15",
-        text: "text-[#F59E0B]",
+        text: "text-[#92400E]",
         dot: "bg-[#F59E0B] animate-pulse",
-        border: "border-[#F59E0B]/40"
+        border: "border-[#F59E0B]/45"
     },
     Resolved: {
-        bg: "bg-[#10B981]/10",
-        text: "text-[#34D399]",
-        dot: "bg-[#10B981]",
-        border: "border-[#10B981]/30"
+        bg: "bg-[#7FE7D6]/35",
+        text: "text-[#0B3D91]",
+        dot: "bg-[#0B3D91]",
+        border: "border-[#7FE7D6]/80"
     }
 };
 function StatusBadge({ status }) {
     const s = statusStyles[status];
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-        className: `inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium uppercase tracking-wider ${s.bg} ${s.text} ${s.border}`,
+        className: `inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider ${s.bg} ${s.text} ${s.border}`,
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                 className: `h-1.5 w-1.5 rounded-full ${s.dot}`
@@ -749,7 +749,7 @@ function EscrowCard({ escrow, activeWallet }) {
         className: "block group",
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$components$2f$ui$2f$Card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Card"], {
             interactive: true,
-            className: "flex h-full flex-col justify-between p-5",
+            className: "flex h-full flex-col justify-between p-5 hover:shadow-md hover:shadow-[#3BA7F2]/10",
             children: [
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                     children: [
@@ -760,75 +760,75 @@ function EscrowCard({ escrow, activeWallet }) {
                                     className: "flex items-center gap-2",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                            className: "font-mono text-xs text-[#64748B] tabular-nums",
+                                            className: "font-mono text-xs text-[#476C9B] tabular-nums",
                                             children: [
                                                 "#",
                                                 escrow.escrowId
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/components/escrow/EscrowCard.tsx",
-                                            lineNumber: 34,
+                                            lineNumber: 37,
                                             columnNumber: 15
                                         }, this),
                                         isClient && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                            className: "rounded bg-[#1E2530] px-1.5 py-0.5 font-mono text-[10px] uppercase text-[#94A3B8]",
+                                            className: "rounded bg-[#E8F6FF] border border-[#3BA7F2]/30 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-[#0B3D91]",
                                             children: "Client"
                                         }, void 0, false, {
                                             fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/components/escrow/EscrowCard.tsx",
-                                            lineNumber: 38,
+                                            lineNumber: 41,
                                             columnNumber: 17
                                         }, this),
                                         isProvider && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                            className: "rounded bg-[#38BDF8]/10 px-1.5 py-0.5 font-mono text-[10px] uppercase text-[#38BDF8]",
+                                            className: "rounded bg-[#7FE7D6]/40 border border-[#7FE7D6] px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-[#0B3D91]",
                                             children: "Provider"
                                         }, void 0, false, {
                                             fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/components/escrow/EscrowCard.tsx",
-                                            lineNumber: 43,
+                                            lineNumber: 46,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/components/escrow/EscrowCard.tsx",
-                                    lineNumber: 33,
+                                    lineNumber: 36,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$components$2f$escrow$2f$StatusBadge$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["StatusBadge"], {
                                     status: escrow.status
                                 }, void 0, false, {
                                     fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/components/escrow/EscrowCard.tsx",
-                                    lineNumber: 48,
+                                    lineNumber: 51,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/components/escrow/EscrowCard.tsx",
-                            lineNumber: 32,
+                            lineNumber: 35,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                            className: "mt-3 line-clamp-1 text-base font-semibold text-[#F8FAFC] group-hover:text-[#10B981] transition-colors",
+                            className: "mt-3 line-clamp-1 text-base font-semibold text-[#0B3D91] group-hover:text-[#3BA7F2] transition-colors",
                             children: escrow.title
                         }, void 0, false, {
                             fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/components/escrow/EscrowCard.tsx",
-                            lineNumber: 51,
+                            lineNumber: 54,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                            className: "mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#94A3B8]",
+                            className: "mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#1E4E8C]",
                             children: escrow.description
                         }, void 0, false, {
                             fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/components/escrow/EscrowCard.tsx",
-                            lineNumber: 54,
+                            lineNumber: 57,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/components/escrow/EscrowCard.tsx",
-                    lineNumber: 31,
+                    lineNumber: 34,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "mt-5 space-y-3 border-t border-[#1E2530] pt-4",
+                    className: "mt-5 space-y-3 border-t border-[#3BA7F2]/20 pt-4",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "flex items-baseline justify-between",
@@ -836,79 +836,79 @@ function EscrowCard({ escrow, activeWallet }) {
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "font-mono text-lg font-bold text-[#F8FAFC] tabular-nums",
+                                            className: "font-mono text-lg font-bold text-[#0B3D91] tabular-nums",
                                             children: [
                                                 (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["formatUsdc"])(escrow.amount),
                                                 " ",
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "text-xs font-medium text-[#94A3B8]",
+                                                    className: "text-xs font-medium text-[#476C9B]",
                                                     children: "USDC"
                                                 }, void 0, false, {
                                                     fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/components/escrow/EscrowCard.tsx",
-                                                    lineNumber: 64,
+                                                    lineNumber: 67,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/components/escrow/EscrowCard.tsx",
-                                            lineNumber: 62,
+                                            lineNumber: 65,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "font-mono text-xs text-[#64748B] tabular-nums",
+                                            className: "font-mono text-xs text-[#476C9B] tabular-nums",
                                             children: [
                                                 "≈ ₹",
                                                 (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["formatInrFromRaw"])(escrow.amount)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/components/escrow/EscrowCard.tsx",
-                                            lineNumber: 66,
+                                            lineNumber: 69,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/components/escrow/EscrowCard.tsx",
-                                    lineNumber: 61,
+                                    lineNumber: 64,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "flex items-center gap-1.5 text-xs text-[#94A3B8]",
+                                    className: "flex items-center gap-1.5 rounded-md bg-[#E8F6FF] px-2 py-1 text-xs text-[#0B3D91]",
                                     children: [
                                         isUnlocked ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$lock$2d$open$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Unlock$3e$__["Unlock"], {
-                                            className: "h-3.5 w-3.5 text-[#10B981]"
+                                            className: "h-3.5 w-3.5 text-[#0B3D91]"
                                         }, void 0, false, {
                                             fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/components/escrow/EscrowCard.tsx",
-                                            lineNumber: 72,
+                                            lineNumber: 75,
                                             columnNumber: 17
                                         }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$lock$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Lock$3e$__["Lock"], {
-                                            className: "h-3.5 w-3.5 text-[#64748B]"
+                                            className: "h-3.5 w-3.5 text-[#3BA7F2]"
                                         }, void 0, false, {
                                             fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/components/escrow/EscrowCard.tsx",
-                                            lineNumber: 74,
+                                            lineNumber: 77,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                            className: "font-mono text-[11px]",
+                                            className: "font-mono text-[11px] font-medium",
                                             children: isUnlocked ? "Key Unlocked" : "Gate Locked"
                                         }, void 0, false, {
                                             fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/components/escrow/EscrowCard.tsx",
-                                            lineNumber: 76,
+                                            lineNumber: 79,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/components/escrow/EscrowCard.tsx",
-                                    lineNumber: 70,
+                                    lineNumber: 73,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/components/escrow/EscrowCard.tsx",
-                            lineNumber: 60,
+                            lineNumber: 63,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "flex items-center justify-between text-[11px] text-[#64748B]",
+                            className: "flex items-center justify-between text-[11px] text-[#476C9B]",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                     className: "font-mono",
@@ -918,53 +918,53 @@ function EscrowCard({ escrow, activeWallet }) {
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/components/escrow/EscrowCard.tsx",
-                                    lineNumber: 83,
+                                    lineNumber: 86,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                     className: "flex items-center gap-1 font-mono tabular-nums",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$clock$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Clock$3e$__["Clock"], {
-                                            className: "h-3 w-3"
+                                            className: "h-3 w-3 text-[#3BA7F2]"
                                         }, void 0, false, {
                                             fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/components/escrow/EscrowCard.tsx",
-                                            lineNumber: 87,
+                                            lineNumber: 90,
                                             columnNumber: 15
                                         }, this),
                                         secondsLeft > 0 ? `${daysLeft}d left` : "Expired"
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/components/escrow/EscrowCard.tsx",
-                                    lineNumber: 86,
+                                    lineNumber: 89,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/components/escrow/EscrowCard.tsx",
-                            lineNumber: 82,
+                            lineNumber: 85,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "flex items-center justify-end text-xs font-medium text-[#38BDF8] opacity-80 group-hover:opacity-100",
+                            className: "flex items-center justify-end text-xs font-semibold text-[#0B3D91] group-hover:text-[#3BA7F2]",
                             children: [
                                 "Inspect Vault",
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$up$2d$right$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowUpRight$3e$__["ArrowUpRight"], {
                                     className: "ml-1 h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                                 }, void 0, false, {
                                     fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/components/escrow/EscrowCard.tsx",
-                                    lineNumber: 94,
+                                    lineNumber: 97,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/components/escrow/EscrowCard.tsx",
-                            lineNumber: 92,
+                            lineNumber: 95,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/components/escrow/EscrowCard.tsx",
-                    lineNumber: 59,
+                    lineNumber: 62,
                     columnNumber: 9
                 }, this)
             ]
@@ -1047,25 +1047,25 @@ function DashboardPage() {
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
-                                className: "text-2xl font-bold tracking-tight text-[#F8FAFC]",
+                                className: "text-2xl font-bold tracking-tight text-[#0B3D91]",
                                 children: "Escrow Command Dashboard"
                             }, void 0, false, {
                                 fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                                lineNumber: 61,
+                                lineNumber: 69,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                className: "mt-1 text-sm text-[#94A3B8]",
+                                className: "mt-1 text-sm text-[#1E4E8C]",
                                 children: "Monitor locked USDC vaults, encrypted deliverables, and atomic settlements."
                             }, void 0, false, {
                                 fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                                lineNumber: 64,
+                                lineNumber: 72,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                        lineNumber: 60,
+                        lineNumber: 68,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1080,14 +1080,14 @@ function DashboardPage() {
                                         className: "h-3.5 w-3.5"
                                     }, void 0, false, {
                                         fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                                        lineNumber: 72,
+                                        lineNumber: 80,
                                         columnNumber: 13
                                     }, this),
                                     "Reset Demo State"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                                lineNumber: 71,
+                                lineNumber: 79,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
@@ -1099,68 +1099,69 @@ function DashboardPage() {
                                             className: "h-4 w-4"
                                         }, void 0, false, {
                                             fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                                            lineNumber: 77,
+                                            lineNumber: 85,
                                             columnNumber: 15
                                         }, this),
                                         "New Escrow"
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                                    lineNumber: 76,
+                                    lineNumber: 84,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                                lineNumber: 75,
+                                lineNumber: 83,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                        lineNumber: 70,
+                        lineNumber: 78,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                lineNumber: 59,
+                lineNumber: 67,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "grid gap-4 sm:grid-cols-2 lg:grid-cols-4",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$components$2f$ui$2f$Card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Card"], {
-                        className: "p-5",
+                        elevated: true,
+                        className: "p-5 border-t-2 border-t-[#0B3D91]",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "text-xs font-medium uppercase tracking-wider text-[#64748B]",
+                                className: "text-xs font-semibold uppercase tracking-wider text-[#476C9B]",
                                 children: "Total Locked Liquidity"
                             }, void 0, false, {
                                 fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                                lineNumber: 87,
+                                lineNumber: 95,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "mt-2 font-mono text-2xl font-bold text-[#F8FAFC] tabular-nums",
+                                className: "mt-2 font-mono text-2xl font-bold text-[#0B3D91] tabular-nums",
                                 children: [
                                     (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["formatUsdc"])(metrics.lockedRaw),
                                     " ",
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                        className: "text-xs font-medium text-[#94A3B8]",
+                                        className: "text-xs font-medium text-[#476C9B]",
                                         children: "USDC"
                                     }, void 0, false, {
                                         fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                                        lineNumber: 92,
+                                        lineNumber: 100,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                                lineNumber: 90,
+                                lineNumber: 98,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "mt-1 font-mono text-xs text-[#10B981] tabular-nums",
+                                className: "mt-1 font-mono text-xs font-semibold text-[#3BA7F2] tabular-nums",
                                 children: [
                                     "≈ ₹",
                                     (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["formatInrFromRaw"])(metrics.lockedRaw),
@@ -1168,134 +1169,137 @@ function DashboardPage() {
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                                lineNumber: 94,
+                                lineNumber: 102,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                        lineNumber: 86,
+                        lineNumber: 94,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$components$2f$ui$2f$Card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Card"], {
-                        className: "p-5",
+                        elevated: true,
+                        className: "p-5 border-t-2 border-t-[#3BA7F2]",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "text-xs font-medium uppercase tracking-wider text-[#64748B]",
+                                className: "text-xs font-semibold uppercase tracking-wider text-[#476C9B]",
                                 children: "Active Escrows"
                             }, void 0, false, {
                                 fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                                lineNumber: 100,
+                                lineNumber: 108,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "mt-2 font-mono text-2xl font-bold text-[#38BDF8] tabular-nums",
+                                className: "mt-2 font-mono text-2xl font-bold text-[#3BA7F2] tabular-nums",
                                 children: metrics.activeCount
                             }, void 0, false, {
                                 fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                                lineNumber: 103,
+                                lineNumber: 111,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "mt-1 text-xs text-[#94A3B8]",
+                                className: "mt-1 text-xs text-[#1E4E8C]",
                                 children: "Protected by Vault PDAs"
                             }, void 0, false, {
                                 fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                                lineNumber: 106,
+                                lineNumber: 114,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                        lineNumber: 99,
+                        lineNumber: 107,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$components$2f$ui$2f$Card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Card"], {
-                        className: "p-5",
+                        elevated: true,
+                        className: "p-5 border-t-2 border-t-[#7FE7D6]",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "text-xs font-medium uppercase tracking-wider text-[#64748B]",
+                                className: "text-xs font-semibold uppercase tracking-wider text-[#476C9B]",
                                 children: "Completed Settlements"
                             }, void 0, false, {
                                 fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                                lineNumber: 112,
+                                lineNumber: 120,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "mt-2 font-mono text-2xl font-bold text-[#10B981] tabular-nums",
+                                className: "mt-2 font-mono text-2xl font-bold text-[#0B3D91] tabular-nums",
                                 children: metrics.completedCount
                             }, void 0, false, {
                                 fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                                lineNumber: 115,
+                                lineNumber: 123,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "mt-1 text-xs text-[#94A3B8]",
+                                className: "mt-1 text-xs text-[#1E4E8C]",
                                 children: "Atomic key + payout verified"
                             }, void 0, false, {
                                 fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                                lineNumber: 118,
+                                lineNumber: 126,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                        lineNumber: 111,
+                        lineNumber: 119,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$components$2f$ui$2f$Card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Card"], {
-                        className: "p-5",
+                        elevated: true,
+                        className: "p-5 border-t-2 border-t-[#3BA7F2]",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "text-xs font-medium uppercase tracking-wider text-[#64748B]",
+                                className: "text-xs font-semibold uppercase tracking-wider text-[#476C9B]",
                                 children: "Avg Settlement Finality"
                             }, void 0, false, {
                                 fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                                lineNumber: 124,
+                                lineNumber: 132,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "mt-2 flex items-center gap-2 font-mono text-2xl font-bold text-[#F8FAFC] tabular-nums",
+                                className: "mt-2 flex items-center gap-2 font-mono text-2xl font-bold text-[#0B3D91] tabular-nums",
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$zap$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Zap$3e$__["Zap"], {
-                                        className: "h-5 w-5 text-[#10B981]"
+                                        className: "h-5 w-5 text-[#3BA7F2]"
                                     }, void 0, false, {
                                         fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                                        lineNumber: 128,
+                                        lineNumber: 136,
                                         columnNumber: 13
                                     }, this),
                                     "<400ms"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                                lineNumber: 127,
+                                lineNumber: 135,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "mt-1 text-xs text-[#94A3B8]",
+                                className: "mt-1 text-xs text-[#1E4E8C]",
                                 children: "Single-block Solana execution"
                             }, void 0, false, {
                                 fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                                lineNumber: 131,
+                                lineNumber: 139,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                        lineNumber: 123,
+                        lineNumber: 131,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                lineNumber: 85,
+                lineNumber: 93,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "flex flex-wrap items-center justify-between gap-4 border-b border-[#1E2530] pb-4",
+                className: "flex flex-wrap items-center justify-between gap-4 border-b border-[#3BA7F2]/25 pb-4",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "inline-flex rounded-lg border border-[#1E2530] bg-[#11151C] p-1",
+                        className: "inline-flex rounded-lg border border-[#3BA7F2]/30 bg-white/80 p-1",
                         role: "tablist",
                         "aria-label": "Filter escrows by role",
                         children: [
@@ -1318,46 +1322,46 @@ function DashboardPage() {
                                 "aria-selected": active,
                                 type: "button",
                                 onClick: ()=>setRoleTab(tab.id),
-                                className: `rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${active ? "bg-[#161B24] text-[#F8FAFC] border border-[#1E2530]" : "text-[#94A3B8] hover:text-[#F8FAFC]"}`,
+                                className: `rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${active ? "bg-[#0B3D91] text-white shadow-sm" : "text-[#1E4E8C] hover:text-[#0B3D91] hover:bg-[#E8F6FF]"}`,
                                 children: tab.label
                             }, tab.id, false, {
                                 fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                                lineNumber: 153,
+                                lineNumber: 161,
                                 columnNumber: 15
                             }, this);
                         })
                     }, void 0, false, {
                         fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                        lineNumber: 139,
+                        lineNumber: 147,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "flex items-center gap-2 text-xs text-[#64748B]",
+                        className: "flex items-center gap-2 text-xs text-[#1E4E8C]",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$shield$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Shield$3e$__["Shield"], {
-                                className: "h-3.5 w-3.5 text-[#10B981]"
+                                className: "h-3.5 w-3.5 text-[#3BA7F2]"
                             }, void 0, false, {
                                 fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                                lineNumber: 172,
+                                lineNumber: 180,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                 children: isWalletConnected ? "Wallet connected · Live + Local State" : "Demo Mode active · Connect Phantom for wallet signing"
                             }, void 0, false, {
                                 fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                                lineNumber: 173,
+                                lineNumber: 181,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                        lineNumber: 171,
+                        lineNumber: 179,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                lineNumber: 138,
+                lineNumber: 146,
                 columnNumber: 7
             }, this),
             loading ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1370,30 +1374,31 @@ function DashboardPage() {
                         className: "h-60 animate-pulse p-5"
                     }, n, false, {
                         fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                        lineNumber: 185,
+                        lineNumber: 193,
                         columnNumber: 13
                     }, this))
             }, void 0, false, {
                 fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                lineNumber: 183,
+                lineNumber: 191,
                 columnNumber: 9
             }, this) : filteredEscrows.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$components$2f$ui$2f$Card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Card"], {
+                elevated: true,
                 className: "p-12 text-center space-y-3",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                        className: "text-sm font-medium text-[#F8FAFC]",
+                        className: "text-sm font-semibold text-[#0B3D91]",
                         children: "No escrows found for this role filter."
                     }, void 0, false, {
                         fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                        lineNumber: 190,
+                        lineNumber: 198,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                        className: "text-xs text-[#94A3B8]",
+                        className: "text-xs text-[#476C9B]",
                         children: "Create a new milestone escrow or switch back to All Escrows."
                     }, void 0, false, {
                         fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                        lineNumber: 193,
+                        lineNumber: 201,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1405,23 +1410,23 @@ function DashboardPage() {
                                 children: "Create New Escrow"
                             }, void 0, false, {
                                 fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                                lineNumber: 198,
+                                lineNumber: 206,
                                 columnNumber: 15
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                            lineNumber: 197,
+                            lineNumber: 205,
                             columnNumber: 13
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                        lineNumber: 196,
+                        lineNumber: 204,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                lineNumber: 189,
+                lineNumber: 197,
                 columnNumber: 9
             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "grid gap-5 md:grid-cols-2 lg:grid-cols-3",
@@ -1430,18 +1435,18 @@ function DashboardPage() {
                         activeWallet: activeWallet
                     }, escrow.publicKey, false, {
                         fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                        lineNumber: 205,
+                        lineNumber: 213,
                         columnNumber: 13
                     }, this))
             }, void 0, false, {
                 fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-                lineNumber: 203,
+                lineNumber: 211,
                 columnNumber: 9
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
-        lineNumber: 57,
+        lineNumber: 65,
         columnNumber: 5
     }, this);
 }

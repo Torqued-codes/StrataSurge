@@ -27,17 +27,38 @@ function lerpRgba(
   return `rgba(${r}, ${g}, ${b}, ${a})`;
 }
 
-// Midnight Neon Palette RGB Anchors
+// Midnight Neon Palette RGB Anchors (Landing Page)
 const LAVENDER_WHITE: RGB = [237, 233, 254]; // #EDE9FE
 const PERIWINKLE: RGB = [167, 139, 250]; // #A78BFA
 const VIOLET: RGB = [124, 58, 237]; // #7C3AED
 const ELECTRIC_CYAN: RGB = [34, 211, 238]; // #22D3EE
-const DEEP_CYAN: RGB = [8, 145, 178]; // #0891B2 (AA/AAA on #EDE9FE)
+const DEEP_CYAN: RGB = [8, 145, 178]; // #0891B2
 const MIDNIGHT_SLATE: RGB = [15, 23, 42]; // #0F172A
-const SLATE_700: RGB = [51, 65, 85]; // #334155
-const SLATE_600: RGB = [71, 85, 105]; // #475569
-const SLATE_400: RGB = [148, 163, 184]; // #94A3B8
+const SLATE_700: RGB = [51, 65, 85];
+const SLATE_600: RGB = [71, 85, 105];
+const SLATE_400: RGB = [148, 163, 184];
 const WHITE: RGB = [255, 255, 255];
+
+function applyOceanBreezeVariables() {
+  const root = document.documentElement;
+  root.style.setProperty("--scroll-progress", "0");
+  root.style.setProperty("--ss-bg", "#E8F6FF");
+  root.style.setProperty("--ss-sky-top", "#E8F6FF");
+  root.style.setProperty("--ss-sky-mid", "#E8F6FF");
+  root.style.setProperty("--ss-sky-bottom", "#D8F0FF");
+  root.style.setProperty("--ss-surface", "rgba(255, 255, 255, 0.90)");
+  root.style.setProperty("--ss-surface-elevated", "#FFFFFF");
+  root.style.setProperty("--ss-nav-bg", "rgba(232, 246, 255, 0.90)");
+  root.style.setProperty("--ss-border", "rgba(59, 167, 242, 0.28)");
+  root.style.setProperty("--ss-text-primary", "#0B3D91");
+  root.style.setProperty("--ss-text-secondary", "#1E4E8C");
+  root.style.setProperty("--ss-text-muted", "#476C9B");
+  root.style.setProperty("--ss-accent-cyan", "#3BA7F2");
+  root.style.setProperty("--ss-accent-violet", "#0B3D91");
+  root.style.setProperty("--ss-btn-primary-bg", "#0B3D91");
+  root.style.setProperty("--ss-btn-primary-text", "#FFFFFF");
+  root.style.setProperty("--ss-grid-color", "rgba(11, 61, 145, 0.075)");
+}
 
 function applySunsetVariables(p: number) {
   const root = document.documentElement;
@@ -118,7 +139,7 @@ function applySunsetVariables(p: number) {
       ? lerp(0.75, 0.85, (p - 0.35) / 0.4)
       : lerp(0.85, 0.35, (p - 0.75) / 0.25);
 
-  const gridLineOpacity = lerp(0.055, 0.04, p);
+  const gridLineOpacity = lerp(0.06, 0.045, p);
   const gridLineColor =
     surfaceT < 0.5
       ? `rgba(124, 58, 237, ${gridLineOpacity.toFixed(3)})`
@@ -154,7 +175,7 @@ export interface SunsetScrollState {
   lowPower: boolean;
 }
 
-export function useSunsetScroll(enabled = true): SunsetScrollState {
+export function useSunsetScroll(isLanding = true): SunsetScrollState {
   const [state, setState] = useState<SunsetScrollState>({
     reducedMotion: false,
     lowPower: false,
@@ -173,8 +194,8 @@ export function useSunsetScroll(enabled = true): SunsetScrollState {
     };
     updateCapabilities();
 
-    if (!enabled) {
-      applySunsetVariables(1);
+    if (!isLanding) {
+      applyOceanBreezeVariables();
       return;
     }
 
@@ -211,7 +232,7 @@ export function useSunsetScroll(enabled = true): SunsetScrollState {
       mediaQuery.removeEventListener("change", updateCapabilities);
       mediaQuery.removeEventListener("change", syncScroll);
     };
-  }, [enabled]);
+  }, [isLanding]);
 
   return state;
 }

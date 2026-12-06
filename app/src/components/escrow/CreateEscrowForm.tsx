@@ -105,18 +105,18 @@ export function CreateEscrowForm({
   };
 
   return (
-    <Card className="p-6">
+    <Card elevated className="p-6">
       <form onSubmit={handleSubmit} className="space-y-5">
-        <div className="flex items-center justify-between border-b border-[#1E2530] pb-4">
+        <div className="flex items-center justify-between border-b border-[#3BA7F2]/20 pb-4">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#10B981]/15 text-[#10B981]">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7FE7D6]/45 text-[#0B3D91]">
               <Shield className="h-4 w-4" />
             </div>
             <div>
-              <h2 className="text-base font-semibold text-[#F8FAFC]">
+              <h2 className="text-base font-semibold text-[#0B3D91]">
                 Milestone Parameters
               </h2>
-              <p className="text-xs text-[#94A3B8]">
+              <p className="text-xs text-[#476C9B]">
                 Lock USDC into a program-derived vault PDA.
               </p>
             </div>
@@ -158,7 +158,7 @@ export function CreateEscrowForm({
         <div className="space-y-1.5">
           <label
             htmlFor="milestone-desc"
-            className="block text-xs font-medium uppercase tracking-wider text-[#94A3B8]"
+            className="block text-xs font-semibold uppercase tracking-wider text-[#0B3D91]/80"
           >
             Deliverable Acceptance Criteria
           </label>
@@ -168,7 +168,7 @@ export function CreateEscrowForm({
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Specify exact deliverables, repository commit, or encrypted artifact format..."
-            className="w-full rounded-lg border border-[#1E2530] bg-[#090B0E] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#64748B] focus:border-[#38BDF8] focus:outline-none focus:ring-1 focus:ring-[#38BDF8]"
+            className="w-full rounded-lg border border-[#3BA7F2]/35 bg-white px-3.5 py-2.5 text-sm text-[#0B3D91] placeholder-[#476C9B]/60 focus:border-[#3BA7F2] focus:outline-none focus:ring-2 focus:ring-[#3BA7F2]/25"
           />
         </div>
 
@@ -196,7 +196,7 @@ export function CreateEscrowForm({
               <button
                 type="button"
                 onClick={handleToggleCurrency}
-                className="rounded border border-[#1E2530] bg-[#161B24] px-2 py-1 font-mono text-[11px] font-medium text-[#38BDF8] hover:border-[#38BDF8]/50 cursor-pointer"
+                className="rounded border border-[#3BA7F2]/40 bg-[#E8F6FF] px-2 py-1 font-mono text-[11px] font-semibold text-[#0B3D91] hover:border-[#3BA7F2] cursor-pointer"
               >
                 {currencyMode === "USDC" ? "Switch INR" : "Switch USDC"}
               </button>
@@ -229,7 +229,7 @@ export function CreateEscrowForm({
         </div>
 
         {error && (
-          <div className="rounded-lg border border-[#EF4444]/40 bg-[#EF4444]/10 px-3.5 py-2.5 text-xs text-[#EF4444]">
+          <div className="rounded-lg border border-[#DC2626]/40 bg-[#DC2626]/10 px-3.5 py-2.5 text-xs text-[#DC2626]">
             {error}
           </div>
         )}

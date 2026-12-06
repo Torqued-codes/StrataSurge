@@ -14,7 +14,14 @@
   --color-text-secondary: #a78bfa;
   --color-text-muted: #94a3b8;
 
-  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  /* Ocean Breeze tokens */
+  --color-ocean-bg: #e8f6ff;
+  --color-ocean-primary: #0b3d91;
+  --color-ocean-secondary: #3ba7f2;
+  --color-ocean-tertiary: #7fe7d6;
+
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -39,7 +46,7 @@
   --ss-orb-scale: 1;
   --ss-orb-opacity: 1;
   --ss-horizon-opacity: 0.2;
-  --ss-grid-color: rgba(124, 58, 237, 0.055);
+  --ss-grid-color: rgba(124, 58, 237, 0.06);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -71,6 +78,14 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+
 .bg-architectural-grid {
   background-image: linear-gradient(
       to right,
@@ -78,10 +93,10 @@ body {
       transparent 1px
     ),
     linear-gradient(to bottom, var(--ss-grid-color) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-size: 36px 36px;
 }
 
-/* Solana Wallet Adapter Midnight Neon overrides */
+/* Solana Wallet Adapter theme-adaptive overrides */
 .wallet-adapter-button-trigger {
   background-color: var(--ss-surface-elevated) !important;
   border: 1px solid var(--ss-border) !important;

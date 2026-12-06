@@ -51,25 +51,25 @@ export function SubmitDeliverableModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B3D91]/35 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="submit-deliverable-title"
     >
-      <div className="w-full max-w-lg rounded-xl border border-[#1E2530] bg-[#11151C] p-6 shadow-2xl">
-        <div className="flex items-start justify-between border-b border-[#1E2530] pb-4">
+      <div className="w-full max-w-lg rounded-xl border border-[#3BA7F2]/35 bg-white p-6 shadow-2xl">
+        <div className="flex items-start justify-between border-b border-[#3BA7F2]/20 pb-4">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#38BDF8]/15 text-[#38BDF8]">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#E8F6FF] text-[#3BA7F2]">
               <Lock className="h-4 w-4" />
             </div>
             <div>
               <h2
                 id="submit-deliverable-title"
-                className="text-base font-semibold text-[#F8FAFC]"
+                className="text-base font-semibold text-[#0B3D91]"
               >
                 Encrypt & Submit Deliverable
               </h2>
-              <p className="text-xs text-[#94A3B8]">
+              <p className="text-xs text-[#476C9B]">
                 AES-256-GCM encrypted in-browser; SHA-256 hash committed on-chain.
               </p>
             </div>
@@ -77,7 +77,7 @@ export function SubmitDeliverableModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1 text-[#64748B] hover:bg-[#161B24] hover:text-[#F8FAFC] cursor-pointer"
+            className="rounded-lg p-1 text-[#476C9B] hover:bg-[#E8F6FF] hover:text-[#0B3D91] cursor-pointer"
             aria-label="Close modal"
           >
             <X className="h-4 w-4" />
@@ -97,7 +97,7 @@ export function SubmitDeliverableModal({
           <div className="space-y-1.5">
             <label
               htmlFor="secret-note"
-              className="block text-xs font-medium uppercase tracking-wider text-[#94A3B8]"
+              className="block text-xs font-semibold uppercase tracking-wider text-[#0B3D91]/80"
             >
               Access Credentials / Decryption Instructions (Optional)
             </label>
@@ -107,13 +107,11 @@ export function SubmitDeliverableModal({
               value={secretNote}
               onChange={(e) => setSecretNote(e.target.value)}
               placeholder="Private archive password, API token, or deployment handoff notes..."
-              className="w-full rounded-lg border border-[#1E2530] bg-[#090B0E] px-3.5 py-2.5 font-mono text-xs text-[#F8FAFC] placeholder-[#64748B] focus:border-[#38BDF8] focus:outline-none focus:ring-1 focus:ring-[#38BDF8]"
+              className="w-full rounded-lg border border-[#3BA7F2]/35 bg-white px-3.5 py-2.5 font-mono text-xs text-[#0B3D91] placeholder-[#476C9B]/60 focus:border-[#3BA7F2] focus:outline-none focus:ring-2 focus:ring-[#3BA7F2]/25"
             />
           </div>
 
-          {error && (
-            <p className="text-xs text-[#EF4444]">{error}</p>
-          )}
+          {error && <p className="text-xs text-[#DC2626]">{error}</p>}
 
           <div className="flex items-center justify-end gap-3 pt-2">
             <Button type="button" variant="ghost" onClick={onClose}>

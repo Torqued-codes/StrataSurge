@@ -9,7 +9,23 @@ export function SunsetAtmosphere() {
   const isLanding = pathname === "/";
   const { reducedMotion, lowPower } = useSunsetScroll(isLanding);
 
-  const staticMidnight = !isLanding || reducedMotion;
+  if (!isLanding) {
+    return (
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#E8F6FF]"
+      >
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 75% 50% at 85% 0%, rgba(127, 231, 214, 0.22) 0%, transparent 60%), radial-gradient(ellipse 65% 45% at 10% 100%, rgba(59, 167, 242, 0.14) 0%, transparent 60%)",
+          }}
+        />
+        <div className="bg-architectural-grid absolute inset-0" />
+      </div>
+    );
+  }
 
   return (
     <div
@@ -25,17 +41,17 @@ export function SunsetAtmosphere() {
         }}
       />
 
-      {/* Architectural 24px Grid */}
+      {/* Architectural 36px Square Grid */}
       <div className="bg-architectural-grid absolute inset-0" />
 
       {/* Luminous Solar Orb (GPU-composited transform & opacity) */}
       <div
         className="absolute left-1/2 top-[12vh] -translate-x-1/2 will-change-transform"
         style={{
-          transform: staticMidnight
+          transform: reducedMotion
             ? "translate3d(-50%, 42vh, 0) scale(0.72)"
             : "translate3d(-50%, var(--ss-orb-y, -8vh), 0) scale(var(--ss-orb-scale, 1))",
-          opacity: staticMidnight ? 0.28 : "var(--ss-orb-opacity, 1)",
+          opacity: reducedMotion ? 0.28 : "var(--ss-orb-opacity, 1)",
         }}
       >
         <div
@@ -62,7 +78,7 @@ export function SunsetAtmosphere() {
           lowPower ? "" : "blur-xl"
         }`}
         style={{
-          opacity: staticMidnight ? 0.35 : "var(--ss-horizon-opacity, 0.25)",
+          opacity: reducedMotion ? 0.35 : "var(--ss-horizon-opacity, 0.25)",
           background:
             "radial-gradient(ellipse 80% 60% at 50% 100%, rgba(34, 211, 238, 0.32) 0%, rgba(124, 58, 237, 0.28) 45%, transparent 75%)",
         }}
