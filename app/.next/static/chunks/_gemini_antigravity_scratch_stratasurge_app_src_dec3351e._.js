@@ -746,7 +746,7 @@ function Card(param) {
             borderColor: "var(--ss-border)",
             ...style
         },
-        className: "rounded-xl border backdrop-blur-md ".concat(interactive ? "transition-all duration-150 hover:border-[var(--ss-accent-cyan)]" : "", " ").concat(className),
+        className: "rounded-xl border backdrop-blur-md ss-card-shadow ".concat(interactive ? "ss-card-shadow-interactive hover:border-[var(--ss-accent-cyan)]" : "", " ").concat(className),
         ...props,
         children: children
     }, void 0, false, {

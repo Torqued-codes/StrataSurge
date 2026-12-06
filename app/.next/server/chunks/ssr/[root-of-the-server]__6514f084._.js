@@ -712,7 +712,7 @@ function Card({ elevated = false, interactive = false, className = "", style, ch
             borderColor: "var(--ss-border)",
             ...style
         },
-        className: `rounded-xl border backdrop-blur-md ${interactive ? "transition-all duration-150 hover:border-[var(--ss-accent-cyan)]" : ""} ${className}`,
+        className: `rounded-xl border backdrop-blur-md ss-card-shadow ${interactive ? "ss-card-shadow-interactive hover:border-[var(--ss-accent-cyan)]" : ""} ${className}`,
         ...props,
         children: children
     }, void 0, false, {
@@ -981,7 +981,7 @@ function ArbitratorPage() {
                             return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                 type: "button",
                                 onClick: ()=>setSelectedPubkey(item.publicKey),
-                                className: `w-full text-left rounded-xl border p-4 transition-all cursor-pointer ${selected ? "border-[#0B3D91] bg-white shadow-md shadow-[#3BA7F2]/10" : "border-[#3BA7F2]/30 bg-white/80 hover:bg-white"}`,
+                                className: `w-full text-left rounded-xl border p-4 ss-card-shadow ss-card-shadow-interactive cursor-pointer ${selected ? "border-[#0B3D91] bg-white" : "border-[#3BA7F2]/30 bg-white/80 hover:bg-white"}`,
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                         className: "flex items-center justify-between",

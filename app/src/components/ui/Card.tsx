@@ -22,9 +22,9 @@ export function Card({
         borderColor: "var(--ss-border)",
         ...style,
       }}
-      className={`rounded-xl border backdrop-blur-md ${
+      className={`rounded-xl border backdrop-blur-md ss-card-shadow ${
         interactive
-          ? "transition-all duration-150 hover:border-[var(--ss-accent-cyan)]"
+          ? "ss-card-shadow-interactive hover:border-[var(--ss-accent-cyan)]"
           : ""
       } ${className}`}
       {...props}

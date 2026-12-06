@@ -106,9 +106,9 @@ export default function ArbitratorPage() {
                   key={item.publicKey}
                   type="button"
                   onClick={() => setSelectedPubkey(item.publicKey)}
-                  className={`w-full text-left rounded-xl border p-4 transition-all cursor-pointer ${
+                  className={`w-full text-left rounded-xl border p-4 ss-card-shadow ss-card-shadow-interactive cursor-pointer ${
                     selected
-                      ? "border-[#0B3D91] bg-white shadow-md shadow-[#3BA7F2]/10"
+                      ? "border-[#0B3D91] bg-white"
                       : "border-[#3BA7F2]/30 bg-white/80 hover:bg-white"
                   }`}
                 >

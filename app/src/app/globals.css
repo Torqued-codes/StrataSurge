@@ -87,6 +87,7 @@ h4 {
 }
 
 .bg-architectural-grid {
+  pointer-events: none;
   background-image: linear-gradient(
       to right,
       var(--ss-grid-color) 1px,
@@ -94,6 +95,21 @@ h4 {
     ),
     linear-gradient(to bottom, var(--ss-grid-color) 1px, transparent 1px);
   background-size: 36px 36px;
+}
+
+.ss-card-shadow {
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12),
+    0 4px 10px -2px rgba(15, 23, 42, 0.07),
+    0 0 0 1px rgba(15, 23, 42, 0.03);
+}
+
+.ss-card-shadow-interactive {
+  transition: box-shadow 180ms ease, transform 180ms ease, border-color 150ms ease;
+}
+
+.ss-card-shadow-interactive:hover {
+  box-shadow: 0 18px 35px -8px rgba(15, 23, 42, 0.18),
+    0 8px 16px -4px rgba(15, 23, 42, 0.1);
 }
 
 /* Solana Wallet Adapter theme-adaptive overrides */

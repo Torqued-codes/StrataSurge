@@ -668,7 +668,7 @@ function Card({ elevated = false, interactive = false, className = "", style, ch
             borderColor: "var(--ss-border)",
             ...style
         },
-        className: `rounded-xl border backdrop-blur-md ${interactive ? "transition-all duration-150 hover:border-[var(--ss-accent-cyan)]" : ""} ${className}`,
+        className: `rounded-xl border backdrop-blur-md ss-card-shadow ${interactive ? "ss-card-shadow-interactive hover:border-[var(--ss-accent-cyan)]" : ""} ${className}`,
         ...props,
         children: children
     }, void 0, false, {

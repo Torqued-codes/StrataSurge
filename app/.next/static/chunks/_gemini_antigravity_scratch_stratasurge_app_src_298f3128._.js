@@ -797,7 +797,7 @@ function Card(param) {
             borderColor: "var(--ss-border)",
             ...style
         },
-        className: "rounded-xl border backdrop-blur-md ".concat(interactive ? "transition-all duration-150 hover:border-[var(--ss-accent-cyan)]" : "", " ").concat(className),
+        className: "rounded-xl border backdrop-blur-md ss-card-shadow ".concat(interactive ? "ss-card-shadow-interactive hover:border-[var(--ss-accent-cyan)]" : "", " ").concat(className),
         ...props,
         children: children
     }, void 0, false, {
@@ -1086,7 +1086,7 @@ function ArbitratorPage() {
                             return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                 type: "button",
                                 onClick: ()=>setSelectedPubkey(item.publicKey),
-                                className: "w-full text-left rounded-xl border p-4 transition-all cursor-pointer ".concat(selected ? "border-[#0B3D91] bg-white shadow-md shadow-[#3BA7F2]/10" : "border-[#3BA7F2]/30 bg-white/80 hover:bg-white"),
+                                className: "w-full text-left rounded-xl border p-4 ss-card-shadow ss-card-shadow-interactive cursor-pointer ".concat(selected ? "border-[#0B3D91] bg-white" : "border-[#3BA7F2]/30 bg-white/80 hover:bg-white"),
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                         className: "flex items-center justify-between",
