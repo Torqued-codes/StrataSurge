@@ -4,15 +4,6 @@ import React from "react";
 import { usePathname } from "next/navigation";
 import { useSunsetScroll } from "@/hooks/useSunsetScroll";
 
-const CUBE_FACES = [
-  { transform: "translateZ(48px)" },
-  { transform: "rotateY(180deg) translateZ(48px)" },
-  { transform: "rotateY(90deg) translateZ(48px)" },
-  { transform: "rotateY(-90deg) translateZ(48px)" },
-  { transform: "rotateX(90deg) translateZ(48px)" },
-  { transform: "rotateX(-90deg) translateZ(48px)" },
-];
-
 export function SunsetAtmosphere() {
   const pathname = usePathname();
   const isLanding = pathname === "/";
@@ -41,41 +32,6 @@ export function SunsetAtmosphere() {
           className="bg-architectural-grid pointer-events-none fixed inset-0 z-[1]"
         />
 
-        {/* Layer 2: Subtle 3D Geometric Vault Elements (Outer Margins) */}
-        {!reducedMotion && (
-          <div
-            aria-hidden="true"
-            className="pointer-events-none fixed inset-0 z-[2] overflow-hidden"
-          >
-            {/* Top-Right Isometric 3D Wireframe Vault Cube */}
-            <div className="ss-3d-scene absolute right-[4%] top-[14%] hidden sm:block opacity-70">
-              <div className="ss-3d-cube relative h-24 w-24">
-                {CUBE_FACES.map((face, idx) => (
-                  <div
-                    key={idx}
-                    className="absolute inset-0 rounded-lg border border-[#3BA7F2]/35 bg-[#7FE7D6]/10"
-                    style={{
-                      transform: face.transform,
-                      boxShadow: "inset 0 0 18px rgba(59, 167, 242, 0.08)",
-                    }}
-                  />
-                ))}
-              </div>
-            </div>
-
-            {/* Bottom-Left Interlocking 3D Vault Rings */}
-            <div className="ss-3d-scene absolute -left-8 bottom-[10%] hidden md:block opacity-75">
-              <div className="relative flex h-44 w-44 items-center justify-center">
-                <div className="ss-3d-ring absolute h-40 w-40 rounded-full border-2 border-[#3BA7F2]/25" />
-                <div
-                  className="ss-3d-ring absolute h-28 w-28 rounded-full border border-[#0B3D91]/20"
-                  style={{ animationDuration: "24s" }}
-                />
-                <div className="h-12 w-12 rounded-xl border border-[#7FE7D6]/50 bg-[#7FE7D6]/15 rotate-45" />
-              </div>
-            </div>
-          </div>
-        )}
       </>
     );
   }

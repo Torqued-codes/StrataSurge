@@ -115,45 +115,78 @@ h4 {
     0 8px 16px -4px rgba(15, 23, 42, 0.1);
 }
 
-/* Lightweight CSS 3D Geometric Vault Elements (Ocean Breeze inner pages) */
-@keyframes ss-orbit-cube {
-  0% {
-    transform: rotateX(-22deg) rotateY(0deg) rotateZ(8deg);
-  }
-  100% {
-    transform: rotateX(-22deg) rotateY(360deg) rotateZ(8deg);
-  }
+/* Premium liquid-glass navigation */
+.ss-liquid-nav {
+  position: sticky;
+  isolation: isolate;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--ss-nav-bg) 78%, white 22%),
+    color-mix(in srgb, var(--ss-nav-bg) 66%, transparent)
+  );
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    inset 0 -1px 0 rgba(124, 58, 237, 0.08),
+    0 8px 24px rgba(15, 23, 42, 0.06);
+  transform: translateZ(0);
+  will-change: transform, backdrop-filter;
 }
 
-@keyframes ss-orbit-ring {
-  0% {
-    transform: rotateX(64deg) rotateY(-18deg) rotateZ(0deg);
+.ss-liquid-nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(255, 255, 255, 0.2), transparent 32%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 55%);
+  opacity: 0.9;
+}
+
+.ss-liquid-nav::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -1px;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.62) 24%,
+    rgba(34, 211, 238, 0.34) 50%,
+    rgba(255, 255, 255, 0.62) 76%,
+    transparent
+  );
+  opacity: 0.75;
+}
+
+@supports ((backdrop-filter: url("#ss-liquid-refraction"))) {
+  .ss-liquid-nav {
+    -webkit-backdrop-filter: url("#ss-liquid-refraction") blur(16px) saturate(140%);
+    backdrop-filter: url("#ss-liquid-refraction") blur(16px) saturate(140%);
   }
-  100% {
-    transform: rotateX(64deg) rotateY(-18deg) rotateZ(360deg);
-  }
-}
-
-.ss-3d-scene {
-  perspective: 900px;
-}
-
-.ss-3d-cube {
-  transform-style: preserve-3d;
-  animation: ss-orbit-cube 28s linear infinite;
-  will-change: transform;
-}
-
-.ss-3d-ring {
-  transform-style: preserve-3d;
-  animation: ss-orbit-ring 34s linear infinite reverse;
-  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ss-3d-cube,
-  .ss-3d-ring {
-    animation: none;
+  .ss-liquid-nav {
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    will-change: auto;
+  }
+
+  .ss-liquid-nav .ss-liquid-refraction-noise > animate {
+    display: none;
+  }
+}
+
+@supports not (color: color-mix(in srgb, white 50%, black)) {
+  .ss-liquid-nav {
+    background: var(--ss-nav-bg);
   }
 }
 

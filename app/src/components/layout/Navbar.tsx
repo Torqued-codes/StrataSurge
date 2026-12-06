@@ -17,12 +17,43 @@ export function Navbar() {
 
   return (
     <header
-      className="sticky top-0 z-40 border-b backdrop-blur-md transition-colors duration-150"
+      className="ss-liquid-nav sticky top-0 z-40 border-b transition-colors duration-150"
       style={{
         backgroundColor: "var(--ss-nav-bg)",
         borderColor: "var(--ss-border)",
       }}
     >
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute h-0 w-0 overflow-hidden"
+      >
+        <defs>
+          <filter id="ss-liquid-refraction" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence
+              className="ss-liquid-refraction-noise"
+              type="fractalNoise"
+              baseFrequency="0.012 0.018"
+              numOctaves="2"
+              seed="7"
+              result="noise"
+            >
+              <animate
+                attributeName="baseFrequency"
+                values="0.012 0.018;0.016 0.012;0.012 0.018"
+                dur="12s"
+                repeatCount="indefinite"
+              />
+            </feTurbulence>
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="noise"
+              scale="4"
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
+          </filter>
+        </defs>
+      </svg>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-8">
           <Link
