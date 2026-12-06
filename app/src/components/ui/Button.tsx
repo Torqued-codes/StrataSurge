@@ -11,15 +11,15 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-[#10B981] text-[#052E16] font-semibold hover:bg-[#0EA572] shadow-[0_0_20px_rgba(16,185,129,0.2)] border border-[#10B981]",
+    "bg-[var(--ss-btn-primary-bg)] text-[var(--ss-btn-primary-text)] font-semibold hover:opacity-90 border border-transparent shadow-sm",
   secondary:
-    "bg-[#161B24] text-[#F8FAFC] hover:bg-[#1E2530] border border-[#1E2530]",
+    "bg-[var(--ss-surface-elevated)] text-[var(--ss-text-primary)] hover:border-[var(--ss-accent-cyan)] border border-[var(--ss-border)]",
   outline:
-    "bg-transparent text-[#F8FAFC] hover:bg-[#11151C] border border-[#1E2530] hover:border-[#38BDF8]/50",
+    "bg-transparent text-[var(--ss-text-primary)] hover:bg-[var(--ss-surface)] border border-[var(--ss-border)] hover:border-[var(--ss-accent-cyan)]",
   danger:
     "bg-[#EF4444]/15 text-[#EF4444] hover:bg-[#EF4444]/25 border border-[#EF4444]/40",
   ghost:
-    "bg-transparent text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-[#11151C] border border-transparent",
+    "bg-transparent text-[var(--ss-text-secondary)] hover:text-[var(--ss-text-primary)] hover:bg-[var(--ss-surface)] border border-transparent",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -40,7 +40,7 @@ export function Button({
   return (
     <button
       disabled={disabled || loading}
-      className={`inline-flex items-center justify-center font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#090B0E] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
+      className={`inline-flex items-center justify-center font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F172A] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
       {...props}
     >
       {loading && (

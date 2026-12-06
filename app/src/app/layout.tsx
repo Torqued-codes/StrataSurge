@@ -4,6 +4,7 @@ import "./globals.css";
 import { Providers } from "./providers";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { SunsetAtmosphere } from "@/components/layout/SunsetAtmosphere";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -31,9 +32,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${jetbrainsMono.variable} dark`}
+      className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-[#090B0E] bg-architectural-grid text-[#F8FAFC] flex flex-col">
+      <body className="min-h-screen text-[var(--ss-text-primary)] flex flex-col relative overflow-x-hidden">
+        <SunsetAtmosphere />
         <Providers>
           <Navbar />
           <main className="flex-1">{children}</main>

@@ -62,7 +62,7 @@ async function encryptDeliverable(plaintext) {
     const encodedText = new TextEncoder().encode(plaintext);
     const cipherBuffer = await crypto.subtle.encrypt({
         name: "AES-GCM",
-        iv
+        iv: iv
     }, cryptoKey, encodedText);
     const cipherBytes = new Uint8Array(cipherBuffer);
     const combined = new Uint8Array(iv.length + cipherBytes.length);
@@ -90,7 +90,7 @@ async function decryptDeliverable(encryptedPayload, keyBytes) {
     ]);
     const plainBuffer = await crypto.subtle.decrypt({
         name: "AES-GCM",
-        iv
+        iv: iv
     }, cryptoKey, ciphertext);
     return new TextDecoder().decode(plainBuffer);
 }
@@ -587,11 +587,11 @@ __turbopack_context__.s([
 var __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/.gemini/antigravity/scratch/stratasurge/app/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.js [app-ssr] (ecmascript)");
 ;
 const variantClasses = {
-    primary: "bg-[#10B981] text-[#052E16] font-semibold hover:bg-[#0EA572] shadow-[0_0_20px_rgba(16,185,129,0.2)] border border-[#10B981]",
-    secondary: "bg-[#161B24] text-[#F8FAFC] hover:bg-[#1E2530] border border-[#1E2530]",
-    outline: "bg-transparent text-[#F8FAFC] hover:bg-[#11151C] border border-[#1E2530] hover:border-[#38BDF8]/50",
+    primary: "bg-[var(--ss-btn-primary-bg)] text-[var(--ss-btn-primary-text)] font-semibold hover:opacity-90 border border-transparent shadow-sm",
+    secondary: "bg-[var(--ss-surface-elevated)] text-[var(--ss-text-primary)] hover:border-[var(--ss-accent-cyan)] border border-[var(--ss-border)]",
+    outline: "bg-transparent text-[var(--ss-text-primary)] hover:bg-[var(--ss-surface)] border border-[var(--ss-border)] hover:border-[var(--ss-accent-cyan)]",
     danger: "bg-[#EF4444]/15 text-[#EF4444] hover:bg-[#EF4444]/25 border border-[#EF4444]/40",
-    ghost: "bg-transparent text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-[#11151C] border border-transparent"
+    ghost: "bg-transparent text-[var(--ss-text-secondary)] hover:text-[var(--ss-text-primary)] hover:bg-[var(--ss-surface)] border border-transparent"
 };
 const sizeClasses = {
     sm: "h-8 px-3 text-xs rounded-md gap-1.5",
@@ -601,7 +601,7 @@ const sizeClasses = {
 function Button({ variant = "primary", size = "md", loading = false, disabled, className = "", children, ...props }) {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
         disabled: disabled || loading,
-        className: `inline-flex items-center justify-center font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#090B0E] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer ${variantClasses[variant]} ${sizeClasses[size]} ${className}`,
+        className: `inline-flex items-center justify-center font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F172A] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer ${variantClasses[variant]} ${sizeClasses[size]} ${className}`,
         ...props,
         children: [
             loading && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -630,14 +630,19 @@ __turbopack_context__.s([
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/.gemini/antigravity/scratch/stratasurge/app/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.js [app-ssr] (ecmascript)");
 ;
-function Card({ elevated = false, interactive = false, className = "", children, ...props }) {
+function Card({ elevated = false, interactive = false, className = "", style, children, ...props }) {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-        className: `rounded-xl border border-[#1E2530] ${elevated ? "bg-[#161B24]" : "bg-[#11151C]"} ${interactive ? "transition-colors duration-150 hover:bg-[#161B24] hover:border-[#2A3444]" : ""} ${className}`,
+        style: {
+            backgroundColor: elevated ? "var(--ss-surface-elevated)" : "var(--ss-surface)",
+            borderColor: "var(--ss-border)",
+            ...style
+        },
+        className: `rounded-xl border backdrop-blur-md ${interactive ? "transition-all duration-150 hover:border-[var(--ss-accent-cyan)]" : ""} ${className}`,
         ...props,
         children: children
     }, void 0, false, {
         fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/components/ui/Card.tsx",
-        lineNumber: 16,
+        lineNumber: 17,
         columnNumber: 5
     }, this);
 }

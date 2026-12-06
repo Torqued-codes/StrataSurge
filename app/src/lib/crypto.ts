@@ -38,7 +38,7 @@ export function hexToBytes(hex: string): number[] {
 
 export async function sha256Bytes(input: string): Promise<number[]> {
   const encoded = new TextEncoder().encode(input);
-  const digest = await crypto.subtle.digest("SHA-256", encoded);
+  const digest = await crypto.subtle.digest("SHA-256", encoded as BufferSource);
   return Array.from(new Uint8Array(digest));
 }
 
@@ -58,7 +58,7 @@ export async function encryptDeliverable(
 
   const cryptoKey = await crypto.subtle.importKey(
     "raw",
-    rawKey,
+    rawKey as BufferSource,
     { name: "AES-GCM" },
     false,
     ["encrypt"]
@@ -66,9 +66,9 @@ export async function encryptDeliverable(
 
   const encodedText = new TextEncoder().encode(plaintext);
   const cipherBuffer = await crypto.subtle.encrypt(
-    { name: "AES-GCM", iv },
+    { name: "AES-GCM", iv: iv as BufferSource },
     cryptoKey,
-    encodedText
+    encodedText as BufferSource
   );
 
   const cipherBytes = new Uint8Array(cipherBuffer);
@@ -99,16 +99,16 @@ export async function decryptDeliverable(
 
   const cryptoKey = await crypto.subtle.importKey(
     "raw",
-    rawKey,
+    rawKey as BufferSource,
     { name: "AES-GCM" },
     false,
     ["decrypt"]
   );
 
   const plainBuffer = await crypto.subtle.decrypt(
-    { name: "AES-GCM", iv },
+    { name: "AES-GCM", iv: iv as BufferSource },
     cryptoKey,
-    ciphertext
+    ciphertext as BufferSource
   );
 
   return new TextDecoder().decode(plainBuffer);

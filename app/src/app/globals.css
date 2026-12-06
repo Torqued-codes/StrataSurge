@@ -2,26 +2,71 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg-primary: #090b0e;
-  --color-surface: #11151c;
-  --color-surface-elevated: #161b24;
-  --color-border-hairline: #1e2530;
-  --color-accent-emerald: #10b981;
-  --color-accent-cyan: #38bdf8;
+  --color-bg-primary: #0f172a;
+  --color-surface: #0f172a;
+  --color-surface-elevated: #1e293b;
+  --color-border-hairline: #7c3aed;
+  --color-accent-emerald: #22d3ee;
+  --color-accent-cyan: #22d3ee;
   --color-accent-amber: #f59e0b;
   --color-accent-crimson: #ef4444;
-  --color-text-primary: #f8fafc;
-  --color-text-secondary: #94a3b8;
-  --color-text-muted: #64748b;
+  --color-text-primary: #ede9fe;
+  --color-text-secondary: #a78bfa;
+  --color-text-muted: #94a3b8;
 
   --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
+:root {
+  --scroll-progress: 0;
+  --ss-bg: #ede9fe;
+  --ss-sky-top: #ede9fe;
+  --ss-sky-mid: #ddd6fe;
+  --ss-sky-bottom: #c4b5fd;
+  --ss-surface: rgba(255, 255, 255, 0.82);
+  --ss-surface-elevated: rgba(255, 255, 255, 0.94);
+  --ss-nav-bg: rgba(237, 233, 254, 0.82);
+  --ss-border: rgba(124, 58, 237, 0.22);
+  --ss-text-primary: #0f172a;
+  --ss-text-secondary: #334155;
+  --ss-text-muted: #475569;
+  --ss-accent-cyan: #0891b2;
+  --ss-accent-violet: #7c3aed;
+  --ss-btn-primary-bg: #7c3aed;
+  --ss-btn-primary-text: #ffffff;
+  --ss-orb-y: -8vh;
+  --ss-orb-scale: 1;
+  --ss-orb-opacity: 1;
+  --ss-horizon-opacity: 0.2;
+  --ss-grid-color: rgba(124, 58, 237, 0.055);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --scroll-progress: 1;
+    --ss-bg: #0f172a;
+    --ss-sky-top: #0f172a;
+    --ss-sky-mid: #0f172a;
+    --ss-sky-bottom: #1e1b4b;
+    --ss-surface: rgba(15, 23, 42, 0.88);
+    --ss-surface-elevated: rgba(30, 41, 59, 0.94);
+    --ss-nav-bg: rgba(15, 23, 42, 0.9);
+    --ss-border: rgba(124, 58, 237, 0.45);
+    --ss-text-primary: #ede9fe;
+    --ss-text-secondary: #a78bfa;
+    --ss-text-muted: #94a3b8;
+    --ss-accent-cyan: #22d3ee;
+    --ss-accent-violet: #a78bfa;
+    --ss-btn-primary-bg: #22d3ee;
+    --ss-btn-primary-text: #0f172a;
+  }
+}
+
 html,
 body {
-  background-color: #090b0e;
-  color: #f8fafc;
+  background-color: var(--ss-bg);
+  color: var(--ss-text-primary);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
@@ -29,22 +74,18 @@ body {
 .bg-architectural-grid {
   background-image: linear-gradient(
       to right,
-      rgba(248, 250, 252, 0.03) 1px,
+      var(--ss-grid-color) 1px,
       transparent 1px
     ),
-    linear-gradient(
-      to bottom,
-      rgba(248, 250, 252, 0.03) 1px,
-      transparent 1px
-    );
+    linear-gradient(to bottom, var(--ss-grid-color) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
-/* Solana Wallet Adapter institutional dark overrides */
+/* Solana Wallet Adapter Midnight Neon overrides */
 .wallet-adapter-button-trigger {
-  background-color: #11151c !important;
-  border: 1px solid #1e2530 !important;
-  color: #f8fafc !important;
+  background-color: var(--ss-surface-elevated) !important;
+  border: 1px solid var(--ss-border) !important;
+  color: var(--ss-text-primary) !important;
   font-family: var(--font-mono) !important;
   font-size: 12px !important;
   font-weight: 600 !important;
@@ -55,12 +96,11 @@ body {
 }
 
 .wallet-adapter-button-trigger:hover {
-  background-color: #161b24 !important;
-  border-color: rgba(16, 185, 129, 0.6) !important;
+  border-color: var(--ss-accent-cyan) !important;
 }
 
 .wallet-adapter-modal-wrapper {
-  background-color: #11151c !important;
-  border: 1px solid #1e2530 !important;
+  background-color: #0f172a !important;
+  border: 1px solid rgba(124, 58, 237, 0.45) !important;
   border-radius: 12px !important;
 }

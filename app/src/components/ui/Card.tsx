@@ -9,16 +9,22 @@ export function Card({
   elevated = false,
   interactive = false,
   className = "",
+  style,
   children,
   ...props
 }: CardProps) {
   return (
     <div
-      className={`rounded-xl border border-[#1E2530] ${
-        elevated ? "bg-[#161B24]" : "bg-[#11151C]"
-      } ${
+      style={{
+        backgroundColor: elevated
+          ? "var(--ss-surface-elevated)"
+          : "var(--ss-surface)",
+        borderColor: "var(--ss-border)",
+        ...style,
+      }}
+      className={`rounded-xl border backdrop-blur-md ${
         interactive
-          ? "transition-colors duration-150 hover:bg-[#161B24] hover:border-[#2A3444]"
+          ? "transition-all duration-150 hover:border-[var(--ss-accent-cyan)]"
           : ""
       } ${className}`}
       {...props}
