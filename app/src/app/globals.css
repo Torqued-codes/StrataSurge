@@ -323,3 +323,201 @@ h4 {
     display: none !important;
   }
 }
+
+/* Tactile combination-safe vault dial */
+.ss-vault-dial {
+  --dial-angle: 0deg;
+  position: relative;
+  width: 210px;
+  height: 210px;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  outline: none;
+  border-radius: 999px;
+  background: radial-gradient(circle at 50% 42%, #ffffff 0 38%, #e8f6ff 39% 68%, #d4e8f5 69% 100%);
+  border: 1px solid rgba(11, 61, 145, 0.24);
+  box-shadow: inset 0 0 0 7px rgba(255, 255, 255, 0.86), inset 0 0 0 8px rgba(59, 167, 242, 0.18), 0 14px 28px rgba(11, 61, 145, 0.12);
+}
+
+.ss-vault-dial:focus-visible {
+  box-shadow: inset 0 0 0 7px rgba(255, 255, 255, 0.86), inset 0 0 0 8px rgba(59, 167, 242, 0.18), 0 0 0 4px rgba(59, 167, 242, 0.22), 0 14px 28px rgba(11, 61, 145, 0.12);
+}
+
+.ss-vault-dial:active {
+  cursor: grabbing;
+}
+
+.ss-vault-dial-ticks {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.ss-vault-dial-tick {
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  width: 1px;
+  height: 10px;
+  transform-origin: 50% 98px;
+  background: rgba(11, 61, 145, 0.3);
+}
+
+.ss-vault-dial-tick:nth-child(3n) {
+  width: 2px;
+  height: 14px;
+  background: rgba(59, 167, 242, 0.72);
+}
+
+.ss-vault-dial-face {
+  position: absolute;
+  inset: 25px;
+  border-radius: inherit;
+  border: 1px solid rgba(59, 167, 242, 0.28);
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: inset 0 2px 10px rgba(11, 61, 145, 0.08), 0 4px 12px rgba(11, 61, 145, 0.08);
+}
+
+.ss-vault-dial-handle {
+  position: absolute;
+  inset: 11px;
+  border-radius: inherit;
+  transform: rotate(var(--dial-angle));
+  transition: transform 90ms linear;
+}
+
+.ss-vault-dial-handle::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 5px;
+  width: 3px;
+  height: 42px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #0b3d91;
+  box-shadow: 0 0 0 2px rgba(127, 231, 214, 0.32);
+}
+
+.ss-vault-dial-handle span {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 9px;
+  height: 9px;
+  transform: translate(-50%, 0);
+  border-radius: 999px;
+  background: #7fe7d6;
+  border: 2px solid #0b3d91;
+}
+
+.ss-vault-dial-target {
+  position: absolute;
+  inset: 4px;
+  border-radius: inherit;
+  transform-origin: 50% 50%;
+  pointer-events: none;
+}
+
+.ss-vault-dial-target::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -1px;
+  width: 10px;
+  height: 4px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #7fe7d6;
+  box-shadow: 0 0 0 2px rgba(11, 61, 145, 0.08);
+}
+
+.ss-vault-dial-center {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  display: flex;
+  width: 58px;
+  height: 58px;
+  transform: translate(-50%, -50%);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 2px;
+  border-radius: 999px;
+  border: 1px solid rgba(59, 167, 242, 0.3);
+  background: #ffffff;
+  box-shadow: 0 4px 10px rgba(11, 61, 145, 0.1);
+}
+
+.ss-vault-dial-open .ss-vault-dial-handle {
+  transition: transform 460ms cubic-bezier(0.2, 0.82, 0.25, 1);
+}
+
+.ss-vault-gate {
+  position: relative;
+  overflow: hidden;
+  max-height: 160px;
+  transition: max-height 420ms ease, opacity 300ms ease, transform 300ms ease;
+}
+
+.ss-vault-gate-open {
+  max-height: 700px;
+}
+
+.ss-vault-gate-content {
+  transform-origin: top center;
+  animation: ss-vault-gate-open 480ms cubic-bezier(0.2, 0.85, 0.25, 1) both;
+}
+
+@keyframes ss-vault-gate-open {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) rotateX(-28deg) translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) rotateX(0deg) translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-vault-dial-handle,
+  .ss-vault-dial-open .ss-vault-dial-handle,
+  .ss-vault-gate,
+  .ss-vault-gate-content {
+    transition: none;
+    animation: none;
+  }
+}
+
+.ss-vault-gate::before {
+  content: "SEALED · AUTHORIZATION REQUIRED";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(59, 167, 242, 0.22);
+  border-radius: 0.5rem;
+  background: linear-gradient(135deg, rgba(232, 246, 255, 0.97), rgba(255, 255, 255, 0.98));
+  color: #476c9b;
+  font: 700 9px/1 var(--font-jetbrains-mono), monospace;
+  letter-spacing: 0.14em;
+  transition: transform 430ms cubic-bezier(0.2, 0.82, 0.25, 1), opacity 280ms ease;
+  transform-origin: left center;
+  backface-visibility: hidden;
+}
+
+.ss-vault-gate-open::before {
+  opacity: 0;
+  pointer-events: none;
+  transform: perspective(900px) rotateY(-78deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-vault-gate::before {
+    transition: none;
+  }
+}

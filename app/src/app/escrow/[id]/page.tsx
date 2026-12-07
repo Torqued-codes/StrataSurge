@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import {
@@ -13,9 +13,9 @@ import {
   Unlock,
   UploadCloud,
   XCircle,
-  Receipt,
 } from "lucide-react";
 import { useEscrows } from "@/hooks/useEscrows";
+import type { EscrowState } from "@/types/escrow";
 import {
   calculateFeeBreakdown,
   formatInrFromRaw,
@@ -29,10 +29,9 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { StatusBadge } from "@/components/escrow/StatusBadge";
 import { SubmitDeliverableModal } from "@/components/escrow/SubmitDeliverableModal";
-import { ApproveUnlockButton } from "@/components/escrow/ApproveUnlockButton";
-import { DisputeModal } from "@/components/escrow/DisputeModal";
-import type { EscrowState } from "@/types/escrow";
 import { SettlementReceipt } from "@/components/escrow/SettlementReceipt";
+import { VaultDial } from "@/components/escrow/VaultDial";
+import { DisputeModal } from "@/components/escrow/DisputeModal";
 
 const STEPPER = ["Funded", "Submitted", "Review / Dispute", "Settled"] as const;
 
@@ -46,6 +45,8 @@ export default function EscrowDetailPage() {
     approveAndUnlock,
     cancelExpiredEscrow,
     raiseDispute,
+    activeWallet,
+    isWalletConnected,
   } = useEscrows();
 
   const escrow = getEscrowById(escrowIdParam);
@@ -55,8 +56,6 @@ export default function EscrowDetailPage() {
   const [decryptedText, setDecryptedText] = useState<string | null>(null);
   const [decrypting, setDecrypting] = useState(false);
   const [copiedKey, setCopiedKey] = useState(false);
-  const [receiptOpen, setReceiptOpen] = useState(false);
-  const [receiptAnimated, setReceiptAnimated] = useState(false);
   const [receiptEscrow, setReceiptEscrow] = useState<EscrowState | null>(null);
 
   const vaultAddress = useMemo(() => {
@@ -64,23 +63,6 @@ export default function EscrowDetailPage() {
     const pk = safePublicKey(escrow.publicKey);
     if (!pk) return "";
     return getVaultPda(pk)[0].toBase58();
-  }, [escrow]);
-
-  useEffect(() => {
-    if (typeof window === "undefined" || !escrow) return;
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("receipt") === "created") {
-      setReceiptEscrow(escrow);
-      setReceiptAnimated(true);
-      setReceiptOpen(true);
-      params.delete("receipt");
-      const query = params.toString();
-      window.history.replaceState(
-        {},
-        "",
-        `${window.location.pathname}${query ? `?${query}` : ""}`
-      );
-    }
   }, [escrow]);
 
   if (!escrow) {
@@ -269,14 +251,7 @@ export default function EscrowDetailPage() {
                   {escrow.keyLen > 0 ? `0x${hashHex}` : "Not committed yet"}
                 </span>
               </div>
-              {escrow.ipfsCid && (
-                <div className="flex items-center justify-between gap-4">
-                  <span className="text-[#476C9B]">IPFS CID</span>
-                  <span className="font-mono text-[#3BA7F2] truncate max-w-xs">
-                    {escrow.ipfsCid}
-                  </span>
-                </div>
-              )}
+
             </div>
           </Card>
 
@@ -303,72 +278,92 @@ export default function EscrowDetailPage() {
               </span>
             </div>
 
-            {isSettled ? (
-              <div className="space-y-3">
-                <div className="flex items-center justify-between gap-2 rounded-lg border border-[#7FE7D6] bg-[#7FE7D6]/20 px-3.5 py-2.5">
-                  <div className="flex items-center gap-2 overflow-hidden">
-                    <KeyRound className="h-4 w-4 shrink-0 text-[#0B3D91]" />
-                    <span className="font-mono text-xs font-semibold text-[#0B3D91] truncate">
-                      {keyHex}
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={handleCopyKey}
-                    className="inline-flex items-center gap-1 rounded border border-[#3BA7F2]/35 bg-white px-2 py-1 text-[11px] font-semibold text-[#0B3D91] hover:border-[#3BA7F2] cursor-pointer"
-                  >
-                    <Copy className="h-3 w-3" />
-                    {copiedKey ? "Copied" : "Copy"}
-                  </button>
-                </div>
+            <VaultDial
+              mode={escrow.status === "Submitted" ? "authorize" : "unseal"}
+              onAuthorize={async () => {
+                if (escrow.status === "Submitted") {
+                  if (isWalletConnected && activeWallet !== escrow.client) {
+                    throw new Error("The connected wallet does not match the Client (Payer) wallet for this escrow.");
+                  }
+                  const updated = await approveAndUnlock(escrow.publicKey);
+                  if (updated.status !== "Completed") {
+                    throw new Error("Settlement authorization did not reach the confirmed Completed state.");
+                  }
+                  if (typeof window !== "undefined") {
+                    const openReceipt = () => setReceiptEscrow(updated);
+                    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                      openReceipt();
+                    } else {
+                      window.setTimeout(openReceipt, 520);
+                    }
+                  }
+                  return;
+                }
 
-                {!decryptedText ? (
-                  <Button
-                    variant="secondary"
-                    size="md"
-                    loading={decrypting}
-                    onClick={handleDecrypt}
-                  >
-                    Decrypt Deliverable Payload
-                  </Button>
-                ) : (
-                  <div className="rounded-lg border border-[#3BA7F2]/30 bg-[#E8F6FF] p-3.5 font-mono text-xs text-[#0B3D91] whitespace-pre-wrap break-all">
-                    {decryptedText}
+                const confirmedCompletion =
+                  escrow.status === "Completed" || escrow.status === "Resolved";
+                if (!confirmedCompletion) {
+                  throw new Error("Vault completion has not been confirmed. Protected key material remains sealed.");
+                }
+              }}
+              protectedContent={
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2 rounded-lg border border-[#7FE7D6] bg-[#7FE7D6]/20 px-3.5 py-2.5">
+                    <div className="flex items-center gap-2 overflow-hidden">
+                      <KeyRound className="h-4 w-4 shrink-0 text-[#0B3D91]" />
+                      <span className="font-mono text-xs font-semibold text-[#0B3D91] truncate">
+                        {keyHex}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleCopyKey}
+                      className="inline-flex items-center gap-1 rounded border border-[#3BA7F2]/35 bg-white px-2 py-1 text-[11px] font-semibold text-[#0B3D91] hover:border-[#3BA7F2] cursor-pointer"
+                    >
+                      <Copy className="h-3 w-3" />
+                      {copiedKey ? "Copied" : "Copy"}
+                    </button>
                   </div>
-                )}
-              </div>
-            ) : (
-              <p className="text-xs leading-relaxed text-[#1E4E8C]">
-                The AES-256-GCM decryption key remains sealed on-chain until{" "}
-                <span className="font-mono font-semibold text-[#0B3D91]">
-                  approve_and_unlock
-                </span>{" "}
-                settles the USDC payout to the Provider.
-              </p>
-            )}
+
+                  {escrow.ipfsCid && (
+                    <a
+                      href={`https://ipfs.io/ipfs/${escrow.ipfsCid}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="block rounded-lg border border-[#3BA7F2]/25 bg-[#E8F6FF]/70 px-3.5 py-2.5 font-mono text-[11px] font-semibold text-[#0B3D91] transition hover:border-[#3BA7F2] hover:bg-white"
+                    >
+                      <span className="block text-[9px] uppercase tracking-wider text-[#476C9B]">Unlocked IPFS Deliverable</span>
+                      <span className="mt-1 block break-all">ipfs://{escrow.ipfsCid}</span>
+                    </a>
+                  )}
+
+                  {!decryptedText ? (
+                    <Button
+                      variant="secondary"
+                      size="md"
+                      loading={decrypting}
+                      onClick={handleDecrypt}
+                    >
+                      Decrypt Deliverable Payload
+                    </Button>
+                  ) : (
+                    <div className="rounded-lg border border-[#3BA7F2]/30 bg-[#E8F6FF] p-3.5 font-mono text-xs text-[#0B3D91] whitespace-pre-wrap break-all">
+                      {decryptedText}
+                    </div>
+                  )}
+                </div>
+              }
+            />
           </Card>
+
         </div>
 
         {/* Right: Role-Aware Action Panels */}
         <div className="lg:col-span-5 space-y-6">
           <Card elevated className="p-6 space-y-4">
-            <div className="flex items-center justify-between gap-3 border-b border-[#3BA7F2]/20 pb-3">
-              <h2 className="text-sm font-semibold text-[#0B3D91]">
-                Settlement & Action Controls
-              </h2>
-              <button
-                type="button"
-                onClick={() => {
-                  setReceiptEscrow(escrow);
-                  setReceiptAnimated(false);
-                  setReceiptOpen(true);
-                }}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[#3BA7F2]/25 bg-white px-2.5 py-1.5 font-mono text-[10px] font-semibold text-[#0B3D91] transition hover:border-[#3BA7F2] hover:bg-[#E8F6FF]"
-              >
-                <Receipt className="h-3 w-3 text-[#3BA7F2]" />
-                Invoice / Bill
-              </button>
-            </div>
+            <h2 className="text-sm font-semibold text-[#0B3D91] border-b border-[#3BA7F2]/20 pb-3">
+              Settlement & Action Controls
+            </h2>
 
             <div className="rounded-lg border border-[#3BA7F2]/25 bg-[#E8F6FF]/75 p-3.5 space-y-2 text-xs">
               <div className="flex justify-between">
@@ -409,15 +404,12 @@ export default function EscrowDetailPage() {
 
             {escrow.status === "Submitted" && (
               <div className="space-y-3">
-                <ApproveUnlockButton
-                  amountRaw={escrow.amount}
-                  onApprove={async () => {
-                    const updated = await approveAndUnlock(escrow.publicKey);
-                    setReceiptEscrow(updated);
-                    setReceiptAnimated(true);
-                    setReceiptOpen(true);
-                  }}
-                />
+                <div className="rounded-lg border border-[#3BA7F2]/25 bg-[#E8F6FF]/75 p-3.5 text-xs text-[#1E4E8C]">
+                  <div className="font-semibold text-[#0B3D91]">Client authorization required</div>
+                  <p className="mt-1 leading-relaxed">
+                    Use the tactile vault dial in the Decryption Key Vault. The existing settlement authorization remains the only action that can move this escrow to Completed.
+                  </p>
+                </div>
                 <Button
                   variant="danger"
                   size="md"
@@ -455,17 +447,6 @@ export default function EscrowDetailPage() {
         </div>
       </div>
 
-      <SettlementReceipt
-        escrow={receiptEscrow ?? escrow}
-        open={receiptOpen}
-        animated={receiptAnimated}
-        onClose={() => {
-          setReceiptOpen(false);
-          setReceiptAnimated(false);
-          setReceiptEscrow(null);
-        }}
-      />
-
       <SubmitDeliverableModal
         open={submitModalOpen}
         onClose={() => setSubmitModalOpen(false)}
@@ -484,6 +465,15 @@ export default function EscrowDetailPage() {
           await raiseDispute(escrow.publicKey, reason);
         }}
       />
+
+      {receiptEscrow && (
+        <SettlementReceipt
+          escrow={receiptEscrow}
+          open
+          animated
+          onClose={() => setReceiptEscrow(null)}
+        />
+      )}
     </div>
   );
 }
