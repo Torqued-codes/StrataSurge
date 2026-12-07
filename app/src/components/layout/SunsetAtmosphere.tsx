@@ -31,7 +31,6 @@ export function SunsetAtmosphere() {
           aria-hidden="true"
           className="bg-architectural-grid pointer-events-none fixed inset-0 z-[1]"
         />
-
       </>
     );
   }
@@ -58,38 +57,11 @@ export function SunsetAtmosphere() {
         className="bg-architectural-grid pointer-events-none fixed inset-0 z-[1]"
       />
 
-      {/* Layer 2: Solar Orb & Sunset Horizon Glow */}
+      {/* Layer 2: Sunset Horizon Glow — no 3D orb/canvas/mesh */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-[2] overflow-hidden"
       >
-        <div
-          className="absolute left-1/2 top-[12vh] -translate-x-1/2 will-change-transform"
-          style={{
-            transform: reducedMotion
-              ? "translate3d(-50%, 42vh, 0) scale(0.72)"
-              : "translate3d(-50%, var(--ss-orb-y, -8vh), 0) scale(var(--ss-orb-scale, 1))",
-            opacity: reducedMotion ? 0.28 : "var(--ss-orb-opacity, 1)",
-          }}
-        >
-          <div
-            className={`h-56 w-56 rounded-full sm:h-72 sm:w-72 ${
-              lowPower ? "" : "blur-2xl"
-            }`}
-            style={{
-              background:
-                "radial-gradient(circle, rgba(34, 211, 238, 0.55) 0%, rgba(167, 139, 250, 0.45) 48%, rgba(124, 58, 237, 0) 75%)",
-            }}
-          />
-          <div
-            className="absolute inset-8 rounded-full border border-[#22D3EE]/35"
-            style={{
-              background:
-                "radial-gradient(circle at 35% 35%, rgba(237, 233, 254, 0.9), rgba(34, 211, 238, 0.45) 55%, rgba(124, 58, 237, 0.2) 100%)",
-            }}
-          />
-        </div>
-
         <div
           className={`absolute inset-x-0 bottom-0 h-[36vh] ${
             lowPower ? "" : "blur-xl"
