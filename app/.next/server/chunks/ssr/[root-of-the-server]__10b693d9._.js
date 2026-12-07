@@ -892,7 +892,7 @@ function CreateEscrowForm({ onCreate, onChangePreview }) {
                 amountUsdc,
                 deadlineTimestamp
             });
-            router.push(`/escrow/${created.publicKey}`);
+            router.push(`/escrow/${created.publicKey}?receipt=created`);
         } catch (err) {
             setError(err instanceof Error ? err.message : "Failed to create escrow.");
         } finally{

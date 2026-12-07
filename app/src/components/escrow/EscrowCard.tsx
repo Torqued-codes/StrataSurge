@@ -7,6 +7,7 @@ import {
   Copy,
   FileCheck2,
   Lock,
+  Receipt,
   Unlock,
 } from "lucide-react";
 import { EscrowState } from "@/types/escrow";
@@ -17,6 +18,7 @@ import {
 } from "@/lib/constants";
 import { Card } from "@/components/ui/Card";
 import { StatusBadge } from "./StatusBadge";
+import { SettlementReceipt } from "./SettlementReceipt";
 
 interface EscrowCardProps {
   escrow: EscrowState;
@@ -75,6 +77,7 @@ export function EscrowCard({ escrow, activeWallet }: EscrowCardProps) {
   const isProvider = activeWallet === escrow.provider;
   const isUnlocked = escrow.status === "Completed" || escrow.status === "Resolved";
   const [now, setNow] = useState(() => Math.floor(Date.now() / 1000));
+  const [invoiceOpen, setInvoiceOpen] = useState(false);
 
   useEffect(() => {
     const timer = window.setInterval(() => setNow(Math.floor(Date.now() / 1000)), 30_000);
@@ -202,13 +205,37 @@ export function EscrowCard({ escrow, activeWallet }: EscrowCardProps) {
           </span>
         </div>
 
-        <Link
-          href={`/escrow/${escrow.publicKey}`}
-          className="flex items-center justify-end text-xs font-semibold text-[#0B3D91] transition-colors hover:text-[#3BA7F2]"
-        >
-          Inspect Vault
-          <ArrowUpRight className="ml-1 h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </Link>
+        <div className="flex items-center justify-between gap-2">
+          <Link
+            href={`/escrow/${escrow.publicKey}`}
+            className="flex items-center text-xs font-semibold text-[#0B3D91] transition-colors hover:text-[#3BA7F2]"
+          >
+            Inspect Vault
+            <ArrowUpRight className="ml-1 h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </Link>
+
+          {(escrow.status === "Funded" || escrow.status === "Completed") && (
+            <button
+              type="button"
+              onClick={(event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                setInvoiceOpen(true);
+              }}
+              className="inline-flex items-center gap-1.5 rounded-md border border-[#3BA7F2]/25 bg-white/80 px-2.5 py-1.5 font-mono text-[10px] font-semibold text-[#0B3D91] transition-all hover:-translate-y-0.5 hover:border-[#3BA7F2]/60 hover:bg-[#E8F6FF]"
+              aria-label={`Open invoice for escrow #${escrow.escrowId}`}
+            >
+              <Receipt className="h-3 w-3 text-[#3BA7F2]" />
+              Invoice / Bill
+            </button>
+          )}
+        </div>
+
+        <SettlementReceipt
+          escrow={escrow}
+          open={invoiceOpen}
+          onClose={() => setInvoiceOpen(false)}
+        />
       </div>
     </Card>
   );

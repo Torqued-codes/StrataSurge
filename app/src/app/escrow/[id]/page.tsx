@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import {
@@ -13,6 +13,7 @@ import {
   Unlock,
   UploadCloud,
   XCircle,
+  Receipt,
 } from "lucide-react";
 import { useEscrows } from "@/hooks/useEscrows";
 import {
@@ -30,6 +31,8 @@ import { StatusBadge } from "@/components/escrow/StatusBadge";
 import { SubmitDeliverableModal } from "@/components/escrow/SubmitDeliverableModal";
 import { ApproveUnlockButton } from "@/components/escrow/ApproveUnlockButton";
 import { DisputeModal } from "@/components/escrow/DisputeModal";
+import type { EscrowState } from "@/types/escrow";
+import { SettlementReceipt } from "@/components/escrow/SettlementReceipt";
 
 const STEPPER = ["Funded", "Submitted", "Review / Dispute", "Settled"] as const;
 
@@ -52,12 +55,32 @@ export default function EscrowDetailPage() {
   const [decryptedText, setDecryptedText] = useState<string | null>(null);
   const [decrypting, setDecrypting] = useState(false);
   const [copiedKey, setCopiedKey] = useState(false);
+  const [receiptOpen, setReceiptOpen] = useState(false);
+  const [receiptAnimated, setReceiptAnimated] = useState(false);
+  const [receiptEscrow, setReceiptEscrow] = useState<EscrowState | null>(null);
 
   const vaultAddress = useMemo(() => {
     if (!escrow) return "";
     const pk = safePublicKey(escrow.publicKey);
     if (!pk) return "";
     return getVaultPda(pk)[0].toBase58();
+  }, [escrow]);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !escrow) return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("receipt") === "created") {
+      setReceiptEscrow(escrow);
+      setReceiptAnimated(true);
+      setReceiptOpen(true);
+      params.delete("receipt");
+      const query = params.toString();
+      window.history.replaceState(
+        {},
+        "",
+        `${window.location.pathname}${query ? `?${query}` : ""}`
+      );
+    }
   }, [escrow]);
 
   if (!escrow) {
@@ -329,9 +352,23 @@ export default function EscrowDetailPage() {
         {/* Right: Role-Aware Action Panels */}
         <div className="lg:col-span-5 space-y-6">
           <Card elevated className="p-6 space-y-4">
-            <h2 className="text-sm font-semibold text-[#0B3D91] border-b border-[#3BA7F2]/20 pb-3">
-              Settlement & Action Controls
-            </h2>
+            <div className="flex items-center justify-between gap-3 border-b border-[#3BA7F2]/20 pb-3">
+              <h2 className="text-sm font-semibold text-[#0B3D91]">
+                Settlement & Action Controls
+              </h2>
+              <button
+                type="button"
+                onClick={() => {
+                  setReceiptEscrow(escrow);
+                  setReceiptAnimated(false);
+                  setReceiptOpen(true);
+                }}
+                className="inline-flex items-center gap-1.5 rounded-md border border-[#3BA7F2]/25 bg-white px-2.5 py-1.5 font-mono text-[10px] font-semibold text-[#0B3D91] transition hover:border-[#3BA7F2] hover:bg-[#E8F6FF]"
+              >
+                <Receipt className="h-3 w-3 text-[#3BA7F2]" />
+                Invoice / Bill
+              </button>
+            </div>
 
             <div className="rounded-lg border border-[#3BA7F2]/25 bg-[#E8F6FF]/75 p-3.5 space-y-2 text-xs">
               <div className="flex justify-between">
@@ -375,7 +412,10 @@ export default function EscrowDetailPage() {
                 <ApproveUnlockButton
                   amountRaw={escrow.amount}
                   onApprove={async () => {
-                    await approveAndUnlock(escrow.publicKey);
+                    const updated = await approveAndUnlock(escrow.publicKey);
+                    setReceiptEscrow(updated);
+                    setReceiptAnimated(true);
+                    setReceiptOpen(true);
                   }}
                 />
                 <Button
@@ -414,6 +454,17 @@ export default function EscrowDetailPage() {
           </Card>
         </div>
       </div>
+
+      <SettlementReceipt
+        escrow={receiptEscrow ?? escrow}
+        open={receiptOpen}
+        animated={receiptAnimated}
+        onClose={() => {
+          setReceiptOpen(false);
+          setReceiptAnimated(false);
+          setReceiptEscrow(null);
+        }}
+      />
 
       <SubmitDeliverableModal
         open={submitModalOpen}
