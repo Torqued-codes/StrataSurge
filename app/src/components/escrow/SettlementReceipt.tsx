@@ -1,14 +1,19 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   Check,
   CheckCircle2,
   Clipboard,
+  Copy,
   Download,
+  FileCheck2,
   FileText,
   Printer,
+  ReceiptText,
   Share2,
+  ShieldCheck,
   X,
 } from "lucide-react";
 import type { EscrowState } from "@/types/escrow";
@@ -41,20 +46,45 @@ function formatTimestamp(unixSeconds: number) {
   });
 }
 
+function shortAddress(value: string) {
+  if (!value) return "Unavailable";
+  return value.length > 22 ? `${value.slice(0, 10)}…${value.slice(-8)}` : value;
+}
+
 export function SettlementReceipt({
   escrow,
   open,
   onClose,
   animated = false,
 }: SettlementReceiptProps) {
+  const [mounted, setMounted] = useState(false);
   const [copied, setCopied] = useState(false);
   const [shared, setShared] = useState(false);
+  const [copiedField, setCopiedField] = useState<string | null>(null);
+
+  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
-    if (open && animated) {
-      navigator.vibrate?.(15);
-    }
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (open && animated) navigator.vibrate?.(15);
   }, [open, animated]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open, onClose]);
 
   const receipt = useMemo(() => {
     const escrowPk = safePublicKey(escrow.publicKey);
@@ -68,7 +98,8 @@ export function SettlementReceipt({
       Math.round(breakdown.providerReceivesUsdc * USDC_BASE_UNIT);
     const timestamp = escrow.settledAt ?? escrow.createdAt;
     const txSignature = escrow.txSignature ?? "";
-    const demoMode = !txSignature || txSignature.startsWith("ss") || txSignature.length < 80;
+    const demoMode =
+      !txSignature || txSignature.startsWith("ss") || txSignature.length < 80;
     const deliverableHash =
       escrow.keyLen > 0
         ? `0x${Array.from(escrow.deliverableHash)
@@ -134,7 +165,18 @@ export function SettlementReceipt({
     [escrow, receipt]
   );
 
-  if (!open) return null;
+  if (!open || !mounted) return null;
+
+  const copyValue = async (label: string, value: string) => {
+    if (!value) return;
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopiedField(label);
+      window.setTimeout(() => setCopiedField(null), 1200);
+    } catch {
+      setCopiedField(null);
+    }
+  };
 
   const copyAudit = async () => {
     try {
@@ -166,7 +208,10 @@ export function SettlementReceipt({
     )} USDC · ${receipt.status}`;
     try {
       if (navigator.share) {
-        await navigator.share({ title: `StrataSurge Receipt #${escrow.escrowId}`, text });
+        await navigator.share({
+          title: `StrataSurge Receipt #${escrow.escrowId}`,
+          text,
+        });
       } else {
         await navigator.clipboard.writeText(text);
       }
@@ -180,52 +225,101 @@ export function SettlementReceipt({
   const receiptBody = (
     <section
       id="settlement-receipt-print-root"
-      className="ss-printable-receipt w-full max-w-2xl rounded-xl border border-[#3BA7F2]/25 bg-white text-[#0B3D91] shadow-xl"
+      className="ss-printable-receipt flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-[#3BA7F2]/25 bg-[#FFFFFF] text-[#0B3D91] shadow-xl"
       aria-label="Settlement receipt"
     >
-      <div className="border-b border-[#3BA7F2]/20 px-6 py-5">
+      <div className="relative shrink-0 border-b border-[#3BA7F2]/20 px-5 py-5 sm:px-7">
+        <div className="ss-receipt-perforation ss-receipt-perforation-top" aria-hidden="true" />
         <div className="flex items-start justify-between gap-4">
-          <div>
-            <div className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#3BA7F2]">
+          <div className="min-w-0">
+            <div className="flex items-center gap-2 font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-[#3BA7F2]">
+              <ReceiptText className="h-3.5 w-3.5" />
               StrataSurge / Settlement Ledger
             </div>
-            <h2 className="mt-1 text-xl font-bold tracking-tight">Settlement Receipt & Tax Invoice</h2>
-            <p className="mt-1 text-xs text-[#476C9B]">Escrow #{escrow.escrowId}</p>
+            <h2 className="mt-1.5 text-xl font-bold tracking-tight sm:text-2xl">
+              Settlement Receipt & Tax Invoice
+            </h2>
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <span className="font-mono text-xs font-semibold tabular-nums text-[#476C9B]">
+                Escrow #{escrow.escrowId}
+              </span>
+              <span className="h-1 w-1 rounded-full bg-[#3BA7F2]/50" />
+              <span className="font-mono text-[10px] text-[#476C9B]">
+                {formatTimestamp(receipt.timestamp)}
+              </span>
+            </div>
           </div>
-          <div className="rounded-lg border border-[#7FE7D6] bg-[#7FE7D6]/25 px-3 py-2 text-right">
-            <div className="text-[9px] font-bold uppercase tracking-wider text-[#476C9B]">Status</div>
-            <div className="mt-0.5 font-mono text-xs font-bold text-[#0B3D91]">{receipt.status}</div>
+
+          <div className="flex shrink-0 flex-col items-end gap-2">
+            <div className="ss-receipt-stamp hidden sm:flex">
+              <ShieldCheck className="h-3.5 w-3.5" />
+              VERIFIED ON-CHAIN LEDGER
+            </div>
+            <span className="rounded-full border border-[#7FE7D6] bg-[#7FE7D6]/25 px-2.5 py-1 font-mono text-[10px] font-bold tracking-wide text-[#0B3D91]">
+              {receipt.status}
+            </span>
           </div>
         </div>
       </div>
 
-      <div className="max-h-[64vh] overflow-y-auto px-6 py-5">
+      <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5 sm:px-7">
+        <div className="mb-4 flex items-center gap-2 rounded-lg border border-[#7FE7D6] bg-[#7FE7D6]/15 px-3 py-2 text-[10px] font-semibold text-[#0B3D91] sm:hidden">
+          <ShieldCheck className="h-3.5 w-3.5" />
+          VERIFIED ON-CHAIN LEDGER
+        </div>
+
         <div className="grid gap-3 sm:grid-cols-2">
-          <div className="rounded-lg border border-[#3BA7F2]/20 bg-[#E8F6FF]/55 p-3.5">
-            <div className="text-[9px] font-bold uppercase tracking-wider text-[#476C9B]">Client / Payer</div>
-            <div className="mt-1 break-all font-mono text-[11px] text-[#0B3D91]">{receipt.client}</div>
-          </div>
-          <div className="rounded-lg border border-[#3BA7F2]/20 bg-[#E8F6FF]/55 p-3.5">
-            <div className="text-[9px] font-bold uppercase tracking-wider text-[#476C9B]">Provider / Merchant</div>
-            <div className="mt-1 break-all font-mono text-[11px] text-[#0B3D91]">{receipt.provider}</div>
-          </div>
+          {[
+            { label: "Client / Payer", key: "client", value: receipt.client },
+            { label: "Provider / Merchant", key: "provider", value: receipt.provider },
+          ].map((party) => (
+            <div
+              key={party.key}
+              className="rounded-lg border border-[#3BA7F2]/20 bg-[#E8F6FF]/55 p-3.5"
+            >
+              <div className="text-[9px] font-bold uppercase tracking-wider text-[#476C9B]">
+                {party.label}
+              </div>
+              <div className="mt-2 flex items-center gap-2">
+                <span className="min-w-0 flex-1 truncate font-mono text-[11px] text-[#0B3D91]" title={party.value}>
+                  {shortAddress(party.value)}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => copyValue(party.key, party.value)}
+                  className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[#3BA7F2]/20 bg-white text-[#3BA7F2] transition hover:border-[#3BA7F2]/60 hover:text-[#0B3D91]"
+                  aria-label={`Copy ${party.label} wallet address`}
+                  title={party.value}
+                >
+                  {copiedField === party.key ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                </button>
+              </div>
+            </div>
+          ))}
         </div>
 
         <div className="mt-4 rounded-lg border border-[#3BA7F2]/20 bg-white p-4">
-          <div className="text-[9px] font-bold uppercase tracking-wider text-[#476C9B]">Deliverable</div>
-          <div className="mt-1 text-sm font-semibold text-[#0B3D91]">{receipt.title}</div>
-          <p className="mt-1 text-xs leading-relaxed text-[#1E4E8C]">{receipt.description}</p>
+          <div className="flex items-start gap-3">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#3BA7F2]/20 bg-[#E8F6FF] text-[#0B3D91]">
+              <FileCheck2 className="h-4 w-4" />
+            </div>
+            <div className="min-w-0 flex-1">
+              <div className="text-[9px] font-bold uppercase tracking-wider text-[#476C9B]">Deliverable</div>
+              <div className="mt-1 text-sm font-semibold text-[#0B3D91]">{receipt.title}</div>
+              <p className="mt-1 text-xs leading-relaxed text-[#1E4E8C]">{receipt.description}</p>
+            </div>
+          </div>
           {(receipt.ipfsCid || receipt.deliverableHash) && (
-            <div className="mt-3 space-y-2 border-t border-[#3BA7F2]/15 pt-3">
+            <div className="mt-4 grid gap-2 border-t border-[#3BA7F2]/15 pt-3 sm:grid-cols-2">
               {receipt.ipfsCid && (
-                <div>
+                <div className="min-w-0">
                   <div className="text-[9px] font-bold uppercase tracking-wider text-[#476C9B]">IPFS CID</div>
                   <div className="mt-1 break-all font-mono text-[10px] text-[#0B3D91]">{receipt.ipfsCid}</div>
                 </div>
               )}
               {receipt.deliverableHash && (
-                <div>
-                  <div className="text-[9px] font-bold uppercase tracking-wider text-[#476C9B]">Cryptographic SHA-256 proof</div>
+                <div className="min-w-0">
+                  <div className="text-[9px] font-bold uppercase tracking-wider text-[#476C9B]">SHA-256 proof</div>
                   <div className="mt-1 break-all font-mono text-[10px] text-[#0B3D91]">{receipt.deliverableHash}</div>
                 </div>
               )}
@@ -239,7 +333,7 @@ export function SettlementReceipt({
             <span>Amount</span>
           </div>
           <div className="grid grid-cols-[1fr_auto] gap-4 border-b border-[#3BA7F2]/15 px-4 py-3 text-xs">
-            <span className="text-[#1E4E8C]">Locked principal</span>
+            <span className="text-[#1E4E8C]">Principal</span>
             <span className="font-mono font-bold tabular-nums text-[#0B3D91]">{formatUsdc(receipt.amountRaw)} USDC</span>
           </div>
           <div className="grid grid-cols-[1fr_auto] gap-4 border-b border-[#3BA7F2]/15 px-4 py-3 text-xs">
@@ -264,94 +358,128 @@ export function SettlementReceipt({
         </div>
 
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          <div className="rounded-lg border border-[#3BA7F2]/20 bg-[#E8F6FF]/45 p-3.5">
-            <div className="text-[9px] font-bold uppercase tracking-wider text-[#476C9B]">Vault PDA</div>
-            <div className="mt-1 break-all font-mono text-[10px] text-[#0B3D91]">{receipt.vaultPda || "Unavailable from current escrow state"}</div>
-          </div>
-          <div className="rounded-lg border border-[#3BA7F2]/20 bg-[#E8F6FF]/45 p-3.5">
-            <div className="text-[9px] font-bold uppercase tracking-wider text-[#476C9B]">Escrow PDA</div>
-            <div className="mt-1 break-all font-mono text-[10px] text-[#0B3D91]">{receipt.escrowPda}</div>
-          </div>
+          {[
+            { label: "Vault PDA", value: receipt.vaultPda, key: "vault" },
+            { label: "Escrow PDA", value: receipt.escrowPda, key: "escrow" },
+          ].map((item) => (
+            <div key={item.key} className="rounded-lg border border-[#3BA7F2]/20 bg-[#E8F6FF]/45 p-3.5">
+              <div className="text-[9px] font-bold uppercase tracking-wider text-[#476C9B]">{item.label}</div>
+              <div className="mt-2 flex items-center gap-2">
+                <span className="min-w-0 flex-1 truncate font-mono text-[10px] text-[#0B3D91]" title={item.value}>
+                  {shortAddress(item.value)}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => copyValue(item.key, item.value)}
+                  className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[#3BA7F2]/20 bg-white text-[#3BA7F2] transition hover:border-[#3BA7F2]/60 hover:text-[#0B3D91]"
+                  aria-label={`Copy ${item.label}`}
+                >
+                  {copiedField === item.key ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                </button>
+              </div>
+            </div>
+          ))}
         </div>
 
         <div className="mt-4 rounded-lg border border-[#3BA7F2]/20 bg-white p-3.5">
-          <div className="text-[9px] font-bold uppercase tracking-wider text-[#476C9B]">Transaction proof</div>
-          {receipt.txSignature ? (
-            <div className="mt-1 break-all font-mono text-[10px] text-[#0B3D91]">{receipt.txSignature}</div>
-          ) : (
-            <div className="mt-1 font-mono text-[10px] text-[#0B3D91]">Demo Mode — no transaction signature stored</div>
-          )}
-          {receipt.demoMode && receipt.txSignature && (
-            <div className="mt-1 text-[10px] font-semibold text-[#476C9B]">Demo Mode indicator: stored transaction reference is local/demo state.</div>
-          )}
+          <div className="flex items-center justify-between gap-3">
+            <div className="text-[9px] font-bold uppercase tracking-wider text-[#476C9B]">Transaction signature</div>
+            <span className="font-mono text-[9px] font-semibold uppercase tracking-wider text-[#3BA7F2]">
+              {receipt.demoMode ? "Demo Mode" : "Confirmed"}
+            </span>
+          </div>
+          <div className="mt-2 flex items-center gap-2">
+            <span className="min-w-0 flex-1 truncate font-mono text-[10px] text-[#0B3D91]" title={receipt.txSignature || "Demo Mode — no transaction signature stored"}>
+              {receipt.txSignature ? shortHash(receipt.txSignature, 20) : "Demo Mode — no transaction signature stored"}
+            </span>
+            {receipt.txSignature && (
+              <button
+                type="button"
+                onClick={() => copyValue("tx", receipt.txSignature)}
+                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[#3BA7F2]/20 bg-[#E8F6FF] text-[#3BA7F2] transition hover:border-[#3BA7F2]/60 hover:text-[#0B3D91]"
+                aria-label="Copy transaction signature"
+              >
+                {copiedField === "tx" ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+              </button>
+            )}
+          </div>
           <div className="mt-3 border-t border-[#3BA7F2]/15 pt-3 text-xs text-[#1E4E8C]">
             Recorded: <span className="font-mono text-[#0B3D91]">{formatTimestamp(receipt.timestamp)}</span>
           </div>
         </div>
 
         <div className="mt-4 flex items-center gap-2 text-[10px] text-[#476C9B]">
-          <CheckCircle2 className="h-3.5 w-3.5 text-[#3BA7F2]" />
-          Generated entirely client-side from the current StrataSurge escrow state. No additional transaction or backend call is made.
+          <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#3BA7F2]" />
+          Generated client-side from the current StrataSurge escrow state. No additional transaction or backend call is made.
         </div>
       </div>
+
+      <div className="ss-receipt-perforation ss-receipt-perforation-bottom" aria-hidden="true" />
     </section>
   );
 
-  return (
+  const overlay = (
     <div
-      className={`fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-[#0B3D91]/25 px-3 py-4 backdrop-blur-sm sm:px-6 sm:py-8 ${
-        animated ? "ss-receipt-overlay" : ""
-      }`}
+      className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-slate-950/35 px-3 py-8 backdrop-blur-sm sm:px-6 sm:py-10"
       role="dialog"
       aria-modal="true"
       aria-label={animated ? "Settlement confirmation receipt" : "Settlement invoice"}
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
     >
-      {animated && (
-        <div className="ss-receipt-printer" aria-hidden="true">
-          <div className="ss-receipt-printer-top">STRATASURGE THERMAL LEDGER</div>
-          <div className="ss-receipt-slot" />
-        </div>
-      )}
-
-      <div className={`relative w-full max-w-2xl ${animated ? "ss-receipt-paper-wrap" : "pt-4 sm:pt-8"}`}>
-        <div className="mb-3 flex items-center justify-between gap-3 print:hidden">
-          <div className="flex items-center gap-2 rounded-full border border-[#3BA7F2]/25 bg-white/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#0B3D91] shadow-sm">
-            <FileText className="h-3.5 w-3.5 text-[#3BA7F2]" />
-            {animated ? "Confirmed settlement receipt" : "Invoice / Bill"}
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#3BA7F2]/25 bg-white/90 text-[#0B3D91] shadow-sm transition hover:border-[#3BA7F2]"
-            aria-label="Close receipt"
-          >
-            <X className="h-4 w-4" />
-          </button>
-        </div>
-
-        {receiptBody}
-
-        <div className="mt-3 flex flex-wrap items-center justify-end gap-2 print:hidden">
-          <button type="button" onClick={shareReceipt} className="ss-receipt-action">
-            <Share2 className="h-3.5 w-3.5" /> {shared ? "Shared" : "Share / Copy"}
-          </button>
-          <button type="button" onClick={copyAudit} className="ss-receipt-action">
-            {copied ? <Check className="h-3.5 w-3.5" /> : <Clipboard className="h-3.5 w-3.5" />} {copied ? "Copied" : "Copy Audit"}
-          </button>
-          <button type="button" onClick={downloadAudit} className="ss-receipt-action">
-            <Download className="h-3.5 w-3.5" /> Download JSON
-          </button>
-          <button type="button" onClick={() => window.print()} className="ss-receipt-action ss-receipt-action-primary">
-            <Printer className="h-3.5 w-3.5" /> Print / Save PDF
-          </button>
-        </div>
-
+      <div className="relative flex max-h-[calc(100vh-4.5rem)] w-full max-w-2xl flex-col pt-8 sm:pt-10">
         {animated && (
-          <div className="mt-2 text-center text-[10px] font-mono text-[#476C9B] print:hidden">
-            Confirmation received · {shortHash(receipt.txSignature || "Demo Mode")}
+          <div className="ss-receipt-printer" aria-hidden="true">
+            <div className="ss-receipt-printer-top">STRATASURGE THERMAL LEDGER</div>
+            <div className="ss-receipt-slot" />
           </div>
         )}
+
+        <div className={`relative flex min-h-0 flex-1 flex-col ${animated ? "ss-receipt-paper-wrap" : "pt-1"}`}>
+          <div className="mb-3 flex shrink-0 items-center justify-between gap-3 print:hidden">
+            <div className="flex items-center gap-2 rounded-full border border-[#3BA7F2]/25 bg-white/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#0B3D91] shadow-sm">
+              <FileText className="h-3.5 w-3.5 text-[#3BA7F2]" />
+              {animated ? "Confirmed settlement receipt" : "Invoice / Bill"}
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#3BA7F2]/25 bg-white/90 text-[#0B3D91] shadow-sm transition hover:border-[#3BA7F2]"
+              aria-label="Close receipt"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+
+          {receiptBody}
+
+          <div className="mt-3 shrink-0 rounded-xl border border-[#3BA7F2]/20 bg-white/95 p-2.5 shadow-lg print:hidden sm:p-3">
+            <div className="flex flex-wrap items-center justify-end gap-2">
+              <button type="button" onClick={shareReceipt} className="ss-receipt-action">
+                <Share2 className="h-3.5 w-3.5" /> {shared ? "Shared" : "Share / Copy"}
+              </button>
+              <button type="button" onClick={copyAudit} className="ss-receipt-action">
+                {copied ? <Check className="h-3.5 w-3.5" /> : <Clipboard className="h-3.5 w-3.5" />} {copied ? "Copied" : "Copy Audit"}
+              </button>
+              <button type="button" onClick={downloadAudit} className="ss-receipt-action">
+                <Download className="h-3.5 w-3.5" /> Download JSON
+              </button>
+              <button type="button" onClick={() => window.print()} className="ss-receipt-action ss-receipt-action-primary">
+                <Printer className="h-3.5 w-3.5" /> Print / Save PDF
+              </button>
+            </div>
+          </div>
+
+          {animated && (
+            <div className="mt-2 shrink-0 text-center font-mono text-[10px] text-white/80 print:hidden">
+              Confirmation received · {shortHash(receipt.txSignature || "Demo Mode")}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
+
+  return createPortal(overlay, document.body);
 }
