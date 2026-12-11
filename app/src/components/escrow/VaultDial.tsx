@@ -7,21 +7,17 @@ interface VaultDialProps {
   mode: "authorize" | "unseal";
   onAuthorize: () => Promise<void>;
   protectedContent: React.ReactNode;
+  requiredTurns?: number;
 }
 
 type DialPhase = "locked" | "arming" | "opening" | "open";
 
-const TARGET_ANGLE = 300;
+const DEFAULT_REQUIRED_TURNS = 3;
 const DETENT_SIZE = 10;
-const TARGET_TOLERANCE = 7;
+const TURN_DETENTS = 360 / DETENT_SIZE;
 
 function normalizeAngle(angle: number) {
   return ((angle % 360) + 360) % 360;
-}
-
-function angularDistance(a: number, b: number) {
-  const delta = Math.abs(normalizeAngle(a) - normalizeAngle(b));
-  return Math.min(delta, 360 - delta);
 }
 
 function pointerAngle(event: PointerEvent | React.PointerEvent, element: HTMLElement) {
@@ -31,20 +27,23 @@ function pointerAngle(event: PointerEvent | React.PointerEvent, element: HTMLEle
   return normalizeAngle((Math.atan2(event.clientY - cy, event.clientX - cx) * 180) / Math.PI + 90);
 }
 
-export function VaultDial({ mode, onAuthorize, protectedContent }: VaultDialProps) {
-  const [angle, setAngle] = useState(0);
+export function VaultDial({ mode, onAuthorize, protectedContent, requiredTurns = DEFAULT_REQUIRED_TURNS }: VaultDialProps) {
+  const safeRequiredTurns = Math.max(1, Math.round(requiredTurns));
+  const totalRotation = safeRequiredTurns * 360;
+  const [rotation, setRotation] = useState(0);
   const [phase, setPhase] = useState<DialPhase>("locked");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [detent, setDetent] = useState(0);
-  const angleRef = useRef(0);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const rotationRef = useRef(0);
   const draggingRef = useRef(false);
   const previousPointerAngleRef = useRef(0);
   const velocityRef = useRef(0);
   const animationFrameRef = useRef<number | null>(null);
   const lastTimeRef = useRef(0);
   const lastDetentRef = useRef(0);
+  const lastTurnRef = useRef(0);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -70,70 +69,90 @@ export function VaultDial({ mode, onAuthorize, protectedContent }: VaultDialProp
     velocityRef.current = 0;
   }, []);
 
-  const updateDetent = useCallback((nextAngle: number) => {
-    const nextDetent = Math.round(normalizeAngle(nextAngle) / DETENT_SIZE);
-    if (nextDetent !== lastDetentRef.current) {
-      lastDetentRef.current = nextDetent;
-      setDetent(nextDetent);
-      if (typeof navigator !== "undefined") navigator.vibrate?.(8);
-    }
+  const pulse = useCallback((duration: number) => {
+    if (typeof navigator !== "undefined") navigator.vibrate?.(duration);
   }, []);
 
-  const applyAngle = useCallback(
-    (nextAngle: number) => {
-      const normalized = normalizeAngle(nextAngle);
-      angleRef.current = normalized;
-      setAngle(normalized);
-      updateDetent(normalized);
+  const updateDetentFeedback = useCallback(
+    (nextRotation: number) => {
+      const nextDetent = Math.floor(nextRotation / DETENT_SIZE);
+      if (nextDetent !== lastDetentRef.current) {
+        const crossed = Math.abs(nextDetent - lastDetentRef.current);
+        lastDetentRef.current = nextDetent;
+        setDetent(nextDetent % TURN_DETENTS);
+        pulse(crossed > 1 ? 6 : 6);
+      }
+
+      const nextTurn = Math.floor(nextRotation / 360);
+      if (nextTurn !== lastTurnRef.current) {
+        if (nextTurn > lastTurnRef.current && nextTurn > 0) pulse(12);
+        lastTurnRef.current = nextTurn;
+      }
+    },
+    [pulse]
+  );
+
+  const applyRotation = useCallback(
+    (nextRotation: number) => {
+      const clamped = Math.min(totalRotation, Math.max(0, nextRotation));
+      rotationRef.current = clamped;
+      setRotation(clamped);
+      updateDetentFeedback(clamped);
       setError(null);
     },
-    [updateDetent]
+    [totalRotation, updateDetentFeedback]
   );
 
   const resetLocked = useCallback(() => {
     stopMomentum();
     setBusy(false);
     setPhase("locked");
-    angleRef.current = 0;
-    setAngle(0);
+    rotationRef.current = 0;
+    setRotation(0);
     setError(null);
     setDetent(0);
     lastDetentRef.current = 0;
+    lastTurnRef.current = 0;
   }, [stopMomentum]);
 
-  const authorize = useCallback(async (forceTarget = false) => {
-    if (busy || phase === "opening" || phase === "open") return;
+  const authorize = useCallback(
+    async (forceFallback = false) => {
+      if (busy || phase === "opening" || phase === "open") return;
 
-    if (!forceTarget && angularDistance(angleRef.current, TARGET_ANGLE) > TARGET_TOLERANCE) {
-      setError(`Dial is ${Math.ceil(angularDistance(angle, TARGET_ANGLE))}° from the authorization notch.`);
-      return;
-    }
-
-    stopMomentum();
-    setBusy(true);
-    setPhase("arming");
-    setError(null);
-
-    try {
-      await onAuthorize();
-      angleRef.current = TARGET_ANGLE;
-      setAngle(TARGET_ANGLE);
-      setPhase("opening");
-      setBusy(false);
-
-      if (reducedMotion) {
-        setPhase("open");
-      } else {
-        window.setTimeout(() => setPhase("open"), 520);
+      const fullyRotated = rotationRef.current >= totalRotation;
+      if (!forceFallback && !fullyRotated) {
+        setError(`${Math.max(0, safeRequiredTurns - Math.floor(rotation / 360))} full clockwise turn${safeRequiredTurns === 1 ? "" : "s"} remaining before authorization.`);
+        return;
       }
-    } catch (cause) {
-      setBusy(false);
-      setPhase("locked");
-      angleRef.current = 0;
-      setAngle(0);
-      setError(cause instanceof Error ? cause.message : "Authorization failed. The vault remains locked.");
-    }
-  }, [angle, busy, onAuthorize, phase, reducedMotion, stopMomentum]);
+
+      stopMomentum();
+      setBusy(true);
+      setPhase("arming");
+      setError(null);
+
+      try {
+        await onAuthorize();
+        rotationRef.current = totalRotation;
+        setRotation(totalRotation);
+        setPhase("opening");
+        setBusy(false);
+
+        if (reducedMotion) {
+          setPhase("open");
+        } else {
+          window.setTimeout(() => setPhase("open"), 520);
+        }
+      } catch (cause) {
+        setBusy(false);
+        setPhase("locked");
+        rotationRef.current = 0;
+        setRotation(0);
+        setError(cause instanceof Error ? cause.message : "Authorization failed. The vault remains locked.");
+        lastDetentRef.current = 0;
+        lastTurnRef.current = 0;
+        setDetent(0);
+      }
+    }, [busy, onAuthorize, phase, reducedMotion, rotation, safeRequiredTurns, stopMomentum, totalRotation]);
 
   const releaseDial = useCallback(() => {
     if (!draggingRef.current) return;
@@ -145,29 +164,22 @@ export function VaultDial({ mode, onAuthorize, protectedContent }: VaultDialProp
         const dt = Math.min(32, now - lastTimeRef.current);
         lastTimeRef.current = now;
         velocityRef.current *= Math.pow(0.91, dt / 16);
-        const next = angleRef.current + velocityRef.current * (dt / 16);
-        applyAngle(next);
+        const next = Math.min(totalRotation, Math.max(0, rotationRef.current + velocityRef.current * (dt / 16)));
+        applyRotation(next);
 
-        if (Math.abs(velocityRef.current) > 0.012) {
+        if (Math.abs(velocityRef.current) > 0.012 && next > 0 && next < totalRotation) {
           animationFrameRef.current = requestAnimationFrame(tick);
         } else {
           animationFrameRef.current = null;
           velocityRef.current = 0;
-          if (angularDistance(next, TARGET_ANGLE) <= TARGET_TOLERANCE) {
-            angleRef.current = TARGET_ANGLE;
-            setAngle(TARGET_ANGLE);
-            void authorize();
-          }
+          if (next >= totalRotation) void authorize();
         }
       };
       animationFrameRef.current = requestAnimationFrame(tick);
-    } else if (angularDistance(angle, TARGET_ANGLE) <= TARGET_TOLERANCE) {
-      angleRef.current = TARGET_ANGLE;
-      angleRef.current = TARGET_ANGLE;
-      setAngle(TARGET_ANGLE);
+    } else if (rotationRef.current >= totalRotation) {
       void authorize();
     }
-  }, [angle, applyAngle, authorize, reducedMotion]);
+  }, [applyRotation, authorize, reducedMotion, totalRotation]);
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     if (busy || phase === "open" || phase === "opening") return;
@@ -192,27 +204,33 @@ export function VaultDial({ mode, onAuthorize, protectedContent }: VaultDialProp
     velocityRef.current = delta / dt;
     lastTimeRef.current = now;
     previousPointerAngleRef.current = nextPointerAngle;
-    applyAngle(angleRef.current + delta);
+    applyRotation(rotationRef.current + delta);
   };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (busy || phase === "open" || phase === "opening") return;
     if (event.key === "ArrowRight" || event.key === "ArrowUp") {
       event.preventDefault();
-      applyAngle(angleRef.current + DETENT_SIZE);
+      applyRotation(rotationRef.current + DETENT_SIZE);
+      if (rotationRef.current >= totalRotation) void authorize();
     } else if (event.key === "ArrowLeft" || event.key === "ArrowDown") {
       event.preventDefault();
-      applyAngle(angleRef.current - DETENT_SIZE);
+      applyRotation(rotationRef.current - DETENT_SIZE);
     } else if (event.key === "Enter") {
       event.preventDefault();
       void authorize();
     }
   };
 
-  const isTarget = angularDistance(angle, TARGET_ANGLE) <= TARGET_TOLERANCE;
+  const completedTurns = Math.min(safeRequiredTurns, Math.floor(rotation / 360));
+  const progress = Math.min(100, (rotation / totalRotation) * 100);
+  const isArmed = rotation >= totalRotation;
   const isOpen = phase === "open";
+  const stateLabel = isOpen ? "UNLOCKED" : isArmed ? "ARMED" : "LOCKED";
   const modeLabel = mode === "authorize" ? "Atomic Unlock Authorization" : "AES-256 Key Unseal";
   const actionLabel = mode === "authorize" ? "Authorize & Open Vault" : "Unseal & Open Vault";
+  const circumference = 2 * Math.PI * 98;
+  const progressOffset = circumference * (1 - progress / 100);
 
   return (
     <div className="space-y-4">
@@ -225,7 +243,7 @@ export function VaultDial({ mode, onAuthorize, protectedContent }: VaultDialProp
             </div>
             <h3 className="mt-1 text-sm font-semibold text-[#0B3D91]">{modeLabel}</h3>
             <p className="mt-1 max-w-xl text-[11px] leading-relaxed text-[#476C9B]">
-              The dial is only a confirmation gate. Wallet authorization and the escrow&apos;s confirmed state remain authoritative; rotating the dial alone never reveals protected data.
+              Complete {safeRequiredTurns} full clockwise turns as a tactile confirmation gate. Wallet authorization and the escrow&apos;s confirmed state remain authoritative; rotation alone never reveals protected data.
             </p>
           </div>
           <span className={`rounded-full border px-2 py-1 font-mono text-[9px] font-bold uppercase tracking-wider ${isOpen ? "border-[#7FE7D6] bg-[#7FE7D6]/25 text-[#0B3D91]" : "border-[#3BA7F2]/25 bg-[#E8F6FF] text-[#1E4E8C]"}`}>
@@ -239,8 +257,9 @@ export function VaultDial({ mode, onAuthorize, protectedContent }: VaultDialProp
               role="slider"
               aria-label={`${modeLabel} rotary dial`}
               aria-valuemin={0}
-              aria-valuemax={359}
-              aria-valuenow={Math.round(angle)}
+              aria-valuemax={100}
+              aria-valuenow={Math.round(progress)}
+              aria-valuetext={`${Math.round(progress)} percent, ${completedTurns} of ${safeRequiredTurns} full turns`}
               tabIndex={0}
               onKeyDown={handleKeyDown}
               onPointerDown={handlePointerDown}
@@ -248,27 +267,46 @@ export function VaultDial({ mode, onAuthorize, protectedContent }: VaultDialProp
               onPointerUp={releaseDial}
               onPointerCancel={releaseDial}
               className={`ss-vault-dial ${isOpen ? "ss-vault-dial-open" : ""}`}
-              style={{ "--dial-angle": `${angle}deg` } as React.CSSProperties}
+              style={{ "--dial-angle": `${rotation}deg` } as React.CSSProperties}
             >
+              <svg className="pointer-events-none absolute inset-0 z-0 h-full w-full" viewBox="0 0 210 210" aria-hidden="true">
+                <circle cx="105" cy="105" r="98" fill="none" stroke="rgba(59,167,242,0.16)" strokeWidth="5" />
+                <circle
+                  cx="105"
+                  cy="105"
+                  r="98"
+                  fill="none"
+                  stroke="#3BA7F2"
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                  strokeDasharray={circumference}
+                  strokeDashoffset={progressOffset}
+                  transform="rotate(-90 105 105)"
+                  style={{ transition: reducedMotion ? "none" : "stroke-dashoffset 90ms linear" }}
+                />
+              </svg>
+
               <div className="ss-vault-dial-ticks" aria-hidden="true">
                 {Array.from({ length: 36 }, (_, index) => (
                   <span key={index} className="ss-vault-dial-tick" style={{ transform: `rotate(${index * DETENT_SIZE}deg)` }} />
                 ))}
               </div>
               <div className="ss-vault-dial-face">
-                <div className="ss-vault-dial-target" style={{ transform: `rotate(${TARGET_ANGLE}deg)` }} aria-hidden="true" />
                 <div className="ss-vault-dial-handle" aria-hidden="true">
                   <span />
                 </div>
                 <div className="ss-vault-dial-center">
                   <LockIcon open={isOpen} />
-                  <span className="font-mono text-[9px] font-bold tabular-nums text-[#0B3D91]">{String(Math.round(angle)).padStart(3, "0")}°</span>
+                  <span className="font-mono text-[10px] font-bold tabular-nums text-[#0B3D91]">
+                    {completedTurns}/{safeRequiredTurns}
+                  </span>
+                  <span className="font-mono text-[7px] font-bold uppercase tracking-[0.12em] text-[#476C9B]">TURNS</span>
                 </div>
               </div>
             </div>
             <div className="mt-2 flex items-center justify-between px-1 font-mono text-[9px] uppercase tracking-wider text-[#476C9B]">
               <span>LOCKED</span>
-              <span className={isTarget ? "font-bold text-[#0B3D91]" : ""}>NOTCH {Math.round(TARGET_ANGLE / DETENT_SIZE)}</span>
+              <span className={isArmed ? "font-bold text-[#0B3D91]" : ""}>{completedTurns}/{safeRequiredTurns} TURNS</span>
               <span>OPEN</span>
             </div>
           </div>
@@ -276,16 +314,16 @@ export function VaultDial({ mode, onAuthorize, protectedContent }: VaultDialProp
           <div className="space-y-3">
             <div className="grid grid-cols-3 gap-2 text-center">
               <div className="rounded-lg border border-[#3BA7F2]/20 bg-[#E8F6FF]/60 px-2 py-2">
-                <div className="font-mono text-[9px] uppercase text-[#476C9B]">Detent</div>
-                <div className="mt-0.5 font-mono text-sm font-bold tabular-nums text-[#0B3D91]">{detent}</div>
+                <div className="font-mono text-[9px] uppercase text-[#476C9B]">Turns</div>
+                <div className="mt-0.5 font-mono text-sm font-bold tabular-nums text-[#0B3D91]">{completedTurns} / {safeRequiredTurns}</div>
               </div>
               <div className="rounded-lg border border-[#3BA7F2]/20 bg-white/75 px-2 py-2">
-                <div className="font-mono text-[9px] uppercase text-[#476C9B]">Target</div>
-                <div className="mt-0.5 font-mono text-sm font-bold tabular-nums text-[#0B3D91]">300°</div>
+                <div className="font-mono text-[9px] uppercase text-[#476C9B]">Progress</div>
+                <div className="mt-0.5 font-mono text-sm font-bold tabular-nums text-[#0B3D91]">{Math.round(progress)}%</div>
               </div>
               <div className="rounded-lg border border-[#7FE7D6] bg-[#7FE7D6]/15 px-2 py-2">
                 <div className="font-mono text-[9px] uppercase text-[#476C9B]">State</div>
-                <div className="mt-0.5 font-mono text-sm font-bold text-[#0B3D91]">{isOpen ? "OPEN" : isTarget ? "ARMED" : "LOCKED"}</div>
+                <div className="mt-0.5 font-mono text-sm font-bold text-[#0B3D91]">{stateLabel}</div>
               </div>
             </div>
 
@@ -302,15 +340,7 @@ export function VaultDial({ mode, onAuthorize, protectedContent }: VaultDialProp
             <button
               type="button"
               disabled={busy || isOpen}
-              onClick={() => {
-                if (!isTarget) {
-                  angleRef.current = TARGET_ANGLE;
-                  setAngle(TARGET_ANGLE);
-                  void authorize(true);
-                  return;
-                }
-                void authorize();
-              }}
+              onClick={() => void authorize(true)}
               className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#0B3D91] bg-[#0B3D91] px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-55"
             >
               {isOpen ? <CheckCircle2 className="h-4 w-4" /> : <Unlock className="h-4 w-4" />}
@@ -318,7 +348,7 @@ export function VaultDial({ mode, onAuthorize, protectedContent }: VaultDialProp
             </button>
 
             <p className="text-[10px] leading-relaxed text-[#476C9B]">
-              Drag or use <span className="font-mono font-semibold text-[#0B3D91]">← →</span> to rotate. Press <span className="font-mono font-semibold text-[#0B3D91]">Enter</span> at the target notch. Detents provide tactile feedback on supported mobile devices.
+              Spin the dial {safeRequiredTurns} full clockwise turns (or use <span className="font-mono font-semibold text-[#0B3D91]">→</span> arrow keys / the button below) to authorize &amp; unseal. Counter-clockwise rotation smoothly unwinds progress.
             </p>
           </div>
         </div>

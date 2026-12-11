@@ -1,4 +1,3 @@
 {
-  "/escrow/[id]/page": "app/escrow/[id]/page.js",
-  "/vaults/page": "app/vaults/page.js"
+  "/escrow/[id]/page": "app/escrow/[id]/page.js"
 }
