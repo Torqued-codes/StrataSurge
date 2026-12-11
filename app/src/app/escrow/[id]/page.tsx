@@ -280,15 +280,26 @@ export default function EscrowDetailPage() {
 
             <VaultDial
               mode={escrow.status === "Submitted" ? "authorize" : "unseal"}
+              disabledReason={
+                escrow.status === "Funded"
+                  ? "Awaiting Provider Deliverable — Vault dial activates once an encrypted deliverable is submitted."
+                  : escrow.status === "Disputed"
+                  ? "Vault is frozen while this escrow is disputed. Settlement or release must be resolved before the vault can be opened."
+                  : undefined
+              }
               onAuthorize={async () => {
-                if (escrow.status === "Submitted") {
+                const currentStatus = escrow.status;
+
+                if (currentStatus === "Submitted") {
                   if (isWalletConnected && activeWallet !== escrow.client) {
                     throw new Error("The connected wallet does not match the Client (Payer) wallet for this escrow.");
                   }
+
                   const updated = await approveAndUnlock(escrow.publicKey);
                   if (updated.status !== "Completed") {
                     throw new Error("Settlement authorization did not reach the confirmed Completed state.");
                   }
+
                   if (typeof window !== "undefined") {
                     const openReceipt = () => setReceiptEscrow(updated);
                     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -300,11 +311,14 @@ export default function EscrowDetailPage() {
                   return;
                 }
 
-                const confirmedCompletion =
-                  escrow.status === "Completed" || escrow.status === "Resolved";
-                if (!confirmedCompletion) {
-                  throw new Error("Vault completion has not been confirmed. Protected key material remains sealed.");
+                if (currentStatus === "Completed") {
+                  if (isWalletConnected && activeWallet !== escrow.client) {
+                    throw new Error("The connected wallet does not match the Client (Payer) wallet for this escrow.");
+                  }
+                  return;
                 }
+
+                throw new Error("The vault is not currently eligible for secure unseal. Protected key material remains sealed.");
               }}
               protectedContent={
                 <div className="space-y-3">

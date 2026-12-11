@@ -8,6 +8,7 @@ interface VaultDialProps {
   onAuthorize: () => Promise<void>;
   protectedContent: React.ReactNode;
   requiredTurns?: number;
+  disabledReason?: string;
 }
 
 type DialPhase = "locked" | "arming" | "opening" | "open";
@@ -27,7 +28,7 @@ function pointerAngle(event: PointerEvent | React.PointerEvent, element: HTMLEle
   return normalizeAngle((Math.atan2(event.clientY - cy, event.clientX - cx) * 180) / Math.PI + 90);
 }
 
-export function VaultDial({ mode, onAuthorize, protectedContent, requiredTurns = DEFAULT_REQUIRED_TURNS }: VaultDialProps) {
+export function VaultDial({ mode, onAuthorize, protectedContent, requiredTurns = DEFAULT_REQUIRED_TURNS, disabledReason }: VaultDialProps) {
   const safeRequiredTurns = Math.max(1, Math.round(requiredTurns));
   const totalRotation = safeRequiredTurns * 360;
   const [rotation, setRotation] = useState(0);
@@ -36,6 +37,7 @@ export function VaultDial({ mode, onAuthorize, protectedContent, requiredTurns =
   const [error, setError] = useState<string | null>(null);
   const [detent, setDetent] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const isDisabled = Boolean(disabledReason);
   const rotationRef = useRef(0);
   const draggingRef = useRef(false);
   const previousPointerAngleRef = useRef(0);
@@ -117,7 +119,7 @@ export function VaultDial({ mode, onAuthorize, protectedContent, requiredTurns =
 
   const authorize = useCallback(
     async (forceFallback = false) => {
-      if (busy || phase === "opening" || phase === "open") return;
+      if (busy || phase === "opening" || phase === "open" || isDisabled) return;
 
       const fullyRotated = rotationRef.current >= totalRotation;
       if (!forceFallback && !fullyRotated) {
@@ -152,10 +154,10 @@ export function VaultDial({ mode, onAuthorize, protectedContent, requiredTurns =
         lastTurnRef.current = 0;
         setDetent(0);
       }
-    }, [busy, onAuthorize, phase, reducedMotion, rotation, safeRequiredTurns, stopMomentum, totalRotation]);
+    }, [busy, isDisabled, onAuthorize, phase, reducedMotion, rotation, safeRequiredTurns, stopMomentum, totalRotation]);
 
   const releaseDial = useCallback(() => {
-    if (!draggingRef.current) return;
+    if (!draggingRef.current || isDisabled) return;
     draggingRef.current = false;
 
     if (Math.abs(velocityRef.current) > 0.08 && !reducedMotion) {
@@ -182,7 +184,7 @@ export function VaultDial({ mode, onAuthorize, protectedContent, requiredTurns =
   }, [applyRotation, authorize, reducedMotion, totalRotation]);
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (busy || phase === "open" || phase === "opening") return;
+    if (busy || phase === "open" || phase === "opening" || isDisabled) return;
     stopMomentum();
     event.currentTarget.setPointerCapture(event.pointerId);
     draggingRef.current = true;
@@ -208,7 +210,7 @@ export function VaultDial({ mode, onAuthorize, protectedContent, requiredTurns =
   };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    if (busy || phase === "open" || phase === "opening") return;
+    if (busy || phase === "open" || phase === "opening" || isDisabled) return;
     if (event.key === "ArrowRight" || event.key === "ArrowUp") {
       event.preventDefault();
       applyRotation(rotationRef.current + DETENT_SIZE);
@@ -266,7 +268,7 @@ export function VaultDial({ mode, onAuthorize, protectedContent, requiredTurns =
               onPointerMove={handlePointerMove}
               onPointerUp={releaseDial}
               onPointerCancel={releaseDial}
-              className={`ss-vault-dial ${isOpen ? "ss-vault-dial-open" : ""}`}
+              className={`ss-vault-dial ${isOpen ? "ss-vault-dial-open" : ""} ${isDisabled ? "ss-vault-dial-disabled" : ""}`}
               style={{ "--dial-angle": `${rotation}deg` } as React.CSSProperties}
             >
               <svg className="pointer-events-none absolute inset-0 z-0 h-full w-full" viewBox="0 0 210 210" aria-hidden="true">
@@ -312,6 +314,13 @@ export function VaultDial({ mode, onAuthorize, protectedContent, requiredTurns =
           </div>
 
           <div className="space-y-3">
+            {disabledReason && (
+              <div role="status" className="rounded-lg border border-[#3BA7F2]/25 bg-[#E8F6FF]/75 px-3 py-2.5 text-[11px] leading-relaxed text-[#1E4E8C]">
+                <div className="font-semibold text-[#0B3D91]">Vault dial inactive</div>
+                <div className="mt-0.5">{disabledReason}</div>
+              </div>
+            )}
+
             <div className="grid grid-cols-3 gap-2 text-center">
               <div className="rounded-lg border border-[#3BA7F2]/20 bg-[#E8F6FF]/60 px-2 py-2">
                 <div className="font-mono text-[9px] uppercase text-[#476C9B]">Turns</div>
@@ -339,16 +348,18 @@ export function VaultDial({ mode, onAuthorize, protectedContent, requiredTurns =
 
             <button
               type="button"
-              disabled={busy || isOpen}
+              disabled={busy || isOpen || isDisabled}
               onClick={() => void authorize(true)}
               className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#0B3D91] bg-[#0B3D91] px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-55"
             >
               {isOpen ? <CheckCircle2 className="h-4 w-4" /> : <Unlock className="h-4 w-4" />}
-              {isOpen ? "Vault Opened" : busy ? "Verifying Secure Authorization…" : actionLabel}
+              {isOpen ? "Vault Opened" : isDisabled ? "Vault Dial Inactive" : busy ? "Verifying Secure Authorization…" : actionLabel}
             </button>
 
             <p className="text-[10px] leading-relaxed text-[#476C9B]">
-              Spin the dial {safeRequiredTurns} full clockwise turns (or use <span className="font-mono font-semibold text-[#0B3D91]">→</span> arrow keys / the button below) to authorize &amp; unseal. Counter-clockwise rotation smoothly unwinds progress.
+              {isDisabled
+                ? "The vault dial activates after the required deliverable lifecycle state is reached."
+                : <>Spin the dial {safeRequiredTurns} full clockwise turns (or use <span className="font-mono font-semibold text-[#0B3D91]">→</span> arrow keys / the button below) to authorize &amp; unseal. Counter-clockwise rotation smoothly unwinds progress.</>}
             </p>
           </div>
         </div>
