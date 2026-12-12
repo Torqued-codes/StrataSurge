@@ -130,7 +130,7 @@ export default function HomePage() {
           </div>
 
           {/* Settlement Comparison Bar */}
-          <Card className="p-4 space-y-3">
+          <Card className="p-4 space-y-3 ss-reveal" data-reveal style={{ "--reveal-delay": "80ms" } as React.CSSProperties}>
             <div className="flex items-center justify-between text-xs">
               <span
                 className="font-medium"
@@ -205,7 +205,7 @@ export default function HomePage() {
 
         {/* Right Interactive Atomic Access-Gate Visualizer */}
         <div className="lg:col-span-6">
-          <Card className="p-6 space-y-5">
+          <Card className="p-6 space-y-5 ss-reveal" data-reveal style={{ "--reveal-delay": "140ms" } as React.CSSProperties}>
             <div
               className="flex items-center justify-between border-b pb-4"
               style={{ borderColor: "var(--ss-border)" }}
@@ -249,7 +249,7 @@ export default function HomePage() {
                         ? "var(--ss-text-primary)"
                         : "var(--ss-text-secondary)",
                     }}
-                    className="rounded-lg border px-3 py-2.5 text-left transition-all cursor-pointer"
+                    className="ss-tactile rounded-lg border px-3 py-2.5 text-left transition-all cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ss-accent-cyan)]"
                   >
                     <div
                       className="font-mono text-[10px] uppercase tracking-wider"
@@ -381,7 +381,7 @@ export default function HomePage() {
       </div>
 
       {/* Atmospheric Protocol Lifecycle (Scroll-Driven Sunset Progression) */}
-      <section aria-labelledby="sunset-lifecycle-heading" className="space-y-8 pb-16">
+      <section aria-labelledby="sunset-lifecycle-heading" className="space-y-8 pb-16 ss-reveal" data-reveal>
         <div className="max-w-2xl space-y-2">
           <div
             className="font-mono text-xs font-medium uppercase tracking-wider"
@@ -408,7 +408,7 @@ export default function HomePage() {
 
         <div className="grid gap-6 md:grid-cols-3">
           {SUNSET_STAGES.map((item) => (
-            <Card key={item.stage} interactive className="p-6 space-y-4">
+            <Card key={item.stage} interactive className="p-6 space-y-4 ss-reveal" data-reveal style={{ "--reveal-delay": `${item.stage.startsWith("Stage 01") ? 0 : item.stage.startsWith("Stage 02") ? 70 : 140}ms` } as React.CSSProperties}>
               <div
                 className="font-mono text-[11px] font-medium uppercase tracking-wider"
                 style={{ color: "var(--ss-accent-cyan)" }}

@@ -115,6 +115,134 @@ h4 {
     0 8px 16px -4px rgba(15, 23, 42, 0.1);
 }
 
+/* High-craft interaction + scroll choreography */
+:root {
+  --ss-motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ss-motion-fast: 150ms;
+  --ss-motion-base: 180ms;
+  --ss-motion-slow: 220ms;
+}
+
+.ss-motion {
+  transition-timing-function: var(--ss-motion-ease);
+}
+
+.ss-tactile {
+  transition: transform var(--ss-motion-fast) var(--ss-motion-ease),
+    border-color var(--ss-motion-fast) var(--ss-motion-ease),
+    background-color var(--ss-motion-fast) var(--ss-motion-ease),
+    box-shadow var(--ss-motion-fast) var(--ss-motion-ease),
+    color var(--ss-motion-fast) var(--ss-motion-ease);
+}
+
+.ss-tactile:active {
+  transform: scale(0.98);
+}
+
+.ss-tactile:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ss-accent-cyan) 24%, transparent);
+}
+
+.ss-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ss-reveal {
+    transition: opacity 420ms var(--ss-motion-ease), transform 420ms var(--ss-motion-ease);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+
+  .ss-reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .ss-reveal-grid > [data-reveal]:nth-child(2) { transition-delay: 55ms; }
+  .ss-reveal-grid > [data-reveal]:nth-child(3) { transition-delay: 110ms; }
+  .ss-reveal-grid > [data-reveal]:nth-child(4) { transition-delay: 165ms; }
+  .ss-reveal-grid > [data-reveal]:nth-child(5) { transition-delay: 220ms; }
+  .ss-reveal-grid > [data-reveal]:nth-child(6) { transition-delay: 275ms; }
+  .ss-reveal-grid > [data-reveal]:nth-child(7) { transition-delay: 330ms; }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-reveal,
+  .ss-reveal-visible {
+    opacity: 1;
+    transform: none;
+    transition: none !important;
+  }
+}
+
+button[aria-label^="Copy"],
+button[aria-label*="copy"],
+.ss-copy-button {
+  transition: transform var(--ss-motion-fast) var(--ss-motion-ease),
+    border-color var(--ss-motion-fast) var(--ss-motion-ease),
+    background-color var(--ss-motion-fast) var(--ss-motion-ease),
+    color var(--ss-motion-fast) var(--ss-motion-ease),
+    box-shadow var(--ss-motion-fast) var(--ss-motion-ease);
+}
+
+button[aria-label^="Copy"]:active,
+button[aria-label*="copy"]:active,
+.ss-copy-button:active {
+  transform: scale(0.98);
+}
+
+button[aria-label^="Copy"]:focus-visible,
+button[aria-label*="copy"]:focus-visible,
+.ss-copy-button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ss-accent-cyan) 24%, transparent);
+}
+
+.ss-nav-link {
+  position: relative;
+  isolation: isolate;
+  transition: color var(--ss-motion-base) var(--ss-motion-ease),
+    background-color var(--ss-motion-base) var(--ss-motion-ease),
+    border-color var(--ss-motion-base) var(--ss-motion-ease);
+}
+
+.ss-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.25rem;
+  height: 1px;
+  border-radius: 999px;
+  background: var(--ss-accent-cyan);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--ss-motion-base) var(--ss-motion-ease);
+}
+
+.ss-nav-link:hover::after,
+.ss-nav-link-active::after {
+  transform: scaleX(1);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-motion,
+  .ss-tactile,
+  .ss-nav-link,
+  .ss-nav-link::after {
+    transition: none !important;
+  }
+}
+
 /* Solana Wallet Adapter theme-adaptive overrides */
 .wallet-adapter-button-trigger {
   background-color: var(--ss-surface-elevated) !important;

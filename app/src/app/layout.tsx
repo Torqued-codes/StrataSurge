@@ -6,6 +6,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SunsetAtmosphere } from "@/components/layout/SunsetAtmosphere";
 import { FxRateProvider } from "@/context/FxRateContext";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -45,6 +46,7 @@ export default function RootLayout({
     >
       <body className="min-h-screen text-[var(--ss-text-primary)] flex flex-col relative overflow-x-hidden">
         <SunsetAtmosphere />
+        <ScrollReveal />
         <Providers>
           <FxRateProvider>
             <Navbar />
