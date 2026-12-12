@@ -864,13 +864,14 @@ function StatusBadge(param) {
     let { status } = param;
     const s = statusStyles[status];
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-        className: "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider ".concat(s.bg, " ").concat(s.text, " ").concat(s.border),
+        "data-status": status,
+        className: "ss-status-badge inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider ".concat(s.bg, " ").concat(s.text, " ").concat(s.border),
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                 className: "h-1.5 w-1.5 rounded-full ".concat(s.dot)
             }, void 0, false, {
                 fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/components/escrow/StatusBadge.tsx",
-                lineNumber: 56,
+                lineNumber: 57,
                 columnNumber: 7
             }, this),
             status
@@ -1243,97 +1244,6 @@ function ArbitratorPage() {
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "grid gap-3 sm:grid-cols-2 ss-claim-grid",
-                                    children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "ss-claim-card ss-claim-client",
-                                            children: [
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    className: "ss-claim-kicker",
-                                                    children: "Client claim"
-                                                }, void 0, false, {
-                                                    fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/arbitrator/page.tsx",
-                                                    lineNumber: 167,
-                                                    columnNumber: 21
-                                                }, this),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    className: "mt-1 text-sm font-semibold text-[#0B3D91]",
-                                                    children: "Payer / Refund Position"
-                                                }, void 0, false, {
-                                                    fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/arbitrator/page.tsx",
-                                                    lineNumber: 168,
-                                                    columnNumber: 21
-                                                }, this),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    className: "mt-2 font-mono text-[10px] text-[#476C9B]",
-                                                    children: (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["shortenAddress"])(activeEscrow.client, 10)
-                                                }, void 0, false, {
-                                                    fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/arbitrator/page.tsx",
-                                                    lineNumber: 169,
-                                                    columnNumber: 21
-                                                }, this),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    className: "mt-3 text-[11px] leading-relaxed text-[#1E4E8C]",
-                                                    children: "Review the submitted dispute evidence and determine the portion of locked principal that should return to the client."
-                                                }, void 0, false, {
-                                                    fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/arbitrator/page.tsx",
-                                                    lineNumber: 170,
-                                                    columnNumber: 21
-                                                }, this)
-                                            ]
-                                        }, void 0, true, {
-                                            fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/arbitrator/page.tsx",
-                                            lineNumber: 166,
-                                            columnNumber: 19
-                                        }, this),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "ss-claim-card ss-claim-provider",
-                                            children: [
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    className: "ss-claim-kicker",
-                                                    children: "Provider proof"
-                                                }, void 0, false, {
-                                                    fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/arbitrator/page.tsx",
-                                                    lineNumber: 173,
-                                                    columnNumber: 21
-                                                }, this),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    className: "mt-1 text-sm font-semibold text-[#0B3D91]",
-                                                    children: "Provider / Award Position"
-                                                }, void 0, false, {
-                                                    fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/arbitrator/page.tsx",
-                                                    lineNumber: 174,
-                                                    columnNumber: 21
-                                                }, this),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    className: "mt-2 font-mono text-[10px] text-[#476C9B]",
-                                                    children: (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["shortenAddress"])(activeEscrow.provider, 10)
-                                                }, void 0, false, {
-                                                    fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/arbitrator/page.tsx",
-                                                    lineNumber: 175,
-                                                    columnNumber: 21
-                                                }, this),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    className: "mt-3 text-[11px] leading-relaxed text-[#1E4E8C]",
-                                                    children: "Balance the provider's delivered work against the dispute record before authorizing the atomic split settlement."
-                                                }, void 0, false, {
-                                                    fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/arbitrator/page.tsx",
-                                                    lineNumber: 176,
-                                                    columnNumber: 21
-                                                }, this)
-                                            ]
-                                        }, void 0, true, {
-                                            fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/arbitrator/page.tsx",
-                                            lineNumber: 172,
-                                            columnNumber: 19
-                                        }, this)
-                                    ]
-                                }, void 0, true, {
-                                    fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/arbitrator/page.tsx",
-                                    lineNumber: 165,
-                                    columnNumber: 17
-                                }, this),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     className: "space-y-3",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1344,7 +1254,7 @@ function ArbitratorPage() {
                                                     children: "Split Settlement Allocation"
                                                 }, void 0, false, {
                                                     fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/arbitrator/page.tsx",
-                                                    lineNumber: 183,
+                                                    lineNumber: 167,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1358,13 +1268,13 @@ function ArbitratorPage() {
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/arbitrator/page.tsx",
-                                                    lineNumber: 186,
+                                                    lineNumber: 170,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/arbitrator/page.tsx",
-                                            lineNumber: 182,
+                                            lineNumber: 166,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -1375,19 +1285,19 @@ function ArbitratorPage() {
                                             value: splitPercent,
                                             onChange: (e)=>setSplitPercent(Number(e.target.value)),
                                             "aria-label": "Provider award percentage",
-                                            className: "ss-split-range w-full accent-[#0B3D91] cursor-pointer",
+                                            className: "ss-split-range w-full cursor-pointer",
                                             style: {
                                                 "--split": "".concat(splitPercent, "%")
                                             }
                                         }, void 0, false, {
                                             fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/arbitrator/page.tsx",
-                                            lineNumber: 190,
+                                            lineNumber: 174,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/arbitrator/page.tsx",
-                                    lineNumber: 181,
+                                    lineNumber: 165,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1401,7 +1311,7 @@ function ArbitratorPage() {
                                                     children: "Provider Net Award"
                                                 }, void 0, false, {
                                                     fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/arbitrator/page.tsx",
-                                                    lineNumber: 205,
+                                                    lineNumber: 189,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1412,7 +1322,7 @@ function ArbitratorPage() {
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/arbitrator/page.tsx",
-                                                    lineNumber: 208,
+                                                    lineNumber: 192,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1423,13 +1333,13 @@ function ArbitratorPage() {
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/arbitrator/page.tsx",
-                                                    lineNumber: 211,
+                                                    lineNumber: 195,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/arbitrator/page.tsx",
-                                            lineNumber: 204,
+                                            lineNumber: 188,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1440,7 +1350,7 @@ function ArbitratorPage() {
                                                     children: "Client Refund"
                                                 }, void 0, false, {
                                                     fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/arbitrator/page.tsx",
-                                                    lineNumber: 217,
+                                                    lineNumber: 201,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1451,7 +1361,7 @@ function ArbitratorPage() {
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/arbitrator/page.tsx",
-                                                    lineNumber: 220,
+                                                    lineNumber: 204,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1462,13 +1372,13 @@ function ArbitratorPage() {
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/arbitrator/page.tsx",
-                                                    lineNumber: 223,
+                                                    lineNumber: 207,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/arbitrator/page.tsx",
-                                            lineNumber: 216,
+                                            lineNumber: 200,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1479,7 +1389,7 @@ function ArbitratorPage() {
                                                     children: "Protocol Fee (2%)"
                                                 }, void 0, false, {
                                                     fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/arbitrator/page.tsx",
-                                                    lineNumber: 229,
+                                                    lineNumber: 213,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1490,7 +1400,7 @@ function ArbitratorPage() {
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/arbitrator/page.tsx",
-                                                    lineNumber: 232,
+                                                    lineNumber: 216,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1498,19 +1408,19 @@ function ArbitratorPage() {
                                                     children: "On Provider share"
                                                 }, void 0, false, {
                                                     fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/arbitrator/page.tsx",
-                                                    lineNumber: 235,
+                                                    lineNumber: 219,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/arbitrator/page.tsx",
-                                            lineNumber: 228,
+                                            lineNumber: 212,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/arbitrator/page.tsx",
-                                    lineNumber: 203,
+                                    lineNumber: 187,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
@@ -1523,7 +1433,7 @@ function ArbitratorPage() {
                                                     children: "Release Decryption Key to Client (`release_key`)"
                                                 }, void 0, false, {
                                                     fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/arbitrator/page.tsx",
-                                                    lineNumber: 243,
+                                                    lineNumber: 227,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1531,13 +1441,13 @@ function ArbitratorPage() {
                                                     children: "Unlocks the on-chain AES-256 key simultaneously with split payout."
                                                 }, void 0, false, {
                                                     fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/arbitrator/page.tsx",
-                                                    lineNumber: 246,
+                                                    lineNumber: 230,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/arbitrator/page.tsx",
-                                            lineNumber: 242,
+                                            lineNumber: 226,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -1547,13 +1457,13 @@ function ArbitratorPage() {
                                             className: "h-4 w-4 accent-[#0B3D91]"
                                         }, void 0, false, {
                                             fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/arbitrator/page.tsx",
-                                            lineNumber: 251,
+                                            lineNumber: 235,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/arbitrator/page.tsx",
-                                    lineNumber: 241,
+                                    lineNumber: 225,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$components$2f$ui$2f$Button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -1564,7 +1474,7 @@ function ArbitratorPage() {
                                     children: "Execute Atomic Split Settlement"
                                 }, void 0, false, {
                                     fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/arbitrator/page.tsx",
-                                    lineNumber: 259,
+                                    lineNumber: 243,
                                     columnNumber: 17
                                 }, this)
                             ]

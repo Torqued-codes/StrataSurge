@@ -23,7 +23,9 @@ export function EscrowCard({ escrow, activeWallet }: EscrowCardProps) {
   const isUnlocked =
     escrow.status === "Completed" || escrow.status === "Resolved";
   const milestoneIndex =
-    isUnlocked ? 3 : escrow.status === "Disputed" ? 2 : escrow.status === "Submitted" ? 1 : 0;
+    escrow.status === "Funded" ? 0 :
+    escrow.status === "Submitted" ? 1 :
+    escrow.status === "Disputed" ? 2 : 3;
 
   const now = Math.floor(Date.now() / 1000);
   const secondsLeft = escrow.deadline - now;
@@ -33,8 +35,8 @@ export function EscrowCard({ escrow, activeWallet }: EscrowCardProps) {
     <Link href={`/escrow/${escrow.publicKey}`} className="block group">
       <Card
         interactive
-        className="ss-escrow-card flex h-full flex-col justify-between p-5 hover:shadow-md hover:shadow-[#3BA7F2]/10"
         data-status={escrow.status}
+        className="ss-escrow-card flex h-full flex-col justify-between p-5"
       >
         <div>
           <div className="flex items-start justify-between gap-3">
@@ -62,9 +64,17 @@ export function EscrowCard({ escrow, activeWallet }: EscrowCardProps) {
           <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#1E4E8C]">
             {escrow.description}
           </p>
+
+          <div className="ss-milestone-track" aria-label="Escrow milestone progress">
+            {["Funded", "Submitted", "Review", "Settled"].map((label, index) => (
+              <div key={label} className={`ss-milestone-segment ${index <= milestoneIndex ? "is-active" : ""}`}>
+                <span className="sr-only">{label}</span>
+              </div>
+            ))}
+          </div>
         </div>
 
-        <div className="mt-5 space-y-3 border-t border-[#3BA7F2]/20 pt-4">
+        <div className="mt-5 space-y-3 pt-4">
           <div className="flex items-baseline justify-between">
             <div>
               <div className="font-mono text-lg font-bold text-[#0B3D91] tabular-nums">
@@ -85,15 +95,6 @@ export function EscrowCard({ escrow, activeWallet }: EscrowCardProps) {
                 {isUnlocked ? "Key Unlocked" : "Gate Locked"}
               </span>
             </div>
-          </div>
-
-          <div className="ss-milestone-progress" aria-label={`Milestone progress: ${escrow.status}`}>
-            {["Funded", "Submitted", "Review", "Settled"].map((stage, index) => (
-              <div key={stage} className={`ss-milestone ${index <= milestoneIndex ? "is-complete" : ""} ${index === milestoneIndex ? "is-current" : ""}`}>
-                <span className="ss-milestone-dot" />
-                <span>{stage}</span>
-              </div>
-            ))}
           </div>
 
           <div className="flex items-center justify-between text-[11px] text-[#476C9B]">

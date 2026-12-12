@@ -15,7 +15,7 @@ export function SunsetAtmosphere() {
         {/* Layer 0: Ocean Breeze Base & Soft Corner Aura */}
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#E8F6FF]"
+          className="ss-operational-canvas pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#E8F6FF]"
         >
           <div
             className="absolute inset-0"
