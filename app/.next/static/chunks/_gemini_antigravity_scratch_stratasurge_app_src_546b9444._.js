@@ -663,7 +663,7 @@ function Button(param) {
     let { variant = "primary", size = "md", loading = false, disabled, className = "", children, ...props } = param;
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
         disabled: disabled || loading,
-        className: "inline-flex items-center justify-center font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F172A] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer ".concat(variantClasses[variant], " ").concat(sizeClasses[size], " ").concat(className),
+        className: "inline-flex items-center justify-center font-medium ss-tactile transition-all duration-180 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F172A] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer ".concat(variantClasses[variant], " ").concat(sizeClasses[size], " ").concat(className),
         ...props,
         children: [
             loading && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -706,7 +706,7 @@ function Card(param) {
             borderColor: "var(--ss-border)",
             ...style
         },
-        className: "rounded-xl border backdrop-blur-md ss-card-shadow ".concat(interactive ? "ss-card-shadow-interactive hover:border-[var(--ss-accent-cyan)]" : "", " ").concat(className),
+        className: "rounded-xl border backdrop-blur-md ss-card-shadow ".concat(interactive ? "ss-card-shadow-interactive ss-tactile hover:border-[var(--ss-accent-cyan)]" : "", " ").concat(className),
         ...props,
         children: children
     }, void 0, false, {
@@ -894,7 +894,7 @@ function EscrowCard(param) {
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                            className: "mt-3 line-clamp-1 text-base font-semibold text-[#0B3D91] group-hover:text-[#3BA7F2] transition-colors",
+                            className: "mt-3 line-clamp-1 text-base font-semibold text-[#0B3D91] group-hover:text-[#3BA7F2] transition-colors ss-motion",
                             children: escrow.title
                         }, void 0, false, {
                             fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/components/escrow/EscrowCard.tsx",
@@ -1037,7 +1037,7 @@ function EscrowCard(param) {
                             children: [
                                 "Inspect Vault",
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$up$2d$right$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowUpRight$3e$__["ArrowUpRight"], {
-                                    className: "ml-1 h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                    className: "ml-1 h-3.5 w-3.5 transition-transform duration-180 ss-motion group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                                 }, void 0, false, {
                                     fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/components/escrow/EscrowCard.tsx",
                                     lineNumber: 99,
@@ -1162,7 +1162,8 @@ function DashboardPage() {
         className: "mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-8",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between",
+                className: "flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between ss-reveal",
+                "data-reveal": true,
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         children: [
@@ -1247,11 +1248,12 @@ function DashboardPage() {
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "grid gap-4 sm:grid-cols-2 lg:grid-cols-4",
+                className: "grid gap-4 sm:grid-cols-2 lg:grid-cols-4 ss-reveal-grid",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$components$2f$ui$2f$Card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Card"], {
                         elevated: true,
-                        className: "p-5 border-t-2 border-t-[#0B3D91]",
+                        className: "p-5 border-t-2 border-t-[#0B3D91] ss-tactile ss-reveal",
+                        "data-reveal": true,
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "text-xs font-semibold uppercase tracking-wider text-[#476C9B]",
@@ -1300,7 +1302,8 @@ function DashboardPage() {
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$components$2f$ui$2f$Card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Card"], {
                         elevated: true,
-                        className: "p-5 border-t-2 border-t-[#3BA7F2]",
+                        className: "p-5 border-t-2 border-t-[#3BA7F2] ss-reveal",
+                        "data-reveal": true,
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "text-xs font-semibold uppercase tracking-wider text-[#476C9B]",
@@ -1334,7 +1337,8 @@ function DashboardPage() {
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$components$2f$ui$2f$Card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Card"], {
                         elevated: true,
-                        className: "p-5 border-t-2 border-t-[#7FE7D6]",
+                        className: "p-5 border-t-2 border-t-[#7FE7D6] ss-reveal",
+                        "data-reveal": true,
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "text-xs font-semibold uppercase tracking-wider text-[#476C9B]",
@@ -1368,7 +1372,8 @@ function DashboardPage() {
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$components$2f$ui$2f$Card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Card"], {
                         elevated: true,
-                        className: "p-5 border-t-2 border-t-[#3BA7F2]",
+                        className: "p-5 border-t-2 border-t-[#3BA7F2] ss-reveal",
+                        "data-reveal": true,
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "text-xs font-semibold uppercase tracking-wider text-[#476C9B]",
@@ -1416,7 +1421,8 @@ function DashboardPage() {
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "flex flex-wrap items-center justify-between gap-4 border-b border-[#3BA7F2]/25 pb-4",
+                className: "flex flex-wrap items-center justify-between gap-4 border-b border-[#3BA7F2]/25 pb-4 ss-reveal",
+                "data-reveal": true,
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         className: "inline-flex rounded-lg border border-[#3BA7F2]/30 bg-white/80 p-1",
@@ -1442,7 +1448,7 @@ function DashboardPage() {
                                 "aria-selected": active,
                                 type: "button",
                                 onClick: ()=>setRoleTab(tab.id),
-                                className: "rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ".concat(active ? "bg-[#0B3D91] text-white shadow-sm" : "text-[#1E4E8C] hover:text-[#0B3D91] hover:bg-[#E8F6FF]"),
+                                className: "ss-tactile rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3BA7F2]/35 ".concat(active ? "bg-[#0B3D91] text-white shadow-sm" : "text-[#1E4E8C] hover:text-[#0B3D91] hover:bg-[#E8F6FF]"),
                                 children: tab.label
                             }, tab.id, false, {
                                 fileName: "[project]/.gemini/antigravity/scratch/stratasurge/app/src/app/dashboard/page.tsx",
@@ -1549,7 +1555,7 @@ function DashboardPage() {
                 lineNumber: 199,
                 columnNumber: 9
             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "grid gap-5 md:grid-cols-2 lg:grid-cols-3",
+                className: "grid gap-5 md:grid-cols-2 lg:grid-cols-3 ss-reveal-grid",
                 children: filteredEscrows.map((escrow)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$components$2f$escrow$2f$EscrowCard$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["EscrowCard"], {
                         escrow: escrow,
                         activeWallet: activeWallet

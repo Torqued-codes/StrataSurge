@@ -33,7 +33,7 @@ export function Input({
       <div className="relative flex items-center">
         <input
           id={inputId}
-          className={`w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#0B3D91] placeholder-[#476C9B]/60 transition-colors focus:outline-none focus:ring-2 ${
+          className={`w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#0B3D91] placeholder-[#476C9B]/60 ss-tactile transition-colors focus:outline-none focus:ring-2 ${
             error
               ? "border-[#DC2626] focus:border-[#DC2626] focus:ring-[#DC2626]/25"
               : "border-[#3BA7F2]/35 focus:border-[#3BA7F2] focus:ring-[#3BA7F2]/25"

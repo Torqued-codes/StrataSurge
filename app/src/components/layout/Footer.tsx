@@ -57,19 +57,19 @@ export function Footer() {
         >
           <Link
             href="/dashboard"
-            className="hover:text-[var(--ss-text-primary)] transition-colors"
+            className="ss-tactile hover:text-[var(--ss-text-primary)]"
           >
             Dashboard
           </Link>
           <Link
             href="/escrow/new"
-            className="hover:text-[var(--ss-text-primary)] transition-colors"
+            className="ss-tactile hover:text-[var(--ss-text-primary)]"
           >
             Launch Escrow
           </Link>
           <Link
             href="/arbitrator"
-            className="hover:text-[var(--ss-text-primary)] transition-colors"
+            className="ss-tactile hover:text-[var(--ss-text-primary)]"
           >
             Arbitrator Console
           </Link>

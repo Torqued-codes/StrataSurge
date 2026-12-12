@@ -53,7 +53,7 @@ export function EscrowCard({ escrow, activeWallet }: EscrowCardProps) {
             <StatusBadge status={escrow.status} />
           </div>
 
-          <h3 className="mt-3 line-clamp-1 text-base font-semibold text-[#0B3D91] group-hover:text-[#3BA7F2] transition-colors">
+          <h3 className="mt-3 line-clamp-1 text-base font-semibold text-[#0B3D91] group-hover:text-[#3BA7F2] transition-colors ss-motion">
             {escrow.title}
           </h3>
           <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#1E4E8C]">
@@ -96,7 +96,7 @@ export function EscrowCard({ escrow, activeWallet }: EscrowCardProps) {
 
           <div className="flex items-center justify-end text-xs font-semibold text-[#0B3D91] group-hover:text-[#3BA7F2]">
             Inspect Vault
-            <ArrowUpRight className="ml-1 h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowUpRight className="ml-1 h-3.5 w-3.5 transition-transform duration-180 ss-motion group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </div>
         </div>
       </Card>

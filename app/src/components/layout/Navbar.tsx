@@ -75,7 +75,7 @@ export function Navbar() {
                           color: "var(--ss-text-secondary)",
                         }
                   }
-                  className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+                  className={`ss-nav-link whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium ${isActive ? "ss-nav-link-active" : ""} ${
                     isActive
                       ? "border"
                       : "hover:bg-[var(--ss-surface)] hover:text-[var(--ss-text-primary)]"
@@ -96,7 +96,7 @@ export function Navbar() {
               backgroundColor: "var(--ss-surface)",
               color: "var(--ss-text-primary)",
             }}
-            className="hidden items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition-colors hover:border-[var(--ss-accent-cyan)] sm:inline-flex"
+            className="ss-tactile hidden items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ss-accent-cyan)] sm:inline-flex"
           >
             <Plus
               className="h-3.5 w-3.5"

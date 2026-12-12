@@ -24,7 +24,7 @@ export function Card({
       }}
       className={`rounded-xl border backdrop-blur-md ss-card-shadow ${
         interactive
-          ? "ss-card-shadow-interactive hover:border-[var(--ss-accent-cyan)]"
+          ? "ss-card-shadow-interactive ss-tactile hover:border-[var(--ss-accent-cyan)]"
           : ""
       } ${className}`}
       {...props}

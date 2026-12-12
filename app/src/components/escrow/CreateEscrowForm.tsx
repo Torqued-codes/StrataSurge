@@ -197,7 +197,7 @@ export function CreateEscrowForm({
               <button
                 type="button"
                 onClick={handleToggleCurrency}
-                className="rounded border border-[#3BA7F2]/40 bg-[#E8F6FF] px-2 py-1 font-mono text-[11px] font-semibold text-[#0B3D91] hover:border-[#3BA7F2] cursor-pointer"
+                className="ss-tactile rounded border border-[#3BA7F2]/40 bg-[#E8F6FF] px-2 py-1 font-mono text-[11px] font-semibold text-[#0B3D91] hover:border-[#3BA7F2] cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3BA7F2]/35"
               >
                 {currencyMode === "USDC" ? "Switch INR" : "Switch USDC"}
               </button>
