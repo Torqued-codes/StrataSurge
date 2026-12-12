@@ -32,6 +32,7 @@ import { SubmitDeliverableModal } from "@/components/escrow/SubmitDeliverableMod
 import { SettlementReceipt } from "@/components/escrow/SettlementReceipt";
 import { VaultDial } from "@/components/escrow/VaultDial";
 import { DisputeModal } from "@/components/escrow/DisputeModal";
+import { useFxRate } from "@/context/FxRateContext";
 
 const STEPPER = ["Funded", "Submitted", "Review / Dispute", "Settled"] as const;
 
@@ -48,6 +49,7 @@ export default function EscrowDetailPage() {
     activeWallet,
     isWalletConnected,
   } = useEscrows();
+  const { usdcInrRate } = useFxRate();
 
   const escrow = getEscrowById(escrowIdParam);
 
@@ -166,7 +168,7 @@ export default function EscrowDetailPage() {
             <span className="text-xs text-[#476C9B]">USDC</span>
           </div>
           <div className="font-mono text-xs font-semibold text-[#3BA7F2] tabular-nums">
-            ≈ ₹{formatInrFromRaw(escrow.amount)} INR
+            ≈ ₹{formatInrFromRaw(escrow.amount, usdcInrRate)} INR
           </div>
         </Card>
       </div>

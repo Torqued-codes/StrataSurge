@@ -5,6 +5,7 @@ import { Providers } from "./providers";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SunsetAtmosphere } from "@/components/layout/SunsetAtmosphere";
+import { FxRateProvider } from "@/context/FxRateContext";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -45,9 +46,11 @@ export default function RootLayout({
       <body className="min-h-screen text-[var(--ss-text-primary)] flex flex-col relative overflow-x-hidden">
         <SunsetAtmosphere />
         <Providers>
-          <Navbar />
-          <main className="relative z-10 flex-1">{children}</main>
-          <Footer />
+          <FxRateProvider>
+            <Navbar />
+            <main className="relative z-10 flex-1">{children}</main>
+            <Footer />
+          </FxRateProvider>
         </Providers>
       </body>
     </html>
