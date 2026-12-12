@@ -26,6 +26,7 @@ import {
   USDC_BASE_UNIT,
 } from "@/lib/constants";
 import { getVaultPda, safePublicKey } from "@/lib/pda";
+import { useFxRate } from "@/context/FxRateContext";
 
 interface SettlementReceiptProps {
   escrow: EscrowState;
@@ -61,6 +62,7 @@ export function SettlementReceipt({
   const [copied, setCopied] = useState(false);
   const [shared, setShared] = useState(false);
   const [copiedField, setCopiedField] = useState<string | null>(null);
+  const { usdcInrRate, status: fxStatus } = useFxRate();
 
   useEffect(() => setMounted(true), []);
 
@@ -120,17 +122,19 @@ export function SettlementReceipt({
       deliverableHash,
       amountRaw: escrow.amount,
       amountUsdc: escrow.amount / USDC_BASE_UNIT,
-      amountInr: formatInrFromRaw(escrow.amount),
+      amountInr: formatInrFromRaw(escrow.amount, usdcInrRate),
       customerFeeInr: "0.00",
       providerFeePercent: breakdown.feePercent,
       providerFeeUsdc: breakdown.protocolFeeUsdc,
       providerNetRaw,
       providerNetUsdc: providerNetRaw / USDC_BASE_UNIT,
-      providerNetInr: formatInrFromUsdc(providerNetRaw / USDC_BASE_UNIT),
+      providerNetInr: formatInrFromUsdc(providerNetRaw / USDC_BASE_UNIT, usdcInrRate),
+      fxRate: usdcInrRate,
+      fxStatus,
       status: escrow.status.toUpperCase(),
       timestamp,
     };
-  }, [escrow]);
+  }, [escrow, fxStatus, usdcInrRate]);
 
   const auditPayload = useMemo(
     () => ({
@@ -154,6 +158,8 @@ export function SettlementReceipt({
         providerSettlementFeeUsdc: receipt.providerFeeUsdc,
         providerNetPayoutUsdc: receipt.providerNetUsdc,
         providerNetPayoutInr: receipt.providerNetInr,
+        fxReferenceUsdcInr: receipt.fxRate,
+        fxReferenceStatus: receipt.fxStatus,
       },
       proof: {
         transactionSignature: receipt.txSignature || null,
@@ -341,6 +347,10 @@ export function SettlementReceipt({
             <span className="font-mono font-bold tabular-nums text-[#0B3D91]">₹{receipt.amountInr}</span>
           </div>
           <div className="grid grid-cols-[1fr_auto] gap-4 border-b border-[#3BA7F2]/15 px-4 py-3 text-xs">
+            <span className="text-[#1E4E8C]">FX reference</span>
+            <span className="font-mono font-bold tabular-nums text-[#0B3D91]">1 USDC ≈ ₹{receipt.fxRate.toFixed(2)}</span>
+          </div>
+          <div className="grid grid-cols-[1fr_auto] gap-4 border-b border-[#3BA7F2]/15 px-4 py-3 text-xs">
             <span className="text-[#1E4E8C]">Customer fee</span>
             <span className="font-mono font-bold tabular-nums text-[#0B3D91]">₹{receipt.customerFeeInr} / 0.00%</span>
           </div>
@@ -410,7 +420,7 @@ export function SettlementReceipt({
 
         <div className="mt-4 flex items-center gap-2 text-[10px] text-[#476C9B]">
           <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#3BA7F2]" />
-          Generated client-side from the current StrataSurge escrow state. No additional transaction or backend call is made.
+          FX reference is captured from the shared {receipt.fxStatus === "live" ? "live WebSocket" : receipt.fxStatus === "polling" ? "live-rate polling" : "safe fallback"} feed at render time. No additional settlement transaction or backend call is made.
         </div>
       </div>
 
