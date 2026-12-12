@@ -115,134 +115,6 @@ h4 {
     0 8px 16px -4px rgba(15, 23, 42, 0.1);
 }
 
-/* High-craft interaction + scroll choreography */
-:root {
-  --ss-motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --ss-motion-fast: 150ms;
-  --ss-motion-base: 180ms;
-  --ss-motion-slow: 220ms;
-}
-
-.ss-motion {
-  transition-timing-function: var(--ss-motion-ease);
-}
-
-.ss-tactile {
-  transition: transform var(--ss-motion-fast) var(--ss-motion-ease),
-    border-color var(--ss-motion-fast) var(--ss-motion-ease),
-    background-color var(--ss-motion-fast) var(--ss-motion-ease),
-    box-shadow var(--ss-motion-fast) var(--ss-motion-ease),
-    color var(--ss-motion-fast) var(--ss-motion-ease);
-}
-
-.ss-tactile:active {
-  transform: scale(0.98);
-}
-
-.ss-tactile:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ss-accent-cyan) 24%, transparent);
-}
-
-.ss-reveal {
-  opacity: 0;
-  transform: translateY(20px);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .ss-reveal {
-    transition: opacity 420ms var(--ss-motion-ease), transform 420ms var(--ss-motion-ease);
-    transition-delay: var(--reveal-delay, 0ms);
-    will-change: opacity, transform;
-  }
-
-  .ss-reveal-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .ss-reveal-grid > [data-reveal]:nth-child(2) { transition-delay: 55ms; }
-  .ss-reveal-grid > [data-reveal]:nth-child(3) { transition-delay: 110ms; }
-  .ss-reveal-grid > [data-reveal]:nth-child(4) { transition-delay: 165ms; }
-  .ss-reveal-grid > [data-reveal]:nth-child(5) { transition-delay: 220ms; }
-  .ss-reveal-grid > [data-reveal]:nth-child(6) { transition-delay: 275ms; }
-  .ss-reveal-grid > [data-reveal]:nth-child(7) { transition-delay: 330ms; }
-
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ss-reveal,
-  .ss-reveal-visible {
-    opacity: 1;
-    transform: none;
-    transition: none !important;
-  }
-}
-
-button[aria-label^="Copy"],
-button[aria-label*="copy"],
-.ss-copy-button {
-  transition: transform var(--ss-motion-fast) var(--ss-motion-ease),
-    border-color var(--ss-motion-fast) var(--ss-motion-ease),
-    background-color var(--ss-motion-fast) var(--ss-motion-ease),
-    color var(--ss-motion-fast) var(--ss-motion-ease),
-    box-shadow var(--ss-motion-fast) var(--ss-motion-ease);
-}
-
-button[aria-label^="Copy"]:active,
-button[aria-label*="copy"]:active,
-.ss-copy-button:active {
-  transform: scale(0.98);
-}
-
-button[aria-label^="Copy"]:focus-visible,
-button[aria-label*="copy"]:focus-visible,
-.ss-copy-button:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ss-accent-cyan) 24%, transparent);
-}
-
-.ss-nav-link {
-  position: relative;
-  isolation: isolate;
-  transition: color var(--ss-motion-base) var(--ss-motion-ease),
-    background-color var(--ss-motion-base) var(--ss-motion-ease),
-    border-color var(--ss-motion-base) var(--ss-motion-ease);
-}
-
-.ss-nav-link::after {
-  content: "";
-  position: absolute;
-  left: 0.75rem;
-  right: 0.75rem;
-  bottom: 0.25rem;
-  height: 1px;
-  border-radius: 999px;
-  background: var(--ss-accent-cyan);
-  transform: scaleX(0);
-  transform-origin: center;
-  transition: transform var(--ss-motion-base) var(--ss-motion-ease);
-}
-
-.ss-nav-link:hover::after,
-.ss-nav-link-active::after {
-  transform: scaleX(1);
-}
-
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum" 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ss-motion,
-  .ss-tactile,
-  .ss-nav-link,
-  .ss-nav-link::after {
-    transition: none !important;
-  }
-}
-
 /* Solana Wallet Adapter theme-adaptive overrides */
 .wallet-adapter-button-trigger {
   background-color: var(--ss-surface-elevated) !important;
@@ -648,4 +520,96 @@ button[aria-label*="copy"]:focus-visible,
   .ss-vault-gate::before {
     transition: none;
   }
+}
+
+/* ================================================================
+   OPERATIONAL VIEWS — INSTITUTIONAL FINTECH / CRYPTOGRAPHIC VAULT
+   Scoped exclusively to Dashboard, Create, Vaults/Inspector, Arbitrator.
+   The landing page and its grid remain untouched.
+   ================================================================ */
+html:has(body .ss-operational-view) { background-color: #060B16; }
+body:has(.ss-operational-view) {
+  --ss-bg: #060B16; --ss-sky-top: #060B16; --ss-sky-mid: #0A1120; --ss-sky-bottom: #0A1120;
+  --ss-surface: rgba(13,22,40,.78); --ss-surface-elevated: rgba(13,22,40,.90); --ss-nav-bg: rgba(6,11,22,.82);
+  --ss-border: rgba(148,163,184,.16); --ss-text-primary:#F8FAFC; --ss-text-secondary:#CBD5E1; --ss-text-muted:#94A3B8;
+  --ss-accent-cyan:#38BDF8; --ss-accent-violet:#0EA5E9; --ss-btn-primary-bg:#0EA5E9; --ss-btn-primary-text:#06111D;
+  color-scheme: dark;
+}
+body:has(.ss-operational-view) .ss-operational-view { color:#F8FAFC; }
+body:has(.ss-operational-view) .ss-operational-view [class*="text-[#0B3D91]"],
+body:has(.ss-operational-view) .ss-operational-view [class*="text-[#0B3D91]/"] { color:#F8FAFC !important; }
+body:has(.ss-operational-view) .ss-operational-view [class*="text-[#1E4E8C]"],
+body:has(.ss-operational-view) .ss-operational-view [class*="text-[#476C9B]"] { color:#94A3B8 !important; }
+body:has(.ss-operational-view) .ss-operational-view [class*="text-[#3BA7F2]"] { color:#38BDF8 !important; }
+body:has(.ss-operational-view) .ss-operational-view [class*="text-[#7FE7D6]"] { color:#34D399 !important; }
+body:has(.ss-operational-view) .ss-operational-view [class*="text-[#B45309]"] { color:#F59E0B !important; }
+body:has(.ss-operational-view) .ss-operational-view [class*="text-[#DC2626]"],
+body:has(.ss-operational-view) .ss-operational-view [class*="text-[#991B1B]"],
+body:has(.ss-operational-view) .ss-operational-view [class*="text-[#EF4444]"] { color:#F43F5E !important; }
+body:has(.ss-operational-view) .ss-operational-view [class*="bg-white"] { background-color:rgba(13,22,40,.72) !important; }
+body:has(.ss-operational-view) .ss-operational-view [class*="bg-[#E8F6FF]"] { background-color:rgba(14,165,233,.09) !important; }
+body:has(.ss-operational-view) .ss-operational-view [class*="bg-[#7FE7D6]"] { background-color:rgba(16,185,129,.12) !important; }
+body:has(.ss-operational-view) .ss-operational-view [class*="bg-[#DC2626]"] { background-color:rgba(244,63,94,.1) !important; }
+body:has(.ss-operational-view) .ss-operational-view [class*="border-[#0B3D91]"] { border-color:rgba(56,189,248,.72) !important; }
+body:has(.ss-operational-view) .ss-operational-view [class*="border-[#3BA7F2]"] { border-color:rgba(148,163,184,.16) !important; }
+body:has(.ss-operational-view) .ss-operational-view [class*="border-[#7FE7D6]"] { border-color:rgba(52,211,153,.42) !important; }
+body:has(.ss-operational-view) .ss-operational-view .ss-card-shadow { box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 18px 48px rgba(0,0,0,.28) !important; }
+body:has(.ss-operational-view) .ss-operational-view .ss-card-shadow-interactive:hover { box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 24px 56px rgba(0,0,0,.34),0 0 0 1px rgba(56,189,248,.14) !important; }
+body:has(.ss-operational-view) .ss-operational-view input:not([type="checkbox"]):not([type="range"]),
+body:has(.ss-operational-view) .ss-operational-view textarea,
+body:has(.ss-operational-view) .ss-operational-view select {
+  background-color:rgba(7,14,27,.82) !important; color:#F8FAFC !important; border-color:rgba(148,163,184,.2) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.03);
+}
+body:has(.ss-operational-view) .ss-operational-view input::placeholder,
+body:has(.ss-operational-view) .ss-operational-view textarea::placeholder { color:#64748B !important; }
+body:has(.ss-operational-view) .ss-operational-view input:focus,
+body:has(.ss-operational-view) .ss-operational-view textarea:focus,
+body:has(.ss-operational-view) .ss-operational-view select:focus { border-color:#38BDF8 !important; box-shadow:0 0 0 3px rgba(56,189,248,.14),inset 0 1px 0 rgba(255,255,255,.05) !important; }
+body:has(.ss-operational-view) .ss-operational-view .ss-escrow-card { position:relative; overflow:hidden; border-left-width:3px; }
+body:has(.ss-operational-view) .ss-operational-view .ss-escrow-card[data-status="Funded"],
+body:has(.ss-operational-view) .ss-operational-view .ss-escrow-card[data-status="Submitted"] { border-left-color:#38BDF8 !important; }
+body:has(.ss-operational-view) .ss-operational-view .ss-escrow-card[data-status="Disputed"] { border-left-color:#F43F5E !important; }
+body:has(.ss-operational-view) .ss-operational-view .ss-escrow-card[data-status="Completed"],
+body:has(.ss-operational-view) .ss-operational-view .ss-escrow-card[data-status="Resolved"] { border-left-color:#34D399 !important; }
+body:has(.ss-operational-view) .ss-operational-view .ss-telemetry-bar > * { min-height:132px; border-top:0 !important; position:relative; }
+body:has(.ss-operational-view) .ss-operational-view .ss-telemetry-bar > *::before { content:""; position:absolute; inset:0 0 auto; height:1px; background:linear-gradient(90deg,rgba(56,189,248,.72),transparent 70%); }
+body:has(.ss-operational-view) .ss-operational-view .ss-stepper-card { background:rgba(9,17,31,.84) !important; }
+body:has(.ss-operational-view) .ss-operational-view .ss-step { min-height:76px; position:relative; background:rgba(13,22,40,.78) !important; }
+@media (min-width:640px) { body:has(.ss-operational-view) .ss-operational-view .ss-step:not(:last-child)::after { content:""; position:absolute; top:50%; right:-.8rem; width:1.6rem; height:1px; background:rgba(148,163,184,.22); } }
+body:has(.ss-operational-view) .ss-operational-view .ss-step:first-child,
+body:has(.ss-operational-view) .ss-operational-view .ss-step:nth-child(2) { box-shadow:inset 2px 0 0 #38BDF8; }
+body:has(.ss-operational-view) .ss-operational-view .ss-step:nth-child(3) { box-shadow:inset 2px 0 0 #F59E0B; }
+body:has(.ss-operational-view) .ss-operational-view .ss-step:nth-child(4) { box-shadow:inset 2px 0 0 #34D399; }
+body:has(.ss-operational-view) .ss-operational-view .ss-ledger .space-y-3 > div { padding-block:.65rem; border-bottom:1px solid rgba(148,163,184,.1); }
+body:has(.ss-operational-view) .ss-operational-view .ss-ledger .space-y-3 > div:last-child { border-bottom:0; }
+body:has(.ss-operational-view) .ss-operational-view .ss-vault-toolbar { box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 14px 38px rgba(0,0,0,.24) !important; }
+body:has(.ss-operational-view) .ss-operational-view .ss-vault-dial { background:radial-gradient(circle at 50% 42%,#172235 0 38%,#0D1728 39% 68%,#070E1A 69% 100%); border-color:rgba(56,189,248,.32); box-shadow:inset 0 0 0 7px rgba(255,255,255,.035),inset 0 0 0 8px rgba(56,189,248,.16),0 18px 42px rgba(0,0,0,.42),0 0 28px rgba(14,165,233,.08); }
+body:has(.ss-operational-view) .ss-operational-view .ss-vault-dial-tick { background:rgba(148,163,184,.24); }
+body:has(.ss-operational-view) .ss-operational-view .ss-vault-dial-tick:nth-child(3n) { background:rgba(56,189,248,.72); }
+body:has(.ss-operational-view) .ss-operational-view .ss-vault-dial-face { border-color:rgba(56,189,248,.26); background:rgba(10,17,32,.92); box-shadow:inset 0 2px 12px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3); }
+body:has(.ss-operational-view) .ss-operational-view .ss-vault-dial-handle::before { background:#38BDF8; box-shadow:0 0 0 2px rgba(52,211,153,.25),0 0 14px rgba(56,189,248,.45); }
+body:has(.ss-operational-view) .ss-operational-view .ss-vault-dial-handle span { background:#34D399; border-color:#38BDF8; }
+body:has(.ss-operational-view) .ss-operational-view .ss-vault-dial-center { background:#0A1120; border-color:rgba(56,189,248,.28); box-shadow:0 6px 16px rgba(0,0,0,.36); }
+body:has(.ss-operational-view) .ss-operational-view .ss-vault-gate::before { background:linear-gradient(135deg,rgba(9,17,31,.98),rgba(13,22,40,.98)); color:#94A3B8; border-color:rgba(56,189,248,.18); }
+body:has(.ss-operational-view) .ss-operational-view .ss-claim-grid { align-items:stretch; }
+body:has(.ss-operational-view) .ss-operational-view .ss-claim-card { min-height:148px; padding:1rem; border:1px solid rgba(148,163,184,.16); border-radius:.75rem; background:rgba(13,22,40,.72); box-shadow:inset 0 1px 0 rgba(255,255,255,.05); }
+body:has(.ss-operational-view) .ss-operational-view .ss-claim-client { border-top:2px solid #F59E0B; }
+body:has(.ss-operational-view) .ss-operational-view .ss-claim-provider { border-top:2px solid #34D399; }
+body:has(.ss-operational-view) .ss-operational-view .ss-claim-kicker { font:700 9px/1 var(--font-jetbrains-mono),monospace; letter-spacing:.14em; text-transform:uppercase; color:#94A3B8; }
+body:has(.ss-operational-view) .ss-operational-view .ss-split-range { height:6px; border-radius:999px; appearance:none; background:linear-gradient(90deg,#34D399 0 var(--split),#F43F5E var(--split) 100%); }
+body:has(.ss-operational-view) .ss-operational-view .ss-split-range::-webkit-slider-thumb { appearance:none; width:18px; height:18px; border-radius:999px; border:2px solid #F8FAFC; background:#0EA5E9; box-shadow:0 0 0 4px rgba(14,165,233,.18),0 3px 10px rgba(0,0,0,.35); }
+body:has(.ss-operational-view) .ss-operational-view .ss-split-range::-moz-range-thumb { width:18px; height:18px; border-radius:999px; border:2px solid #F8FAFC; background:#0EA5E9; box-shadow:0 0 0 4px rgba(14,165,233,.18),0 3px 10px rgba(0,0,0,.35); }
+body:has(.ss-operational-view) .ss-operational-view button,
+body:has(.ss-operational-view) .ss-operational-view a { transition:transform 180ms var(--ss-motion-ease),color 180ms var(--ss-motion-ease),background-color 180ms var(--ss-motion-ease),border-color 180ms var(--ss-motion-ease),box-shadow 180ms var(--ss-motion-ease); }
+body:has(.ss-operational-view) .ss-operational-view button:active,
+body:has(.ss-operational-view) .ss-operational-view a:active { transform:scale(.98); }
+body:has(.ss-operational-view) .ss-operational-view button:focus-visible,
+body:has(.ss-operational-view) .ss-operational-view a:focus-visible { outline:none; box-shadow:0 0 0 3px rgba(56,189,248,.18); }
+@media (prefers-reduced-motion:no-preference) {
+  body:has(.ss-operational-view) .ss-operational-view .ss-card-shadow-interactive,
+  body:has(.ss-operational-view) .ss-operational-view .ss-escrow-card,
+  body:has(.ss-operational-view) .ss-operational-view .ss-claim-card { transition:transform 180ms var(--ss-motion-ease),box-shadow 180ms var(--ss-motion-ease),border-color 180ms var(--ss-motion-ease); }
+  body:has(.ss-operational-view) .ss-operational-view .ss-card-shadow-interactive:hover,
+  body:has(.ss-operational-view) .ss-operational-view .ss-claim-card:hover { transform:translateY(-2px); }
 }

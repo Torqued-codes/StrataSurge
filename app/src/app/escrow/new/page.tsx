@@ -41,8 +41,8 @@ export default function NewEscrowPage() {
   }, [activeWallet]);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-6">
-      <div className="flex items-center gap-3 ss-reveal" data-reveal>
+    <div className="ss-operational-view mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-6">
+      <div className="flex items-center gap-3">
         <Link
           href="/dashboard"
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1E4E8C] hover:text-[#0B3D91]"
@@ -52,7 +52,7 @@ export default function NewEscrowPage() {
         </Link>
       </div>
 
-      <div className="ss-reveal" data-reveal>
+      <div>
         <h1 className="text-2xl font-bold tracking-tight text-[#0B3D91]">
           Create Atomic Escrow Vault
         </h1>
@@ -62,7 +62,7 @@ export default function NewEscrowPage() {
         </p>
       </div>
 
-      <div className="grid gap-8 lg:grid-cols-12 ss-reveal" data-reveal>
+      <div className="grid gap-8 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <CreateEscrowForm
             onCreate={createEscrow}
@@ -71,7 +71,7 @@ export default function NewEscrowPage() {
         </div>
 
         {/* Live Atomic Escrow Breakdown & Fee Receipt */}
-        <div className="lg:col-span-5 space-y-5">
+        <div className="lg:col-span-5 space-y-5 lg:sticky lg:top-24 lg:self-start">
           <Card elevated className="p-6 space-y-5">
             <div className="flex items-center justify-between border-b border-[#3BA7F2]/20 pb-4">
               <div className="flex items-center gap-2">

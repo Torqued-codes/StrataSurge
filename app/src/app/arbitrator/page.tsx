@@ -59,8 +59,8 @@ export default function ArbitratorPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-8">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between ss-reveal" data-reveal>
+    <div className="ss-operational-view mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-8">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-[#3BA7F2]">
             <Gavel className="h-4 w-4" />
@@ -98,7 +98,7 @@ export default function ArbitratorPage() {
           </div>
         </Card>
       ) : (
-        <div className="grid gap-6 lg:grid-cols-12 ss-reveal" data-reveal>
+        <div className="grid gap-6 lg:grid-cols-12">
           {/* Disputed Queue */}
           <div className="lg:col-span-5 space-y-3">
             {disputedEscrows.map((item) => {
@@ -108,7 +108,7 @@ export default function ArbitratorPage() {
                   key={item.publicKey}
                   type="button"
                   onClick={() => setSelectedPubkey(item.publicKey)}
-                  className={`ss-tactile w-full text-left rounded-xl border p-4 ss-card-shadow ss-card-shadow-interactive cursor-pointer active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3BA7F2]/35 ${
+                  className={`w-full text-left rounded-xl border p-4 ss-card-shadow ss-card-shadow-interactive cursor-pointer ${
                     selected
                       ? "border-[#0B3D91] bg-white"
                       : "border-[#3BA7F2]/30 bg-white/80 hover:bg-white"
@@ -161,6 +161,22 @@ export default function ArbitratorPage() {
                   </Link>
                 </div>
 
+                {/* Claim / Proof Comparison */}
+                <div className="grid gap-3 sm:grid-cols-2 ss-claim-grid">
+                  <div className="ss-claim-card ss-claim-client">
+                    <div className="ss-claim-kicker">Client claim</div>
+                    <div className="mt-1 text-sm font-semibold text-[#0B3D91]">Payer / Refund Position</div>
+                    <div className="mt-2 font-mono text-[10px] text-[#476C9B]">{shortenAddress(activeEscrow.client, 10)}</div>
+                    <div className="mt-3 text-[11px] leading-relaxed text-[#1E4E8C]">Review the submitted dispute evidence and determine the portion of locked principal that should return to the client.</div>
+                  </div>
+                  <div className="ss-claim-card ss-claim-provider">
+                    <div className="ss-claim-kicker">Provider proof</div>
+                    <div className="mt-1 text-sm font-semibold text-[#0B3D91]">Provider / Award Position</div>
+                    <div className="mt-2 font-mono text-[10px] text-[#476C9B]">{shortenAddress(activeEscrow.provider, 10)}</div>
+                    <div className="mt-3 text-[11px] leading-relaxed text-[#1E4E8C]">Balance the provider&apos;s delivered work against the dispute record before authorizing the atomic split settlement.</div>
+                  </div>
+                </div>
+
                 {/* Split Settlement Slider */}
                 <div className="space-y-3">
                   <div className="flex items-center justify-between text-xs">
@@ -179,7 +195,8 @@ export default function ArbitratorPage() {
                     value={splitPercent}
                     onChange={(e) => setSplitPercent(Number(e.target.value))}
                     aria-label="Provider award percentage"
-                    className="w-full accent-[#0B3D91] cursor-pointer"
+                    className="ss-split-range w-full accent-[#0B3D91] cursor-pointer"
+                    style={{ "--split": `${splitPercent}%` } as React.CSSProperties}
                   />
                 </div>
 

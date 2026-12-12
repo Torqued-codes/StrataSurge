@@ -123,7 +123,7 @@ export default function EscrowDetailPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-6">
+    <div className="ss-operational-view mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-6">
       <div className="flex items-center justify-between">
         <Link
           href="/dashboard"
@@ -174,15 +174,15 @@ export default function EscrowDetailPage() {
       </div>
 
       {/* 4-Step Visual State Stepper */}
-      <Card elevated className="p-5">
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <Card elevated className="p-5 ss-stepper-card">
+        <div className="ss-stepper grid grid-cols-2 gap-3 sm:grid-cols-4">
           {STEPPER.map((step, idx) => {
             const done = idx < activeStepIndex || isSettled;
             const current = idx === activeStepIndex && !isSettled;
             return (
               <div
                 key={step}
-                className={`rounded-lg border px-3.5 py-3 ${
+                className={`ss-step rounded-lg border px-3.5 py-3 ${
                   done
                     ? "border-[#7FE7D6] bg-[#7FE7D6]/25"
                     : current
@@ -218,7 +218,7 @@ export default function EscrowDetailPage() {
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Left: On-Chain Metadata Inspector + Unlocked Key Vault */}
         <div className="lg:col-span-7 space-y-6">
-          <Card elevated className="p-6 space-y-4">
+          <Card elevated className="p-6 space-y-4 ss-ledger">
             <h2 className="text-sm font-semibold text-[#0B3D91] border-b border-[#3BA7F2]/20 pb-3">
               On-Chain Account & Cryptographic Inspector
             </h2>
@@ -334,7 +334,7 @@ export default function EscrowDetailPage() {
                     <button
                       type="button"
                       onClick={handleCopyKey}
-                      className="ss-tactile inline-flex items-center gap-1 rounded border border-[#3BA7F2]/35 bg-white px-2 py-1 text-[11px] font-semibold text-[#0B3D91] hover:border-[#3BA7F2] cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3BA7F2]/35"
+                      className="inline-flex items-center gap-1 rounded border border-[#3BA7F2]/35 bg-white px-2 py-1 text-[11px] font-semibold text-[#0B3D91] hover:border-[#3BA7F2] cursor-pointer"
                     >
                       <Copy className="h-3 w-3" />
                       {copiedKey ? "Copied" : "Copy"}
