@@ -74,7 +74,7 @@ export default function VaultsPage() {
         </div>
       </div>
 
-      <Card elevated className="mb-6 p-4 sm:p-5">
+      <Card elevated className="ss-vault-toolbar mb-6 p-4 sm:p-5">
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-2 text-xs text-[#476C9B]">
             <WalletCards className="h-4 w-4 text-[#3BA7F2]" />

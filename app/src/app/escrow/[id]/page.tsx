@@ -174,7 +174,7 @@ export default function EscrowDetailPage() {
       </div>
 
       {/* 4-Step Visual State Stepper */}
-      <Card elevated className="p-5 ss-stepper-card">
+      <Card elevated className="ss-stepper-card p-5">
         <div className="ss-stepper grid grid-cols-2 gap-3 sm:grid-cols-4">
           {STEPPER.map((step, idx) => {
             const done = idx < activeStepIndex || isSettled;
@@ -218,7 +218,7 @@ export default function EscrowDetailPage() {
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Left: On-Chain Metadata Inspector + Unlocked Key Vault */}
         <div className="lg:col-span-7 space-y-6">
-          <Card elevated className="p-6 space-y-4 ss-ledger">
+          <Card elevated className="ss-ledger p-6 space-y-4">
             <h2 className="text-sm font-semibold text-[#0B3D91] border-b border-[#3BA7F2]/20 pb-3">
               On-Chain Account & Cryptographic Inspector
             </h2>

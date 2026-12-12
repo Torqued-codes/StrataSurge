@@ -67,7 +67,7 @@ export default function ArbitratorPage() {
             Protocol Arbitration Console
           </div>
           <h1 className="mt-1 text-2xl font-bold tracking-tight text-[#0B3D91]">
-            Dispute Resolution & Split Settlement
+            Arbitrator Console
           </h1>
           <p className="mt-1 text-sm text-[#1E4E8C]">
             Arbitrator:{" "}
@@ -138,7 +138,25 @@ export default function ArbitratorPage() {
 
           {/* Interactive Split Settlement Console */}
           {activeEscrow && (
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-7 space-y-4">
+              <div className="ss-claim-grid grid gap-4 sm:grid-cols-2">
+                <Card elevated className="ss-claim-card ss-claim-client overflow-hidden">
+                  <div className="ss-evidence-header"><span>CLIENT CLAIM</span><span>REFUND SIDE</span></div>
+                  <div className="p-4">
+                    <div className="font-mono text-[10px] text-[#64748B]">{shortenAddress(activeEscrow.client, 8)}</div>
+                    <p className="mt-2 text-xs leading-relaxed text-[#334155]">{activeEscrow.disputeReason || "Client dispute evidence is recorded against this escrow."}</p>
+                  </div>
+                </Card>
+                <Card elevated className="ss-claim-card ss-claim-provider overflow-hidden">
+                  <div className="ss-evidence-header"><span>PROVIDER PROOF</span><span>RELEASE SIDE</span></div>
+                  <div className="p-4">
+                    <div className="font-mono text-[10px] text-[#64748B]">{shortenAddress(activeEscrow.provider, 8)}</div>
+                    <p className="mt-2 text-xs leading-relaxed text-[#334155]">Encrypted deliverable state and provider settlement evidence remain bound to the escrow vault.</p>
+                  </div>
+                </Card>
+              </div>
+
+            <div className="ss-split-console">
               <Card elevated className="p-6 space-y-6">
                 <div className="flex items-start justify-between border-b border-[#3BA7F2]/20 pb-4">
                   <div>
@@ -161,22 +179,6 @@ export default function ArbitratorPage() {
                   </Link>
                 </div>
 
-                {/* Claim / Proof Comparison */}
-                <div className="grid gap-3 sm:grid-cols-2 ss-claim-grid">
-                  <div className="ss-claim-card ss-claim-client">
-                    <div className="ss-claim-kicker">Client claim</div>
-                    <div className="mt-1 text-sm font-semibold text-[#0B3D91]">Payer / Refund Position</div>
-                    <div className="mt-2 font-mono text-[10px] text-[#476C9B]">{shortenAddress(activeEscrow.client, 10)}</div>
-                    <div className="mt-3 text-[11px] leading-relaxed text-[#1E4E8C]">Review the submitted dispute evidence and determine the portion of locked principal that should return to the client.</div>
-                  </div>
-                  <div className="ss-claim-card ss-claim-provider">
-                    <div className="ss-claim-kicker">Provider proof</div>
-                    <div className="mt-1 text-sm font-semibold text-[#0B3D91]">Provider / Award Position</div>
-                    <div className="mt-2 font-mono text-[10px] text-[#476C9B]">{shortenAddress(activeEscrow.provider, 10)}</div>
-                    <div className="mt-3 text-[11px] leading-relaxed text-[#1E4E8C]">Balance the provider&apos;s delivered work against the dispute record before authorizing the atomic split settlement.</div>
-                  </div>
-                </div>
-
                 {/* Split Settlement Slider */}
                 <div className="space-y-3">
                   <div className="flex items-center justify-between text-xs">
@@ -195,8 +197,7 @@ export default function ArbitratorPage() {
                     value={splitPercent}
                     onChange={(e) => setSplitPercent(Number(e.target.value))}
                     aria-label="Provider award percentage"
-                    className="ss-split-range w-full accent-[#0B3D91] cursor-pointer"
-                    style={{ "--split": `${splitPercent}%` } as React.CSSProperties}
+                    className="ss-split-range w-full cursor-pointer" style={{ "--split": `${splitPercent}%` } as React.CSSProperties}
                   />
                 </div>
 
@@ -265,6 +266,7 @@ export default function ArbitratorPage() {
                   Execute Atomic Split Settlement
                 </Button>
               </Card>
+            </div>
             </div>
           )}
         </div>
