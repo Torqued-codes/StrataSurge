@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import { PROGRAM_ID, SOLANA_NETWORK } from "@/lib/constants";

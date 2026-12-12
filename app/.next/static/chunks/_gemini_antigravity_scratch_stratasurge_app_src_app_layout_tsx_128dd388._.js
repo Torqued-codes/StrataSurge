@@ -9,7 +9,7 @@
   "static/chunks/d3ab0_@solana_web3_js_lib_index_browser_esm_a81f2969.js",
   "static/chunks/d3ab0_@solana-mobile_wallet-standard-mobile_lib_esm_index_browser_db8a2b23.js",
   "static/chunks/d3ab0_023d40fd._.js",
-  "static/chunks/_gemini_antigravity_scratch_stratasurge_app_src_e2be9620._.js"
+  "static/chunks/_gemini_antigravity_scratch_stratasurge_app_src_d14013eb._.js"
 ],
     source: "dynamic"
 });
