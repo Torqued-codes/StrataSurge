@@ -522,441 +522,254 @@ h4 {
   }
 }
 
-/* --------------------------------------------------------------------------
-   Operational daylight fintech system
-   Scoped to the four authenticated/operational views only. The landing page,
-   Sunset Scroll and architectural grid remain on the existing root tokens.
-   -------------------------------------------------------------------------- */
-html:has(body .ss-operational-view) {
-  background-color: #e8f6ff;
-}
-
+/* -------------------------------------------------------------------------- */
+/* Operational views — Midnight Black / Pure White / Lime architectural UI   */
+/* Scoped through the operational marker so the landing page remains intact. */
+/* -------------------------------------------------------------------------- */
+html:has(body .ss-operational-view),
 body:has(.ss-operational-view) {
-  --ss-surface: rgba(255, 255, 255, 0.92);
-  --ss-surface-elevated: rgba(255, 255, 255, 0.96);
-  --ss-nav-bg: rgba(255, 255, 255, 0.85);
-  --ss-border: rgba(15, 23, 42, 0.1);
-  --ss-text-primary: #0a1628;
-  --ss-text-secondary: #475569;
-  --ss-text-muted: #64748b;
-  --ss-accent-cyan: #0ea5e9;
-  --ss-accent-violet: #6366f1;
-  --ss-btn-primary-bg: #014bbe;
-  --ss-btn-primary-text: #ffffff;
-  color: #0a1628;
-  color-scheme: light;
+  --ss-bg: #0b0b0c;
+  --ss-surface: rgba(18, 18, 21, 0.86);
+  --ss-surface-elevated: rgba(18, 18, 21, 0.94);
+  --ss-nav-bg: rgba(11, 11, 12, 0.8);
+  --ss-border: rgba(255, 255, 255, 0.09);
+  --ss-text-primary: #ffffff;
+  --ss-text-secondary: #9ca3af;
+  --ss-text-muted: #71717a;
+  --ss-accent-cyan: #c6f432;
+  --ss-accent-violet: #c6f432;
+  --ss-btn-primary-bg: #c6f432;
+  --ss-btn-primary-text: #0b0b0c;
+  background: #0b0b0c;
+  color-scheme: dark;
 }
 
-body:has(.ss-operational-view) .wallet-adapter-button-trigger {
-  background: #ffffff !important;
-  border-color: #cbd5e1 !important;
-  color: #0a1628 !important;
-  box-shadow: 0 1px 2px rgba(10, 22, 40, 0.04);
+body:has(.ss-operational-view) .ss-operational-canvas {
+  background: #0b0b0c !important;
 }
 
-body:has(.ss-operational-view) .wallet-adapter-button-trigger:hover {
-  border-color: #0284c7 !important;
-  background: #f8fbff !important;
+body:has(.ss-operational-view) .bg-architectural-grid {
+  --ss-grid-color: rgba(255, 255, 255, 0.045);
 }
 
-body:has(.ss-operational-view) .ss-card-shadow {
-  box-shadow: 0 4px 20px -2px rgba(10, 22, 40, 0.06),
-    0 1px 3px rgba(10, 22, 40, 0.04);
+body:has(.ss-operational-view) .ss-operational-canvas::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 10%, rgba(198, 244, 50, 0.07), transparent 38%);
 }
 
+body:has(.ss-operational-view) .ss-operational-view {
+  position: relative;
+  z-index: 5;
+}
+
+body:has(.ss-operational-view) .ss-operational-view::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.14), transparent);
+  pointer-events: none;
+}
+
+/* Shared liquid-glass operational chrome. */
+body:has(.ss-operational-view) header {
+  background: rgba(11, 11, 12, 0.8) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  color: #fff;
+}
+
+body:has(.ss-operational-view) header a {
+  color: #fff;
+}
+
+body:has(.ss-operational-view) header nav a:not([style*="backgroundColor"]) {
+  color: #9ca3af !important;
+}
+
+body:has(.ss-operational-view) header nav a:hover {
+  color: #fff !important;
+  background: rgba(255,255,255,.05) !important;
+}
+
+body:has(.ss-operational-view) header nav a[style*="backgroundColor"] {
+  background: #c6f432 !important;
+  border-color: #c6f432 !important;
+  color: #0b0b0c !important;
+}
+
+body:has(.ss-operational-view) footer {
+  background: rgba(11, 11, 12, 0.82) !important;
+  border-color: rgba(255,255,255,.08) !important;
+  color: #9ca3af;
+}
+
+body:has(.ss-operational-view) footer a:hover {
+  color: #fff !important;
+}
+
+body:has(.ss-operational-view) footer .bg-emerald-500 {
+  background: #c6f432 !important;
+  box-shadow: 0 0 10px rgba(198,244,50,.55);
+}
+
+/* Normalize the legacy operational utility palette. */
+body:has(.ss-operational-view) [class*="text-[#0B3D91]"] { color: #fff !important; }
+body:has(.ss-operational-view) [class*="text-[#1E4E8C]"],
+body:has(.ss-operational-view) [class*="text-[#476C9B]"] { color: #9ca3af !important; }
+body:has(.ss-operational-view) [class*="text-[#3BA7F2]"],
+body:has(.ss-operational-view) [class*="text-[#7FE7D6]"] { color: #c6f432 !important; }
+body:has(.ss-operational-view) [class*="bg-white"] { background-color: rgba(18,18,21,.86) !important; }
+body:has(.ss-operational-view) [class*="bg-[#E8F6FF]"],
+body:has(.ss-operational-view) [class*="bg-[#7FE7D6]"],
+body:has(.ss-operational-view) [class*="bg-[#0B3D91]"] { background-color: #18181c !important; }
+body:has(.ss-operational-view) [class*="border-[#3BA7F2]"],
+body:has(.ss-operational-view) [class*="border-[#7FE7D6]"],
+body:has(.ss-operational-view) [class*="border-[#0B3D91]"] { border-color: rgba(255,255,255,.09) !important; }
+body:has(.ss-operational-view) [class*="border-t-"] { border-top-color: rgba(255,255,255,.09) !important; border-top-width: 1px !important; }
+body:has(.ss-operational-view) [class*="border-l-"] { border-left-color: rgba(255,255,255,.09) !important; border-left-width: 1px !important; }
+body:has(.ss-operational-view) [class*="bg-[#0B3D91]"][class*="text-white"] { color: #0b0b0c !important; }
+
+body:has(.ss-operational-view) .ss-card-shadow,
 body:has(.ss-operational-view) .ss-card-shadow-interactive {
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 160ms ease;
+  box-shadow: 0 12px 30px -14px rgba(0,0,0,.72), 0 1px 3px rgba(0,0,0,.32) !important;
 }
 
 body:has(.ss-operational-view) .ss-card-shadow-interactive:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 32px -10px rgba(10, 22, 40, 0.14),
-    0 4px 10px rgba(10, 22, 40, 0.05);
+  box-shadow: 0 18px 40px -18px rgba(0,0,0,.86), 0 0 0 1px rgba(255,255,255,.08) !important;
 }
 
-body:has(.ss-operational-view) .ss-operational-view [class*="text-[#0B3D91]"],
-body:has(.ss-operational-view) .ss-operational-view [class*="text-[#1E4E8C]"],
-body:has(.ss-operational-view) .ss-operational-view [class*="text-[#476C9B]"] {
-  color: #0a1628 !important;
+body:has(.ss-operational-view) .ss-operational-view > *:not(.ss-telemetry-ledger) {
+  border-color: rgba(255,255,255,.09);
 }
 
-body:has(.ss-operational-view) .ss-operational-view [class*="text-[#3BA7F2]"] {
-  color: #0284c7 !important;
-}
-
-body:has(.ss-operational-view) .ss-operational-view [class*="text-[#7FE7D6]"] {
-  color: #047857 !important;
-}
-
-body:has(.ss-operational-view) .ss-operational-view [class*="bg-[#E8F6FF]"],
-body:has(.ss-operational-view) .ss-operational-view [class*="bg-white/60"],
-body:has(.ss-operational-view) .ss-operational-view [class*="bg-white/70"],
-body:has(.ss-operational-view) .ss-operational-view [class*="bg-white/75"],
-body:has(.ss-operational-view) .ss-operational-view [class*="bg-white/80"] {
-  background-color: rgba(255, 255, 255, 0.92) !important;
-}
-
-body:has(.ss-operational-view) .ss-operational-view [class*="bg-[#7FE7D6]"] {
-  background-color: #ecfdf5 !important;
-}
-
-body:has(.ss-operational-view) .ss-operational-view [class*="border-[#3BA7F2]"],
-body:has(.ss-operational-view) .ss-operational-view [class*="border-[#7FE7D6]"],
-body:has(.ss-operational-view) .ss-operational-view [class*="border-[#0B3D91]"] {
-  border-color: #cbd5e1 !important;
+/* Architectural header / actions. */
+body:has(.ss-operational-view) .ss-operational-view h1,
+body:has(.ss-operational-view) .ss-operational-view h2,
+body:has(.ss-operational-view) .ss-operational-view h3,
+body:has(.ss-operational-view) .ss-operational-view h4 {
+  color: #fff;
 }
 
 body:has(.ss-operational-view) .ss-operational-view input,
 body:has(.ss-operational-view) .ss-operational-view textarea,
 body:has(.ss-operational-view) .ss-operational-view select {
-  color: #0a1628;
-  background: rgba(255, 255, 255, 0.96);
-  border-color: #cbd5e1;
-}
-
-body:has(.ss-operational-view) .ss-operational-view input::placeholder,
-body:has(.ss-operational-view) .ss-operational-view textarea::placeholder {
-  color: #64748b;
+  background: #121215 !important;
+  border-color: rgba(255,255,255,.10) !important;
+  color: #fff !important;
+  box-shadow: none;
 }
 
 body:has(.ss-operational-view) .ss-operational-view input:focus,
 body:has(.ss-operational-view) .ss-operational-view textarea:focus,
 body:has(.ss-operational-view) .ss-operational-view select:focus {
-  border-color: #0284c7;
-  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
-  outline: none;
+  border-color: #c6f432 !important;
+  box-shadow: 0 0 0 3px rgba(198,244,50,.12) !important;
 }
 
-body:has(.ss-operational-view) .ss-operational-view button:active,
-body:has(.ss-operational-view) .ss-operational-view a[role="button"]:active {
-  transform: scale(0.98);
+body:has(.ss-operational-view) button:focus-visible,
+body:has(.ss-operational-view) a:focus-visible,
+body:has(.ss-operational-view) input:focus-visible {
+  outline: 2px solid #c6f432;
+  outline-offset: 3px;
 }
 
-body:has(.ss-operational-view) .ss-operational-view button:focus-visible,
-body:has(.ss-operational-view) .ss-operational-view a:focus-visible,
-body:has(.ss-operational-view) .ss-operational-view input:focus-visible {
-  outline: 2px solid #0284c7;
-  outline-offset: 2px;
+body:has(.ss-operational-view) .wallet-adapter-button-trigger {
+  background: #121215 !important;
+  border-color: rgba(255,255,255,.10) !important;
+  color: #fff !important;
 }
 
-body:has(.ss-operational-view) .ss-operational-view button {
-  --tw-ring-offset-color: #ffffff;
+body:has(.ss-operational-view) .wallet-adapter-button-trigger:hover {
+  border-color: rgba(198,244,50,.55) !important;
 }
 
-.ss-page-header-strip {
-  position: relative;
-  padding: 1.15rem 1.25rem;
-  border: 1px solid #cbd5e1;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.82);
-  box-shadow: 0 4px 20px -2px rgba(10, 22, 40, 0.06),
-    0 1px 3px rgba(10, 22, 40, 0.04);
-  backdrop-filter: blur(14px);
-  overflow: hidden;
-}
-
-.ss-page-header-strip::before,
-.ss-page-header-strip::after {
-  content: "+";
-  position: absolute;
-  font: 600 15px/1 var(--font-mono);
-  color: #94a3b8;
-  opacity: 0.65;
-}
-
-.ss-page-header-strip::before {
-  top: 8px;
-  left: 10px;
-}
-
-.ss-page-header-strip::after {
-  right: 10px;
-  bottom: 8px;
-}
-
-.ss-kpi-grid {
-  align-items: stretch;
-}
-
-.ss-kpi-card {
-  position: relative;
-  min-height: 148px;
-  overflow: hidden;
-}
-
-.ss-kpi-card::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 3px;
-  background: #014bbe;
-}
-
-.ss-kpi-cyan::before { background: #0ea5e9; }
-.ss-kpi-emerald::before { background: #10b981; }
-.ss-kpi-violet::before { background: #6366f1; }
-
-.ss-kpi-icon {
-  display: inline-flex;
-  width: 30px;
-  height: 30px;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #dbeafe;
-  border-radius: 9px;
-  background: #eff6ff;
-  color: #014bbe;
-}
-
-.ss-workbench-form > * {
-  animation: ss-operational-reveal 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.ss-settlement-blueprint {
-  z-index: 2;
-}
-
-.ss-settlement-blueprint > * {
-  animation: ss-operational-reveal 460ms 70ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.ss-fee-split-bar {
-  display: grid;
-  gap: 4px;
-  grid-template-columns: minmax(0, 1fr) 0.2fr minmax(0, 0.32fr);
-  padding: 4px;
-  border: 1px solid #dbe3ec;
-  border-radius: 10px;
-  background: #f8fafc;
-}
-
-.ss-fee-segment {
-  min-height: 34px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 7px;
-  padding: 0 7px;
-  font: 700 9px/1.2 var(--font-mono);
-  letter-spacing: 0.03em;
-  text-align: center;
-}
-
-.ss-fee-principal { background: #e0f2fe; color: #0369a1; }
-.ss-fee-customer { background: #ecfdf5; color: #047857; }
-.ss-fee-provider { background: #fff7ed; color: #b45309; }
-
-.ss-milestone-progress {
+/* Unified dashboard ledger — one architectural surface instead of KPI boxes. */
+.ss-telemetry-ledger {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 5px;
-  padding: 2px 0;
-}
-
-.ss-milestone {
-  position: relative;
-  min-width: 0;
-  color: #94a3b8;
-  font: 700 8px/1.2 var(--font-mono);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.ss-milestone::before {
-  content: "";
-  display: block;
-  height: 4px;
-  margin-bottom: 5px;
-  border-radius: 999px;
-  background: #e2e8f0;
-}
-
-.ss-milestone.is-complete::before { background: #0ea5e9; }
-.ss-milestone.is-current::before { background: linear-gradient(90deg, #014bbe, #0ea5e9); }
-.ss-milestone.is-complete { color: #475569; }
-.ss-milestone.is-current { color: #0a1628; }
-
-.ss-milestone-dot { display: none; }
-
-.ss-escrow-card {
-  position: relative;
   overflow: hidden;
-  border-left-width: 3px !important;
-  border-left-color: #0284c7 !important;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 14px;
+  background: rgba(18,18,21,.88);
+  box-shadow: 0 14px 32px -18px rgba(0,0,0,.9);
+  backdrop-filter: blur(14px);
+}
+.ss-ledger-cell { min-height: 122px; padding: 20px 22px; border-right: 1px solid rgba(255,255,255,.08); display:flex; flex-direction:column; justify-content:center; }
+.ss-ledger-cell:last-child { border-right: 0; }
+.ss-ledger-label { color:#71717a; font:600 10px/1.2 var(--font-jetbrains-mono),monospace; text-transform:uppercase; letter-spacing:.14em; }
+.ss-ledger-value { margin-top:10px; color:#fff; font:700 25px/1.05 var(--font-jetbrains-mono),monospace; font-variant-numeric:tabular-nums; }
+.ss-ledger-value span { color:#9ca3af; font-size:11px; font-weight:500; }
+.ss-ledger-highlight { margin-top:7px; color:#c6f432; font:600 11px/1.2 var(--font-jetbrains-mono),monospace; font-variant-numeric:tabular-nums; }
+.ss-ledger-note { margin-top:7px; color:#71717a; font-size:11px; }
+
+/* Escrow cards: no rainbow rails, just a precise monochrome surface. */
+.ss-escrow-card { border:1px solid rgba(255,255,255,.09) !important; background:rgba(18,18,21,.86) !important; }
+.ss-escrow-card:hover { border-color:rgba(255,255,255,.20) !important; }
+.ss-milestone-track { display:grid; grid-template-columns:repeat(4,1fr); gap:3px; margin-top:15px; }
+.ss-milestone-segment { height:3px; border-radius:999px; background:rgba(255,255,255,.08); }
+.ss-milestone-segment.is-active { background:#c6f432; box-shadow:0 0 7px rgba(198,244,50,.18); }
+
+/* Refined monochrome status pills. */
+.ss-status-badge { background:#18181c !important; border-color:rgba(255,255,255,.12) !important; color:#fff !important; }
+.ss-status-badge [class*="bg-"] { background:#c6f432 !important; animation:none !important; }
+.ss-status-badge[data-status="Submitted"] [class*="bg-"] { background:#fbbf24 !important; }
+.ss-status-badge[data-status="Disputed"] [class*="bg-"] { background:#f87171 !important; }
+.ss-status-badge[data-status="Cancelled"] [class*="bg-"] { background:#71717a !important; }
+
+/* Vault timeline and inspector surfaces. */
+.ss-stepper-card { overflow:hidden; }
+.ss-stepper { position:relative; }
+.ss-step { position:relative; background:#121215 !important; border-color:rgba(255,255,255,.09) !important; }
+.ss-step::after { content:""; position:absolute; top:50%; left:calc(100% + 3px); width:calc(100% - 6px); height:1px; background:rgba(255,255,255,.09); pointer-events:none; }
+.ss-step:last-child::after { display:none; }
+.ss-step:has([class*="text-[#3BA7F2]"]), .ss-step:has([class*="text-[#7FE7D6]"]) { box-shadow:inset 0 -2px #c6f432; }
+
+/* Arbitrator workbench / split allocation. */
+.ss-split-range { height:6px; appearance:none; border-radius:999px; background:linear-gradient(90deg,#c6f432 0 var(--split),#fff var(--split) 100%); }
+.ss-split-range::-webkit-slider-thumb { appearance:none; width:18px; height:18px; border-radius:50%; background:#c6f432; border:3px solid #0b0b0c; box-shadow:0 0 0 1px rgba(198,244,50,.55); cursor:pointer; }
+.ss-split-range::-moz-range-thumb { width:18px; height:18px; border-radius:50%; background:#c6f432; border:3px solid #0b0b0c; box-shadow:0 0 0 1px rgba(198,244,50,.55); cursor:pointer; }
+
+/* Vault dial: keep the existing 3-turn mechanics, only change its visual shell. */
+body:has(.ss-operational-view) .ss-vault-dial { background:radial-gradient(circle at 50% 40%,#1b1b1f 0 38%,#121215 39% 70%,#0b0b0c 71% 100%) !important; border-color:rgba(255,255,255,.18) !important; box-shadow:inset 0 0 0 7px rgba(255,255,255,.035), inset 0 0 0 8px rgba(198,244,50,.16), 0 18px 42px rgba(0,0,0,.55) !important; }
+body:has(.ss-operational-view) .ss-vault-dial:focus-visible { box-shadow:inset 0 0 0 7px rgba(255,255,255,.035), inset 0 0 0 8px rgba(198,244,50,.18), 0 0 0 4px rgba(198,244,50,.18), 0 18px 42px rgba(0,0,0,.55) !important; }
+body:has(.ss-operational-view) .ss-vault-dial-tick { background:rgba(255,255,255,.24) !important; }
+body:has(.ss-operational-view) .ss-vault-dial-tick:nth-child(3n) { background:rgba(198,244,50,.72) !important; }
+body:has(.ss-operational-view) .ss-vault-dial-face { background:rgba(18,18,21,.92) !important; border-color:rgba(255,255,255,.10) !important; box-shadow:inset 0 2px 10px rgba(0,0,0,.45),0 4px 12px rgba(0,0,0,.4) !important; }
+body:has(.ss-operational-view) .ss-vault-dial-handle::before { background:#c6f432 !important; box-shadow:0 0 0 2px rgba(198,244,50,.18) !important; }
+body:has(.ss-operational-view) .ss-vault-dial-handle span { background:#c6f432 !important; border-color:#0b0b0c !important; }
+
+/* Receipt stays white for thermal print/PDF contrast. */
+body:has(.ss-operational-view) .ss-receipt-action-primary { background:#c6f432 !important; color:#0b0b0c !important; border-color:#c6f432 !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+  body:has(.ss-operational-view) .ss-operational-view a,
+  body:has(.ss-operational-view) .ss-operational-view button,
+  body:has(.ss-operational-view) .ss-operational-view input,
+  body:has(.ss-operational-view) .ss-operational-view .ss-card-shadow-interactive {
+    transition:transform 180ms cubic-bezier(.22,1,.36,1), border-color 180ms cubic-bezier(.22,1,.36,1), box-shadow 180ms cubic-bezier(.22,1,.36,1), background-color 180ms ease, color 180ms ease;
+  }
+  body:has(.ss-operational-view) .ss-operational-view button:active,
+  body:has(.ss-operational-view) .ss-operational-view a:active { transform:scale(.98); }
+  body:has(.ss-operational-view) .ss-escrow-card:hover { transform:translateY(-2px); }
 }
 
-.ss-escrow-card[data-status="Funded"] { border-left-color: #0369a1 !important; }
-.ss-escrow-card[data-status="Submitted"] { border-left-color: #d97706 !important; }
-.ss-escrow-card[data-status="Completed"],
-.ss-escrow-card[data-status="Resolved"] { border-left-color: #059669 !important; }
-.ss-escrow-card[data-status="Disputed"] { border-left-color: #e11d48 !important; }
-
-.ss-vault-toolbar {
-  position: relative;
-  background: rgba(255, 255, 255, 0.9) !important;
+@media (max-width: 900px) {
+  .ss-telemetry-ledger { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .ss-ledger-cell:nth-child(2) { border-right:0; }
+  .ss-ledger-cell:nth-child(-n+2) { border-bottom:1px solid rgba(255,255,255,.08); }
 }
 
-.ss-stepper-card {
-  overflow: visible;
-}
-
-.ss-stepper {
-  position: relative;
-}
-
-.ss-step {
-  position: relative;
-  z-index: 1;
-  min-height: 74px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  background: rgba(255, 255, 255, 0.96) !important;
-  border-color: #cbd5e1 !important;
-}
-
-.ss-step::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: calc(100% + 3px);
-  width: calc(100% - 6px);
-  height: 2px;
-  background: #cbd5e1;
-  transform: translateY(-50%);
-  z-index: -1;
-}
-
-.ss-step:nth-child(1)::after,
-.ss-step:nth-child(2)::after,
-.ss-step:nth-child(3)::after {
-  background: linear-gradient(90deg, #0284c7 0 58%, #cbd5e1 58% 100%);
-}
-
-.ss-ledger > div:last-child > div {
-  padding: 0.7rem 0;
-  border-bottom: 1px solid #e2e8f0;
-}
-
-.ss-ledger > div:last-child > div:last-child {
-  border-bottom: 0;
-}
-
-.ss-claim-grid {
-  align-items: stretch;
-}
-
-.ss-claim-card {
-  border-color: #cbd5e1 !important;
-  box-shadow: 0 4px 20px -2px rgba(10, 22, 40, 0.06),
-    0 1px 3px rgba(10, 22, 40, 0.04);
-}
-
-.ss-claim-client { border-top: 3px solid #0284c7 !important; }
-.ss-claim-provider { border-top: 3px solid #10b981 !important; }
-
-.ss-evidence-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 0.6rem 0.8rem;
-  border-bottom: 1px solid #e2e8f0;
-  background: #f8fafc;
-  color: #475569;
-  font: 700 9px/1 var(--font-mono);
-  letter-spacing: 0.1em;
-}
-
-.ss-claim-client .ss-evidence-header { background: #eff6ff; color: #0369a1; }
-.ss-claim-provider .ss-evidence-header { background: #ecfdf5; color: #047857; }
-
-.ss-split-console {
-  position: relative;
-}
-
-.ss-split-range {
-  height: 9px;
-  appearance: none;
-  border: 1px solid #cbd5e1 !important;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #10b981 0 var(--split), #f43f5e var(--split) 100%) !important;
-  box-shadow: none !important;
-}
-
-.ss-split-range::-webkit-slider-thumb {
-  appearance: none;
-  width: 20px;
-  height: 20px;
-  border: 3px solid #ffffff;
-  border-radius: 999px;
-  background: #014bbe;
-  box-shadow: 0 0 0 1px #014bbe, 0 3px 8px rgba(10, 22, 40, 0.18);
-  cursor: grab;
-}
-
-.ss-split-range::-moz-range-thumb {
-  width: 15px;
-  height: 15px;
-  border: 3px solid #ffffff;
-  border-radius: 999px;
-  background: #014bbe;
-  box-shadow: 0 0 0 1px #014bbe, 0 3px 8px rgba(10, 22, 40, 0.18);
-  cursor: grab;
-}
-
-@keyframes ss-operational-reveal {
-  from { opacity: 0; transform: translateY(5px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@media (max-width: 639px) {
-  .ss-step::after { display: none; }
-  .ss-fee-split-bar { grid-template-columns: 1fr; }
-  .ss-fee-segment { min-height: 28px; }
+@media (max-width: 560px) {
+  .ss-telemetry-ledger { grid-template-columns:1fr; }
+  .ss-ledger-cell { border-right:0; border-bottom:1px solid rgba(255,255,255,.08); }
+  .ss-ledger-cell:last-child { border-bottom:0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body:has(.ss-operational-view) .ss-card-shadow-interactive,
-  .ss-workbench-form > *,
-  .ss-settlement-blueprint > * {
-    transition: none !important;
-    animation: none !important;
-  }
-
-  body:has(.ss-operational-view) .ss-card-shadow-interactive:hover {
-    transform: none;
-  }
-}
-
-body:has(.ss-operational-view) .ss-vault-dial {
-  background: radial-gradient(circle at 50% 40%, #ffffff 0 38%, #f1f5f9 39% 68%, #cbd5e1 69% 100%);
-  border-color: #94a3b8;
-  box-shadow: inset 0 0 0 7px rgba(255,255,255,0.95),
-    inset 0 0 0 8px rgba(2,132,199,0.18),
-    0 16px 30px rgba(10,22,40,0.12);
-}
-
-body:has(.ss-operational-view) .ss-vault-dial-face {
-  border-color: #cbd5e1;
-  background: rgba(255,255,255,0.94);
-}
-
-body:has(.ss-operational-view) .ss-vault-dial-handle::before {
-  background: #014bbe;
-  box-shadow: 0 0 0 2px rgba(14,165,233,0.24);
-}
-
-body:has(.ss-operational-view) .ss-vault-dial-handle span {
-  background: #dbeafe;
-  border-color: #014bbe;
-}
-
-body:has(.ss-operational-view) header nav a[style*="background-color"] {
-  background-color: #014bbe !important;
-  border-color: #014bbe !important;
-  color: #ffffff !important;
-  box-shadow: 0 2px 8px rgba(1, 75, 190, 0.16);
+  body:has(.ss-operational-view) .ss-operational-view a,
+  body:has(.ss-operational-view) .ss-operational-view button,
+  body:has(.ss-operational-view) .ss-operational-view input,
+  body:has(.ss-operational-view) .ss-operational-view .ss-card-shadow-interactive { transition:none !important; }
 }

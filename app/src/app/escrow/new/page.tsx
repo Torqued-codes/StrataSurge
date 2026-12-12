@@ -54,7 +54,7 @@ export default function NewEscrowPage() {
 
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-[#0B3D91]">
-          Create Milestone Escrow
+          Create Atomic Escrow Vault
         </h1>
         <p className="mt-1 text-sm text-[#1E4E8C]">
           Deposit USDC into an on-chain PDA. Customer pays ₹0 extra fee;
@@ -62,8 +62,8 @@ export default function NewEscrowPage() {
         </p>
       </div>
 
-      <div className="ss-workbench grid gap-8 lg:grid-cols-12">
-        <div className="ss-workbench-form lg:col-span-7">
+      <div className="grid gap-8 lg:grid-cols-12">
+        <div className="lg:col-span-7">
           <CreateEscrowForm
             onCreate={createEscrow}
             onChangePreview={setPreview}
@@ -71,7 +71,7 @@ export default function NewEscrowPage() {
         </div>
 
         {/* Live Atomic Escrow Breakdown & Fee Receipt */}
-        <div className="ss-settlement-blueprint lg:col-span-5 space-y-5 lg:sticky lg:top-24 lg:self-start">
+        <div className="lg:col-span-5 space-y-5 lg:sticky lg:top-24 lg:self-start">
           <Card elevated className="p-6 space-y-5">
             <div className="flex items-center justify-between border-b border-[#3BA7F2]/20 pb-4">
               <div className="flex items-center gap-2">
@@ -83,12 +83,6 @@ export default function NewEscrowPage() {
               <span className="rounded bg-[#7FE7D6]/45 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#0B3D91]">
                 LIVE PREVIEW
               </span>
-            </div>
-
-            <div className="ss-fee-split-bar" aria-label="Settlement fee split">
-              <div className="ss-fee-segment ss-fee-principal"><span>100% Principal</span></div>
-              <div className="ss-fee-segment ss-fee-customer"><span>₹0 Customer Fee</span></div>
-              <div className="ss-fee-segment ss-fee-provider"><span>{breakdown.feePercent}% Provider Fee</span></div>
             </div>
 
             <div className="space-y-3 text-sm">

@@ -218,7 +218,7 @@ export default function EscrowDetailPage() {
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Left: On-Chain Metadata Inspector + Unlocked Key Vault */}
         <div className="lg:col-span-7 space-y-6">
-          <Card elevated className="ss-ledger p-6 space-y-4">
+          <Card elevated className="p-6 space-y-4">
             <h2 className="text-sm font-semibold text-[#0B3D91] border-b border-[#3BA7F2]/20 pb-3">
               On-Chain Account & Cryptographic Inspector
             </h2>

@@ -22,6 +22,8 @@ export function EscrowCard({ escrow, activeWallet }: EscrowCardProps) {
   const isProvider = activeWallet === escrow.provider;
   const isUnlocked =
     escrow.status === "Completed" || escrow.status === "Resolved";
+  const milestoneIndex =
+    isUnlocked ? 3 : escrow.status === "Disputed" ? 2 : escrow.status === "Submitted" ? 1 : 0;
 
   const now = Math.floor(Date.now() / 1000);
   const secondsLeft = escrow.deadline - now;
@@ -31,8 +33,8 @@ export function EscrowCard({ escrow, activeWallet }: EscrowCardProps) {
     <Link href={`/escrow/${escrow.publicKey}`} className="block group">
       <Card
         interactive
-        data-status={escrow.status}
         className="ss-escrow-card flex h-full flex-col justify-between p-5 hover:shadow-md hover:shadow-[#3BA7F2]/10"
+        data-status={escrow.status}
       >
         <div>
           <div className="flex items-start justify-between gap-3">
@@ -83,6 +85,15 @@ export function EscrowCard({ escrow, activeWallet }: EscrowCardProps) {
                 {isUnlocked ? "Key Unlocked" : "Gate Locked"}
               </span>
             </div>
+          </div>
+
+          <div className="ss-milestone-progress" aria-label={`Milestone progress: ${escrow.status}`}>
+            {["Funded", "Submitted", "Review", "Settled"].map((stage, index) => (
+              <div key={stage} className={`ss-milestone ${index <= milestoneIndex ? "is-complete" : ""} ${index === milestoneIndex ? "is-current" : ""}`}>
+                <span className="ss-milestone-dot" />
+                <span>{stage}</span>
+              </div>
+            ))}
           </div>
 
           <div className="flex items-center justify-between text-[11px] text-[#476C9B]">
