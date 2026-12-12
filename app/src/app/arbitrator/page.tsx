@@ -60,7 +60,7 @@ export default function ArbitratorPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-8">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between ss-reveal" data-reveal>
         <div>
           <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-[#3BA7F2]">
             <Gavel className="h-4 w-4" />
@@ -98,7 +98,7 @@ export default function ArbitratorPage() {
           </div>
         </Card>
       ) : (
-        <div className="grid gap-6 lg:grid-cols-12">
+        <div className="grid gap-6 lg:grid-cols-12 ss-reveal" data-reveal>
           {/* Disputed Queue */}
           <div className="lg:col-span-5 space-y-3">
             {disputedEscrows.map((item) => {
@@ -108,7 +108,7 @@ export default function ArbitratorPage() {
                   key={item.publicKey}
                   type="button"
                   onClick={() => setSelectedPubkey(item.publicKey)}
-                  className={`w-full text-left rounded-xl border p-4 ss-card-shadow ss-card-shadow-interactive cursor-pointer ${
+                  className={`ss-tactile w-full text-left rounded-xl border p-4 ss-card-shadow ss-card-shadow-interactive cursor-pointer active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3BA7F2]/35 ${
                     selected
                       ? "border-[#0B3D91] bg-white"
                       : "border-[#3BA7F2]/30 bg-white/80 hover:bg-white"

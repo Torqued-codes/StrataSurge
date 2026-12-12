@@ -66,7 +66,7 @@ export default function DashboardPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-8">
       {/* Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between ss-reveal" data-reveal>
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-[#0B3D91]">
             Escrow Command Dashboard
@@ -92,8 +92,8 @@ export default function DashboardPage() {
       </div>
 
       {/* KPI Summary Strip */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Card elevated className="p-5 border-t-2 border-t-[#0B3D91]">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 ss-reveal-grid">
+        <Card elevated className="p-5 border-t-2 border-t-[#0B3D91] ss-tactile ss-reveal" data-reveal>
           <div className="text-xs font-semibold uppercase tracking-wider text-[#476C9B]">
             Total Locked Liquidity
           </div>
@@ -106,7 +106,7 @@ export default function DashboardPage() {
           </div>
         </Card>
 
-        <Card elevated className="p-5 border-t-2 border-t-[#3BA7F2]">
+        <Card elevated className="p-5 border-t-2 border-t-[#3BA7F2] ss-reveal" data-reveal>
           <div className="text-xs font-semibold uppercase tracking-wider text-[#476C9B]">
             Active Escrows
           </div>
@@ -118,7 +118,7 @@ export default function DashboardPage() {
           </div>
         </Card>
 
-        <Card elevated className="p-5 border-t-2 border-t-[#7FE7D6]">
+        <Card elevated className="p-5 border-t-2 border-t-[#7FE7D6] ss-reveal" data-reveal>
           <div className="text-xs font-semibold uppercase tracking-wider text-[#476C9B]">
             Completed Settlements
           </div>
@@ -130,7 +130,7 @@ export default function DashboardPage() {
           </div>
         </Card>
 
-        <Card elevated className="p-5 border-t-2 border-t-[#3BA7F2]">
+        <Card elevated className="p-5 border-t-2 border-t-[#3BA7F2] ss-reveal" data-reveal>
           <div className="text-xs font-semibold uppercase tracking-wider text-[#476C9B]">
             Avg Settlement Finality
           </div>
@@ -145,7 +145,7 @@ export default function DashboardPage() {
       </div>
 
       {/* Role Switcher Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#3BA7F2]/25 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#3BA7F2]/25 pb-4 ss-reveal" data-reveal>
         <div
           className="inline-flex rounded-lg border border-[#3BA7F2]/30 bg-white/80 p-1"
           role="tablist"
@@ -166,7 +166,7 @@ export default function DashboardPage() {
                 aria-selected={active}
                 type="button"
                 onClick={() => setRoleTab(tab.id)}
-                className={`rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                className={`ss-tactile rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3BA7F2]/35 ${
                   active
                     ? "bg-[#0B3D91] text-white shadow-sm"
                     : "text-[#1E4E8C] hover:text-[#0B3D91] hover:bg-[#E8F6FF]"
@@ -210,7 +210,7 @@ export default function DashboardPage() {
           </div>
         </Card>
       ) : (
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3 ss-reveal-grid">
           {filteredEscrows.map((escrow) => (
             <EscrowCard
               key={escrow.publicKey}

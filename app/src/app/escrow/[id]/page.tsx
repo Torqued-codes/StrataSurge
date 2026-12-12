@@ -334,7 +334,7 @@ export default function EscrowDetailPage() {
                     <button
                       type="button"
                       onClick={handleCopyKey}
-                      className="inline-flex items-center gap-1 rounded border border-[#3BA7F2]/35 bg-white px-2 py-1 text-[11px] font-semibold text-[#0B3D91] hover:border-[#3BA7F2] cursor-pointer"
+                      className="ss-tactile inline-flex items-center gap-1 rounded border border-[#3BA7F2]/35 bg-white px-2 py-1 text-[11px] font-semibold text-[#0B3D91] hover:border-[#3BA7F2] cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3BA7F2]/35"
                     >
                       <Copy className="h-3 w-3" />
                       {copiedKey ? "Copied" : "Copy"}

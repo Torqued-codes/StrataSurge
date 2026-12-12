@@ -50,7 +50,7 @@ export default function VaultsPage() {
 
   return (
     <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
-      <div className="mb-7 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+      <div className="mb-7 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between ss-reveal" data-reveal>
         <div>
           <div className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#3BA7F2]">
             <ShieldCheck className="h-3.5 w-3.5" />
@@ -74,7 +74,7 @@ export default function VaultsPage() {
         </div>
       </div>
 
-      <Card elevated className="mb-6 p-4 sm:p-5">
+      <Card elevated className="mb-6 p-4 sm:p-5 ss-reveal" data-reveal>
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-2 text-xs text-[#476C9B]">
             <WalletCards className="h-4 w-4 text-[#3BA7F2]" />
@@ -88,7 +88,7 @@ export default function VaultsPage() {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search escrow, PDA, wallet..."
-              className="h-9 w-full rounded-lg border border-[#3BA7F2]/30 bg-white/80 pl-9 pr-3 text-xs text-[#0B3D91] outline-none transition-shadow placeholder:text-[#476C9B]/70 focus:border-[#3BA7F2] focus:ring-2 focus:ring-[#3BA7F2]/20"
+              className="h-9 w-full rounded-lg border border-[#3BA7F2]/30 bg-white/80 pl-9 pr-3 text-xs text-[#0B3D91] outline-none ss-tactile transition-shadow placeholder:text-[#476C9B]/70 focus:border-[#3BA7F2] focus:ring-2 focus:ring-[#3BA7F2]/20"
             />
           </label>
         </div>
@@ -109,11 +109,11 @@ export default function VaultsPage() {
         </Card>
       ) : (
         <>
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3 ss-reveal-grid">
             {visibleEscrows.map((escrow) => (
-              <div key={escrow.publicKey} className="relative">
+              <div key={escrow.publicKey} className="relative ss-reveal" data-reveal>
                 <EscrowCard escrow={escrow} activeWallet={activeWallet} />
-                <div className="mt-2 flex items-center justify-between rounded-lg border border-[#3BA7F2]/20 bg-white/60 px-3 py-2 text-[10px] backdrop-blur-md">
+                <div className="ss-tactile mt-2 flex items-center justify-between rounded-lg border border-[#3BA7F2]/20 bg-white/60 px-3 py-2 text-[10px] backdrop-blur-md">
                   <Link
                     href={`/escrow/${escrow.publicKey}`}
                     className="inline-flex items-center gap-1 font-semibold text-[#0B3D91] hover:text-[#3BA7F2]"
