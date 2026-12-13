@@ -522,16 +522,25 @@ h4 {
   }
 }
 
-/* -------------------------------------------------------------------------- */
-/* Operational views — Midnight Black / Pure White / Lime architectural UI   */
-/* Scoped through the operational marker so the landing page remains intact. */
-/* -------------------------------------------------------------------------- */
-html:has(body .ss-operational-view),
-body:has(.ss-operational-view) {
+/* Midnight Black + Lime operational views. Landing page remains outside this scope. */
+html:has(body .ss-operational-canvas),
+body:has(.ss-operational-canvas) {
+  --ss-operational-bg: #0b0b0c;
+  --ss-operational-surface: rgba(18, 18, 21, 0.88);
+  --ss-operational-surface-elevated: rgba(18, 18, 21, 0.94);
+  --ss-operational-border: rgba(255, 255, 255, 0.09);
+  --ss-operational-text: #ffffff;
+  --ss-operational-secondary: #9ca3af;
+  --ss-operational-muted: #71717a;
+  --ss-operational-lime: #c6f432;
+  --ss-operational-lime-hover: #d4ff4d;
+}
+
+body:has(.ss-operational-canvas) {
   --ss-bg: #0b0b0c;
-  --ss-surface: rgba(18, 18, 21, 0.86);
+  --ss-surface: rgba(18, 18, 21, 0.88);
   --ss-surface-elevated: rgba(18, 18, 21, 0.94);
-  --ss-nav-bg: rgba(11, 11, 12, 0.8);
+  --ss-nav-bg: rgba(11, 11, 12, 0.85);
   --ss-border: rgba(255, 255, 255, 0.09);
   --ss-text-primary: #ffffff;
   --ss-text-secondary: #9ca3af;
@@ -540,236 +549,431 @@ body:has(.ss-operational-view) {
   --ss-accent-violet: #c6f432;
   --ss-btn-primary-bg: #c6f432;
   --ss-btn-primary-text: #0b0b0c;
-  background: #0b0b0c;
-  color-scheme: dark;
+  color: #ffffff;
 }
 
-body:has(.ss-operational-view) .ss-operational-canvas {
+body:has(.ss-operational-canvas) .ss-operational-canvas {
   background: #0b0b0c !important;
 }
 
-body:has(.ss-operational-view) .bg-architectural-grid {
-  --ss-grid-color: rgba(255, 255, 255, 0.045);
-}
-
-body:has(.ss-operational-view) .ss-operational-canvas::after {
+body:has(.ss-operational-canvas) .ss-operational-canvas::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 10%, rgba(198, 244, 50, 0.07), transparent 38%);
-}
-
-body:has(.ss-operational-view) .ss-operational-view {
-  position: relative;
-  z-index: 5;
-}
-
-body:has(.ss-operational-view) .ss-operational-view::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,.14), transparent);
   pointer-events: none;
+  background: radial-gradient(circle at 72% 8%, rgba(198, 244, 50, 0.06), transparent 38%);
 }
 
-/* Shared liquid-glass operational chrome. */
-body:has(.ss-operational-view) header {
-  background: rgba(11, 11, 12, 0.8) !important;
+body:has(.ss-operational-canvas) .bg-architectural-grid {
+  --ss-grid-color: rgba(255, 255, 255, 0.045);
+}
+
+/* Shared operational navbar/footer. */
+body:has(.ss-operational-canvas) header {
+  background: rgba(11, 11, 12, 0.85) !important;
   border-color: rgba(255, 255, 255, 0.08) !important;
-  color: #fff;
+  backdrop-filter: blur(12px);
 }
 
-body:has(.ss-operational-view) header a {
-  color: #fff;
+body:has(.ss-operational-canvas) header a,
+body:has(.ss-operational-canvas) header button {
+  color: #ffffff;
 }
 
-body:has(.ss-operational-view) header nav a:not([style*="backgroundColor"]) {
-  color: #9ca3af !important;
-}
-
-body:has(.ss-operational-view) header nav a:hover {
-  color: #fff !important;
-  background: rgba(255,255,255,.05) !important;
-}
-
-body:has(.ss-operational-view) header nav a[style*="backgroundColor"] {
+body:has(.ss-operational-canvas) header nav a[style*="background-color"] {
   background: #c6f432 !important;
   border-color: #c6f432 !important;
   color: #0b0b0c !important;
+  font-weight: 700;
 }
 
-body:has(.ss-operational-view) footer {
-  background: rgba(11, 11, 12, 0.82) !important;
-  border-color: rgba(255,255,255,.08) !important;
-  color: #9ca3af;
+body:has(.ss-operational-canvas) header nav a:not([style*="background-color"]):hover,
+body:has(.ss-operational-canvas) header a[href="/escrow/new"]:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #ffffff !important;
 }
 
-body:has(.ss-operational-view) footer a:hover {
-  color: #fff !important;
+body:has(.ss-operational-canvas) header a[href="/escrow/new"] {
+  background: rgba(18, 18, 21, 0.88) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
 }
 
-body:has(.ss-operational-view) footer .bg-emerald-500 {
+body:has(.ss-operational-canvas) .wallet-adapter-button-trigger {
+  background: #121215 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+}
+
+body:has(.ss-operational-canvas) footer {
+  background: rgba(11, 11, 12, 0.85) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  color: #9ca3af !important;
+}
+
+body:has(.ss-operational-canvas) footer span,
+body:has(.ss-operational-canvas) footer a {
+  color: #9ca3af !important;
+}
+
+body:has(.ss-operational-canvas) footer span[style*="--ss-accent-cyan"],
+body:has(.ss-operational-canvas) footer span[style*="--ss-text-secondary"] {
+  color: #ffffff !important;
+}
+
+body:has(.ss-operational-canvas) footer .bg-emerald-500 {
   background: #c6f432 !important;
-  box-shadow: 0 0 10px rgba(198,244,50,.55);
+  box-shadow: 0 0 8px rgba(198, 244, 50, 0.65);
 }
 
-/* Normalize the legacy operational utility palette. */
-body:has(.ss-operational-view) [class*="text-[#0B3D91]"] { color: #fff !important; }
-body:has(.ss-operational-view) [class*="text-[#1E4E8C]"],
-body:has(.ss-operational-view) [class*="text-[#476C9B]"] { color: #9ca3af !important; }
-body:has(.ss-operational-view) [class*="text-[#3BA7F2]"],
-body:has(.ss-operational-view) [class*="text-[#7FE7D6]"] { color: #c6f432 !important; }
-body:has(.ss-operational-view) [class*="bg-white"] { background-color: rgba(18,18,21,.86) !important; }
-body:has(.ss-operational-view) [class*="bg-[#E8F6FF]"],
-body:has(.ss-operational-view) [class*="bg-[#7FE7D6]"],
-body:has(.ss-operational-view) [class*="bg-[#0B3D91]"] { background-color: #18181c !important; }
-body:has(.ss-operational-view) [class*="border-[#3BA7F2]"],
-body:has(.ss-operational-view) [class*="border-[#7FE7D6]"],
-body:has(.ss-operational-view) [class*="border-[#0B3D91]"] { border-color: rgba(255,255,255,.09) !important; }
-body:has(.ss-operational-view) [class*="border-t-"] { border-top-color: rgba(255,255,255,.09) !important; border-top-width: 1px !important; }
-body:has(.ss-operational-view) [class*="border-l-"] { border-left-color: rgba(255,255,255,.09) !important; border-left-width: 1px !important; }
-body:has(.ss-operational-view) [class*="bg-[#0B3D91]"][class*="text-white"] { color: #0b0b0c !important; }
-
-body:has(.ss-operational-view) .ss-card-shadow,
-body:has(.ss-operational-view) .ss-card-shadow-interactive {
-  box-shadow: 0 12px 30px -14px rgba(0,0,0,.72), 0 1px 3px rgba(0,0,0,.32) !important;
+/* Operational canvas/card primitives: no colored top/left stripes. */
+body:has(.ss-operational-canvas),
+body:has(.ss-operational-canvas) * {
+  --tw-ring-color: rgba(198, 244, 50, 0.45);
 }
 
-body:has(.ss-operational-view) .ss-card-shadow-interactive:hover {
-  box-shadow: 0 18px 40px -18px rgba(0,0,0,.86), 0 0 0 1px rgba(255,255,255,.08) !important;
+body:has(.ss-operational-canvas) .bg-white,
+body:has(.ss-operational-canvas) .bg-white\/70,
+body:has(.ss-operational-canvas) .bg-white\/80,
+body:has(.ss-operational-canvas) .bg-white\/60,
+body:has(.ss-operational-canvas) .bg-white\/40 {
+  background-color: rgba(18, 18, 21, 0.88) !important;
 }
 
-body:has(.ss-operational-view) .ss-operational-view > *:not(.ss-telemetry-ledger) {
-  border-color: rgba(255,255,255,.09);
+body:has(.ss-operational-canvas) .bg-\[\#E8F6FF\],
+body:has(.ss-operational-canvas) .bg-\[\#E8F6FF\]\/65,
+body:has(.ss-operational-canvas) .bg-\[\#E8F6FF\]\/70,
+body:has(.ss-operational-canvas) .bg-\[\#E8F6FF\]\/75 {
+  background-color: rgba(18, 18, 21, 0.88) !important;
 }
 
-/* Architectural header / actions. */
-body:has(.ss-operational-view) .ss-operational-view h1,
-body:has(.ss-operational-view) .ss-operational-view h2,
-body:has(.ss-operational-view) .ss-operational-view h3,
-body:has(.ss-operational-view) .ss-operational-view h4 {
-  color: #fff;
+body:has(.ss-operational-canvas) [class*="border-[#3BA7F2"],
+body:has(.ss-operational-canvas) [class*="border-[#7FE7D6"],
+body:has(.ss-operational-canvas) [class*="border-[#0B3D91"] {
+  border-color: rgba(255, 255, 255, 0.09) !important;
 }
 
-body:has(.ss-operational-view) .ss-operational-view input,
-body:has(.ss-operational-view) .ss-operational-view textarea,
-body:has(.ss-operational-view) .ss-operational-view select {
-  background: #121215 !important;
-  border-color: rgba(255,255,255,.10) !important;
-  color: #fff !important;
-  box-shadow: none;
+body:has(.ss-operational-canvas) [class*="border-t-"],
+body:has(.ss-operational-canvas) [class*="border-l-"] {
+  border-width: 1px !important;
 }
 
-body:has(.ss-operational-view) .ss-operational-view input:focus,
-body:has(.ss-operational-view) .ss-operational-view textarea:focus,
-body:has(.ss-operational-view) .ss-operational-view select:focus {
+body:has(.ss-operational-canvas) [class*="text-[#0B3D91"],
+body:has(.ss-operational-canvas) [class*="text-[#1E4E8C"] {
+  color: #ffffff !important;
+}
+
+body:has(.ss-operational-canvas) [class*="text-[#476C9B"],
+body:has(.ss-operational-canvas) [class*="text-[#71717A"] {
+  color: #9ca3af !important;
+}
+
+body:has(.ss-operational-canvas) [class*="text-[#3BA7F2"],
+body:has(.ss-operational-canvas) [class*="text-[#7FE7D6"] {
+  color: #c6f432 !important;
+}
+
+body:has(.ss-operational-canvas) [class*="bg-[#0B3D91"] {
+  background-color: #c6f432 !important;
+  color: #0b0b0c !important;
+}
+
+body:has(.ss-operational-canvas) [class*="bg-[#7FE7D6"],
+body:has(.ss-operational-canvas) [class*="bg-[#3BA7F2"] {
+  background-color: #18181c !important;
+}
+
+body:has(.ss-operational-canvas) [class*="bg-[#E8F6FF"] {
+  background-color: #121215 !important;
+}
+
+body:has(.ss-operational-canvas) [class*="shadow-"] {
+  --tw-shadow-color: rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Inputs and buttons. */
+body:has(.ss-operational-canvas) input,
+body:has(.ss-operational-canvas) textarea,
+body:has(.ss-operational-canvas) select {
+  background-color: #121215 !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+body:has(.ss-operational-canvas) input::placeholder,
+body:has(.ss-operational-canvas) textarea::placeholder {
+  color: #71717a !important;
+}
+
+body:has(.ss-operational-canvas) input:focus,
+body:has(.ss-operational-canvas) textarea:focus,
+body:has(.ss-operational-canvas) select:focus {
   border-color: #c6f432 !important;
-  box-shadow: 0 0 0 3px rgba(198,244,50,.12) !important;
+  box-shadow: 0 0 0 2px rgba(198, 244, 50, 0.18) !important;
+  outline: none;
 }
 
-body:has(.ss-operational-view) button:focus-visible,
-body:has(.ss-operational-view) a:focus-visible,
-body:has(.ss-operational-view) input:focus-visible {
-  outline: 2px solid #c6f432;
-  outline-offset: 3px;
+body:has(.ss-operational-canvas) button:not(:disabled)[class*="bg-[#0B3D91"],
+body:has(.ss-operational-canvas) a[class*="bg-[#0B3D91"] {
+  background: #c6f432 !important;
+  border-color: #c6f432 !important;
+  color: #0b0b0c !important;
+  font-weight: 700;
 }
 
-body:has(.ss-operational-view) .wallet-adapter-button-trigger {
+/* Dashboard filter tabs + luminous divider. */
+body:has(.ss-operational-canvas) [role="tablist"] {
   background: #121215 !important;
-  border-color: rgba(255,255,255,.10) !important;
-  color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
 }
 
-body:has(.ss-operational-view) .wallet-adapter-button-trigger:hover {
-  border-color: rgba(198,244,50,.55) !important;
+body:has(.ss-operational-canvas) [role="tab"] {
+  color: #d4d4d8 !important;
 }
 
-/* Unified dashboard ledger — one architectural surface instead of KPI boxes. */
-.ss-telemetry-ledger {
+body:has(.ss-operational-canvas) [role="tab"][aria-selected="true"] {
+  background: #c6f432 !important;
+  color: #0b0b0c !important;
+  font-weight: 700;
+}
+
+body:has(.ss-operational-canvas) [role="tab"][aria-selected="false"]:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #ffffff !important;
+}
+
+body:has(.ss-operational-canvas) [role="tablist"] + * {
+  color: #9ca3af !important;
+}
+
+body:has(.ss-operational-canvas) [role="tablist"] {
+  box-shadow: 0 1px 0 rgba(198, 244, 50, 0.08);
+}
+
+/* The Dashboard tab row is the direct divider host. */
+body:has(.ss-operational-canvas):has([role="tablist"]) [role="tablist"] {
+  margin-bottom: 0;
+}
+
+body:has(.ss-operational-canvas):has([role="tablist"]) > div.flex.flex-wrap.items-center.justify-between {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22) !important;
+  position: relative;
+}
+
+body:has(.ss-operational-canvas):has([role="tablist"]) > div.flex.flex-wrap.items-center.justify-between::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(198, 244, 50, 0.45), rgba(255, 255, 255, 0.22) 45%, rgba(255, 255, 255, 0.22));
+  pointer-events: none;
+}
+
+/* Escrow cards: dark surface + compact horizontal milestone rail. */
+body:has(.ss-operational-canvas) .ss-milestone-track {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  overflow: hidden;
-  border: 1px solid rgba(255,255,255,.09);
-  border-radius: 14px;
-  background: rgba(18,18,21,.88);
-  box-shadow: 0 14px 32px -18px rgba(0,0,0,.9);
-  backdrop-filter: blur(14px);
-}
-.ss-ledger-cell { min-height: 122px; padding: 20px 22px; border-right: 1px solid rgba(255,255,255,.08); display:flex; flex-direction:column; justify-content:center; }
-.ss-ledger-cell:last-child { border-right: 0; }
-.ss-ledger-label { color:#71717a; font:600 10px/1.2 var(--font-jetbrains-mono),monospace; text-transform:uppercase; letter-spacing:.14em; }
-.ss-ledger-value { margin-top:10px; color:#fff; font:700 25px/1.05 var(--font-jetbrains-mono),monospace; font-variant-numeric:tabular-nums; }
-.ss-ledger-value span { color:#9ca3af; font-size:11px; font-weight:500; }
-.ss-ledger-highlight { margin-top:7px; color:#c6f432; font:600 11px/1.2 var(--font-jetbrains-mono),monospace; font-variant-numeric:tabular-nums; }
-.ss-ledger-note { margin-top:7px; color:#71717a; font-size:11px; }
-
-/* Escrow cards: no rainbow rails, just a precise monochrome surface. */
-.ss-escrow-card { border:1px solid rgba(255,255,255,.09) !important; background:rgba(18,18,21,.86) !important; }
-.ss-escrow-card:hover { border-color:rgba(255,255,255,.20) !important; }
-.ss-milestone-track { display:grid; grid-template-columns:repeat(4,1fr); gap:3px; margin-top:15px; }
-.ss-milestone-segment { height:3px; border-radius:999px; background:rgba(255,255,255,.08); }
-.ss-milestone-segment.is-active { background:#c6f432; box-shadow:0 0 7px rgba(198,244,50,.18); }
-
-/* Refined monochrome status pills. */
-.ss-status-badge { background:#18181c !important; border-color:rgba(255,255,255,.12) !important; color:#fff !important; }
-.ss-status-badge [class*="bg-"] { background:#c6f432 !important; animation:none !important; }
-.ss-status-badge[data-status="Submitted"] [class*="bg-"] { background:#fbbf24 !important; }
-.ss-status-badge[data-status="Disputed"] [class*="bg-"] { background:#f87171 !important; }
-.ss-status-badge[data-status="Cancelled"] [class*="bg-"] { background:#71717a !important; }
-
-/* Vault timeline and inspector surfaces. */
-.ss-stepper-card { overflow:hidden; }
-.ss-stepper { position:relative; }
-.ss-step { position:relative; background:#121215 !important; border-color:rgba(255,255,255,.09) !important; }
-.ss-step::after { content:""; position:absolute; top:50%; left:calc(100% + 3px); width:calc(100% - 6px); height:1px; background:rgba(255,255,255,.09); pointer-events:none; }
-.ss-step:last-child::after { display:none; }
-.ss-step:has([class*="text-[#3BA7F2]"]), .ss-step:has([class*="text-[#7FE7D6]"]) { box-shadow:inset 0 -2px #c6f432; }
-
-/* Arbitrator workbench / split allocation. */
-.ss-split-range { height:6px; appearance:none; border-radius:999px; background:linear-gradient(90deg,#c6f432 0 var(--split),#fff var(--split) 100%); }
-.ss-split-range::-webkit-slider-thumb { appearance:none; width:18px; height:18px; border-radius:50%; background:#c6f432; border:3px solid #0b0b0c; box-shadow:0 0 0 1px rgba(198,244,50,.55); cursor:pointer; }
-.ss-split-range::-moz-range-thumb { width:18px; height:18px; border-radius:50%; background:#c6f432; border:3px solid #0b0b0c; box-shadow:0 0 0 1px rgba(198,244,50,.55); cursor:pointer; }
-
-/* Vault dial: keep the existing 3-turn mechanics, only change its visual shell. */
-body:has(.ss-operational-view) .ss-vault-dial { background:radial-gradient(circle at 50% 40%,#1b1b1f 0 38%,#121215 39% 70%,#0b0b0c 71% 100%) !important; border-color:rgba(255,255,255,.18) !important; box-shadow:inset 0 0 0 7px rgba(255,255,255,.035), inset 0 0 0 8px rgba(198,244,50,.16), 0 18px 42px rgba(0,0,0,.55) !important; }
-body:has(.ss-operational-view) .ss-vault-dial:focus-visible { box-shadow:inset 0 0 0 7px rgba(255,255,255,.035), inset 0 0 0 8px rgba(198,244,50,.18), 0 0 0 4px rgba(198,244,50,.18), 0 18px 42px rgba(0,0,0,.55) !important; }
-body:has(.ss-operational-view) .ss-vault-dial-tick { background:rgba(255,255,255,.24) !important; }
-body:has(.ss-operational-view) .ss-vault-dial-tick:nth-child(3n) { background:rgba(198,244,50,.72) !important; }
-body:has(.ss-operational-view) .ss-vault-dial-face { background:rgba(18,18,21,.92) !important; border-color:rgba(255,255,255,.10) !important; box-shadow:inset 0 2px 10px rgba(0,0,0,.45),0 4px 12px rgba(0,0,0,.4) !important; }
-body:has(.ss-operational-view) .ss-vault-dial-handle::before { background:#c6f432 !important; box-shadow:0 0 0 2px rgba(198,244,50,.18) !important; }
-body:has(.ss-operational-view) .ss-vault-dial-handle span { background:#c6f432 !important; border-color:#0b0b0c !important; }
-
-/* Receipt stays white for thermal print/PDF contrast. */
-body:has(.ss-operational-view) .ss-receipt-action-primary { background:#c6f432 !important; color:#0b0b0c !important; border-color:#c6f432 !important; }
-
-@media (prefers-reduced-motion: no-preference) {
-  body:has(.ss-operational-view) .ss-operational-view a,
-  body:has(.ss-operational-view) .ss-operational-view button,
-  body:has(.ss-operational-view) .ss-operational-view input,
-  body:has(.ss-operational-view) .ss-operational-view .ss-card-shadow-interactive {
-    transition:transform 180ms cubic-bezier(.22,1,.36,1), border-color 180ms cubic-bezier(.22,1,.36,1), box-shadow 180ms cubic-bezier(.22,1,.36,1), background-color 180ms ease, color 180ms ease;
-  }
-  body:has(.ss-operational-view) .ss-operational-view button:active,
-  body:has(.ss-operational-view) .ss-operational-view a:active { transform:scale(.98); }
-  body:has(.ss-operational-view) .ss-escrow-card:hover { transform:translateY(-2px); }
+  gap: 0.375rem;
 }
 
-@media (max-width: 900px) {
-  .ss-telemetry-ledger { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .ss-ledger-cell:nth-child(2) { border-right:0; }
-  .ss-ledger-cell:nth-child(-n+2) { border-bottom:1px solid rgba(255,255,255,.08); }
+body:has(.ss-operational-canvas) .ss-milestone-segment {
+  min-width: 0;
 }
 
-@media (max-width: 560px) {
-  .ss-telemetry-ledger { grid-template-columns:1fr; }
-  .ss-ledger-cell { border-right:0; border-bottom:1px solid rgba(255,255,255,.08); }
-  .ss-ledger-cell:last-child { border-bottom:0; }
+/* Status badges. */
+body:has(.ss-operational-canvas) .ss-status-badge {
+  background: #18181c !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+}
+
+body:has(.ss-operational-canvas) .ss-status-badge .bg-\[\#3BA7F2\],
+body:has(.ss-operational-canvas) .ss-status-badge .bg-\[\#0B3D91\],
+body:has(.ss-operational-canvas) .ss-status-badge .bg-\[\#7FE7D6\] {
+  background: #c6f432 !important;
+}
+
+/* Decryption Key Vault / tactile dial. */
+body:has(.ss-operational-canvas) .ss-vault-dial-shell {
+  background: rgba(18, 18, 21, 0.88) !important;
+  border-color: rgba(255, 255, 255, 0.09) !important;
+  color: #ffffff;
+}
+
+body:has(.ss-operational-canvas) .ss-vault-dial-shell .ss-vault-dial {
+  background: radial-gradient(circle at 50% 42%, #18181c 0 38%, #121215 39% 68%, #0b0b0c 69% 100%) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  box-shadow: inset 0 0 0 7px rgba(255, 255, 255, 0.04), inset 0 0 0 8px rgba(198, 244, 50, 0.12), 0 14px 28px rgba(0, 0, 0, 0.45) !important;
+}
+
+body:has(.ss-operational-canvas) .ss-vault-dial-shell .ss-vault-dial-face,
+body:has(.ss-operational-canvas) .ss-vault-dial-shell .ss-vault-dial-center {
+  background: #18181c !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.28), 0 4px 12px rgba(0, 0, 0, 0.28) !important;
+}
+
+body:has(.ss-operational-canvas) .ss-vault-dial-shell .ss-vault-dial-tick {
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+body:has(.ss-operational-canvas) .ss-vault-dial-shell .ss-vault-dial-tick:nth-child(3n),
+body:has(.ss-operational-canvas) .ss-vault-dial-shell .ss-vault-dial-target::before {
+  background: #c6f432 !important;
+}
+
+body:has(.ss-operational-canvas) .ss-vault-dial-shell .ss-vault-dial-handle::before {
+  background: #ffffff !important;
+  box-shadow: 0 0 0 2px rgba(198, 244, 50, 0.28) !important;
+}
+
+body:has(.ss-operational-canvas) .ss-vault-dial-shell .ss-vault-dial-handle span {
+  background: #c6f432 !important;
+  border-color: #0b0b0c !important;
+}
+
+body:has(.ss-operational-canvas) .ss-vault-dial-shell .ss-vault-dial-center {
+  color: #ffffff !important;
+}
+
+body:has(.ss-operational-canvas) .ss-vault-gate::before {
+  background: #121215 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #9ca3af !important;
+}
+
+body:has(.ss-operational-canvas) .ss-vault-unseal-action {
+  background: #c6f432 !important;
+  border-color: #c6f432 !important;
+  color: #0b0b0c !important;
+  font-weight: 700 !important;
+}
+
+body:has(.ss-operational-canvas) .ss-vault-unseal-action:hover:not(:disabled) {
+  background: #d4ff4d !important;
+  border-color: #d4ff4d !important;
+  color: #0b0b0c !important;
+}
+
+body:has(.ss-operational-canvas) .ss-vault-unseal-action:disabled {
+  background: #18181c !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #71717a !important;
+}
+
+body:has(.ss-operational-canvas) .ss-vault-dial-shell [role="alert"] {
+  background: rgba(127, 29, 29, 0.25) !important;
+  border: 1px solid rgba(248, 113, 113, 0.35) !important;
+  color: #fca5a5 !important;
+}
+
+body:has(.ss-operational-canvas) .ss-vault-dial-shell [role="alert"] button {
+  background: #18181b !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+}
+
+/* Receipt paper remains crisp white for print/PDF; only receipt chrome is recolored. */
+.ss-printable-receipt {
+  background: #ffffff !important;
+  color: #0b0b0c !important;
+  border-color: rgba(11, 11, 12, 0.14) !important;
+}
+
+.ss-printable-receipt .ss-receipt-ledger-heading {
+  color: #0b0b0c !important;
+}
+
+.ss-printable-receipt .ss-receipt-ledger-heading svg {
+  color: #c6f432 !important;
+  background: #0b0b0c;
+  border-radius: 0.25rem;
+  padding: 2px;
+  box-sizing: content-box;
+}
+
+.ss-printable-receipt .ss-receipt-status,
+.ss-printable-receipt .ss-receipt-stamp {
+  background: #0b0b0c !important;
+  border-color: #0b0b0c !important;
+  color: #ffffff !important;
+}
+
+.ss-printable-receipt .ss-receipt-stamp svg {
+  color: #c6f432 !important;
+}
+
+.ss-printable-receipt .ss-receipt-line-header {
+  background: #f4f4f5 !important;
+  color: #3f3f46 !important;
+  border-color: rgba(11, 11, 12, 0.12) !important;
+}
+
+.ss-printable-receipt .ss-receipt-line-label {
+  color: #3f3f46 !important;
+}
+
+.ss-printable-receipt .ss-receipt-line-amount {
+  color: #0b0b0c !important;
+  font-weight: 600 !important;
+}
+
+.ss-receipt-action-bar {
+  background: rgba(18, 18, 21, 0.96) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+.ss-receipt-action-bar .ss-receipt-action {
+  background: #18181b !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+}
+
+.ss-receipt-action-bar .ss-receipt-action:hover {
+  background: #242429 !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+.ss-receipt-action-bar .ss-receipt-action-primary {
+  background: #c6f432 !important;
+  border-color: #c6f432 !important;
+  color: #0b0b0c !important;
+  font-weight: 700 !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body:has(.ss-operational-view) .ss-operational-view a,
-  body:has(.ss-operational-view) .ss-operational-view button,
-  body:has(.ss-operational-view) .ss-operational-view input,
-  body:has(.ss-operational-view) .ss-operational-view .ss-card-shadow-interactive { transition:none !important; }
+  body:has(.ss-operational-canvas) .ss-vault-unseal-action,
+  body:has(.ss-operational-canvas) * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body:has(.ss-operational-canvas) .ss-status-badge[data-status="Funded"] > span,
+body:has(.ss-operational-canvas) .ss-status-badge[data-status="Completed"] > span,
+body:has(.ss-operational-canvas) .ss-status-badge[data-status="Resolved"] > span {
+  background: #c6f432 !important;
+}
+
+body:has(.ss-operational-canvas) .ss-status-badge[data-status="Submitted"] > span {
+  background: #fbbf24 !important;
+}
+
+body:has(.ss-operational-canvas) .ss-status-badge[data-status="Disputed"] > span {
+  background: #f87171 !important;
+}
+
+body:has(.ss-operational-canvas) .ss-status-badge[data-status="Cancelled"] > span {
+  background: #71717a !important;
+}
+
+body:has(.ss-operational-canvas) header [style*="--ss-accent-cyan"],
+body:has(.ss-operational-canvas) header [style*="--ss-text-primary"],
+body:has(.ss-operational-canvas) header [style*="--ss-text-secondary"] {
+  color: #ffffff !important;
+}
+
+body:has(.ss-operational-canvas) header [style*="--ss-accent-cyan"] {
+  color: #c6f432 !important;
 }

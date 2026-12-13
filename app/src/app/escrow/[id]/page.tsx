@@ -116,6 +116,8 @@ export default function EscrowDetailPage() {
     }
   };
 
+  const isSeededDemoEscrow = ["1001", "1002", "1003", "1004"].includes(escrow.escrowId);
+
   const handleCopyKey = async () => {
     await navigator.clipboard.writeText(keyHex);
     setCopiedKey(true);
@@ -123,7 +125,7 @@ export default function EscrowDetailPage() {
   };
 
   return (
-    <div className="ss-operational-view mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-6">
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-6">
       <div className="flex items-center justify-between">
         <Link
           href="/dashboard"
@@ -174,15 +176,15 @@ export default function EscrowDetailPage() {
       </div>
 
       {/* 4-Step Visual State Stepper */}
-      <Card elevated className="ss-stepper-card p-5">
-        <div className="ss-stepper grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <Card elevated className="p-5">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {STEPPER.map((step, idx) => {
             const done = idx < activeStepIndex || isSettled;
             const current = idx === activeStepIndex && !isSettled;
             return (
               <div
                 key={step}
-                className={`ss-step rounded-lg border px-3.5 py-3 ${
+                className={`rounded-lg border px-3.5 py-3 ${
                   done
                     ? "border-[#7FE7D6] bg-[#7FE7D6]/25"
                     : current
@@ -293,7 +295,7 @@ export default function EscrowDetailPage() {
                 const currentStatus = escrow.status;
 
                 if (currentStatus === "Submitted") {
-                  if (isWalletConnected && activeWallet !== escrow.client) {
+                  if (!isSeededDemoEscrow && isWalletConnected && activeWallet !== escrow.client) {
                     throw new Error("The connected wallet does not match the Client (Payer) wallet for this escrow.");
                   }
 
@@ -314,8 +316,12 @@ export default function EscrowDetailPage() {
                 }
 
                 if (currentStatus === "Completed") {
-                  if (isWalletConnected && activeWallet !== escrow.client) {
-                    throw new Error("The connected wallet does not match the Client (Payer) wallet for this escrow.");
+                  const demoMode = !isWalletConnected;
+                  const liveAuthorizedWallet =
+                    activeWallet === escrow.client || activeWallet === escrow.provider;
+
+                  if (!demoMode && !isSeededDemoEscrow && !liveAuthorizedWallet) {
+                    throw new Error("The connected wallet must match the Client (Payer) or Provider (Merchant) wallet for this completed escrow.");
                   }
                   return;
                 }

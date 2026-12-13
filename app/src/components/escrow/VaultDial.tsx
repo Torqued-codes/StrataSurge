@@ -236,7 +236,7 @@ export function VaultDial({ mode, onAuthorize, protectedContent, requiredTurns =
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl border border-[#3BA7F2]/25 bg-white/70 p-4 backdrop-blur-md">
+      <div className="ss-vault-dial-shell rounded-xl border border-[#3BA7F2]/25 bg-white/70 p-4 backdrop-blur-md">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[#3BA7F2]">
@@ -350,7 +350,7 @@ export function VaultDial({ mode, onAuthorize, protectedContent, requiredTurns =
               type="button"
               disabled={busy || isOpen || isDisabled}
               onClick={() => void authorize(true)}
-              className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#0B3D91] bg-[#0B3D91] px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-55"
+              className="ss-vault-unseal-action inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#0B3D91] bg-[#0B3D91] px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-55"
             >
               {isOpen ? <CheckCircle2 className="h-4 w-4" /> : <Unlock className="h-4 w-4" />}
               {isOpen ? "Vault Opened" : isDisabled ? "Vault Dial Inactive" : busy ? "Verifying Secure Authorization…" : actionLabel}

@@ -238,7 +238,7 @@ export function SettlementReceipt({
         <div className="ss-receipt-perforation ss-receipt-perforation-top" aria-hidden="true" />
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <div className="flex items-center gap-2 font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-[#3BA7F2]">
+            <div className="ss-receipt-ledger-heading flex items-center gap-2 font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-[#3BA7F2]">
               <ReceiptText className="h-3.5 w-3.5" />
               StrataSurge / Settlement Ledger
             </div>
@@ -261,7 +261,7 @@ export function SettlementReceipt({
               <ShieldCheck className="h-3.5 w-3.5" />
               VERIFIED ON-CHAIN LEDGER
             </div>
-            <span className="rounded-full border border-[#7FE7D6] bg-[#7FE7D6]/25 px-2.5 py-1 font-mono text-[10px] font-bold tracking-wide text-[#0B3D91]">
+            <span className="ss-receipt-status rounded-full border border-[#7FE7D6] bg-[#7FE7D6]/25 px-2.5 py-1 font-mono text-[10px] font-bold tracking-wide text-[#0B3D91]">
               {receipt.status}
             </span>
           </div>
@@ -334,29 +334,29 @@ export function SettlementReceipt({
         </div>
 
         <div className="mt-4 overflow-hidden rounded-lg border border-[#3BA7F2]/20">
-          <div className="grid grid-cols-[1fr_auto] gap-4 border-b border-[#3BA7F2]/15 bg-[#E8F6FF]/55 px-4 py-2 text-[9px] font-bold uppercase tracking-wider text-[#476C9B]">
+          <div className="ss-receipt-line-header grid grid-cols-[1fr_auto] gap-4 border-b border-[#3BA7F2]/15 bg-[#E8F6FF]/55 px-4 py-2 text-[9px] font-bold uppercase tracking-wider text-[#476C9B]">
             <span>Settlement line item</span>
             <span>Amount</span>
           </div>
           <div className="grid grid-cols-[1fr_auto] gap-4 border-b border-[#3BA7F2]/15 px-4 py-3 text-xs">
-            <span className="text-[#1E4E8C]">Principal</span>
-            <span className="font-mono font-bold tabular-nums text-[#0B3D91]">{formatUsdc(receipt.amountRaw)} USDC</span>
+            <span className="ss-receipt-line-label text-[#1E4E8C]">Principal</span>
+            <span className="ss-receipt-line-amount ss-receipt-line-amount font-mono font-bold tabular-nums text-[#0B3D91]">{formatUsdc(receipt.amountRaw)} USDC</span>
           </div>
           <div className="grid grid-cols-[1fr_auto] gap-4 border-b border-[#3BA7F2]/15 px-4 py-3 text-xs">
-            <span className="text-[#1E4E8C]">INR equivalent</span>
-            <span className="font-mono font-bold tabular-nums text-[#0B3D91]">₹{receipt.amountInr}</span>
+            <span className="ss-receipt-line-label text-[#1E4E8C]">INR equivalent</span>
+            <span className="ss-receipt-line-amount font-mono font-bold tabular-nums text-[#0B3D91]">₹{receipt.amountInr}</span>
           </div>
           <div className="grid grid-cols-[1fr_auto] gap-4 border-b border-[#3BA7F2]/15 px-4 py-3 text-xs">
-            <span className="text-[#1E4E8C]">FX reference</span>
-            <span className="font-mono font-bold tabular-nums text-[#0B3D91]">1 USDC ≈ ₹{receipt.fxRate.toFixed(2)}</span>
+            <span className="ss-receipt-line-label text-[#1E4E8C]">FX reference</span>
+            <span className="ss-receipt-line-amount font-mono font-bold tabular-nums text-[#0B3D91]">1 USDC ≈ ₹{receipt.fxRate.toFixed(2)}</span>
           </div>
           <div className="grid grid-cols-[1fr_auto] gap-4 border-b border-[#3BA7F2]/15 px-4 py-3 text-xs">
-            <span className="text-[#1E4E8C]">Customer fee</span>
-            <span className="font-mono font-bold tabular-nums text-[#0B3D91]">₹{receipt.customerFeeInr} / 0.00%</span>
+            <span className="ss-receipt-line-label text-[#1E4E8C]">Customer fee</span>
+            <span className="ss-receipt-line-amount font-mono font-bold tabular-nums text-[#0B3D91]">₹{receipt.customerFeeInr} / 0.00%</span>
           </div>
           <div className="grid grid-cols-[1fr_auto] gap-4 border-b border-[#3BA7F2]/15 px-4 py-3 text-xs">
-            <span className="text-[#1E4E8C]">Provider settlement fee ({receipt.providerFeePercent}%)</span>
-            <span className="font-mono font-bold tabular-nums text-[#0B3D91]">-{receipt.providerFeeUsdc.toFixed(2)} USDC</span>
+            <span className="ss-receipt-line-label text-[#1E4E8C]">Provider settlement fee ({receipt.providerFeePercent}%)</span>
+            <span className="ss-receipt-line-amount font-mono font-bold tabular-nums text-[#0B3D91]">-{receipt.providerFeeUsdc.toFixed(2)} USDC</span>
           </div>
           <div className="grid grid-cols-[1fr_auto] gap-4 bg-[#7FE7D6]/20 px-4 py-3 text-xs">
             <span className="font-semibold text-[#0B3D91]">Net provider payout</span>
@@ -464,7 +464,7 @@ export function SettlementReceipt({
 
           {receiptBody}
 
-          <div className="mt-3 shrink-0 rounded-xl border border-[#3BA7F2]/20 bg-white/95 p-2.5 shadow-lg print:hidden sm:p-3">
+          <div className="ss-receipt-action-bar mt-3 shrink-0 rounded-xl border border-[#3BA7F2]/20 bg-white/95 p-2.5 shadow-lg print:hidden sm:p-3">
             <div className="flex flex-wrap items-center justify-end gap-2">
               <button type="button" onClick={shareReceipt} className="ss-receipt-action">
                 <Share2 className="h-3.5 w-3.5" /> {shared ? "Shared" : "Share / Copy"}

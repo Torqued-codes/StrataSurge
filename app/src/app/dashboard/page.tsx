@@ -64,7 +64,7 @@ export default function DashboardPage() {
   }, [escrows]);
 
   return (
-    <div className="ss-operational-view mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-8">
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-8">
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
@@ -91,34 +91,63 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* Unified Telemetry Ledger */}
-      <div className="ss-telemetry-ledger" aria-label="Escrow telemetry summary">
-        <div className="ss-ledger-cell">
-          <span className="ss-ledger-label">Locked Liquidity</span>
-          <strong className="ss-ledger-value">{formatUsdc(metrics.lockedRaw)} <span>USDC</span></strong>
-          <span className="ss-ledger-highlight">≈ ₹{formatInrFromRaw(metrics.lockedRaw, usdcInrRate)}</span>
-        </div>
-        <div className="ss-ledger-cell">
-          <span className="ss-ledger-label">Active Escrows</span>
-          <strong className="ss-ledger-value">{metrics.activeCount}</strong>
-          <span className="ss-ledger-note">Protected by Vault PDAs</span>
-        </div>
-        <div className="ss-ledger-cell">
-          <span className="ss-ledger-label">Completed Settlements</span>
-          <strong className="ss-ledger-value">{metrics.completedCount}</strong>
-          <span className="ss-ledger-note">Atomic key + payout verified</span>
-        </div>
-        <div className="ss-ledger-cell">
-          <span className="ss-ledger-label">Finality</span>
-          <strong className="ss-ledger-value">&lt;400ms</strong>
-          <span className="ss-ledger-highlight"><Zap className="inline h-3.5 w-3.5" /> Solana execution</span>
-        </div>
+      {/* KPI Summary Strip */}
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <Card elevated className="p-5 border-t-2 border-t-[#0B3D91]">
+          <div className="text-xs font-semibold uppercase tracking-wider text-[#476C9B]">
+            Total Locked Liquidity
+          </div>
+          <div className="mt-2 font-mono text-2xl font-bold text-[#0B3D91] tabular-nums">
+            {formatUsdc(metrics.lockedRaw)}{" "}
+            <span className="text-xs font-medium text-[#476C9B]">USDC</span>
+          </div>
+          <div className="mt-1 font-mono text-xs font-semibold text-[#3BA7F2] tabular-nums">
+            ≈ ₹{formatInrFromRaw(metrics.lockedRaw, usdcInrRate)} INR
+          </div>
+        </Card>
+
+        <Card elevated className="p-5 border-t-2 border-t-[#3BA7F2]">
+          <div className="text-xs font-semibold uppercase tracking-wider text-[#476C9B]">
+            Active Escrows
+          </div>
+          <div className="mt-2 font-mono text-2xl font-bold text-[#3BA7F2] tabular-nums">
+            {metrics.activeCount}
+          </div>
+          <div className="mt-1 text-xs text-[#1E4E8C]">
+            Protected by Vault PDAs
+          </div>
+        </Card>
+
+        <Card elevated className="p-5 border-t-2 border-t-[#7FE7D6]">
+          <div className="text-xs font-semibold uppercase tracking-wider text-[#476C9B]">
+            Completed Settlements
+          </div>
+          <div className="mt-2 font-mono text-2xl font-bold text-[#0B3D91] tabular-nums">
+            {metrics.completedCount}
+          </div>
+          <div className="mt-1 text-xs text-[#1E4E8C]">
+            Atomic key + payout verified
+          </div>
+        </Card>
+
+        <Card elevated className="p-5 border-t-2 border-t-[#3BA7F2]">
+          <div className="text-xs font-semibold uppercase tracking-wider text-[#476C9B]">
+            Avg Settlement Finality
+          </div>
+          <div className="mt-2 flex items-center gap-2 font-mono text-2xl font-bold text-[#0B3D91] tabular-nums">
+            <Zap className="h-5 w-5 text-[#3BA7F2]" />
+            &lt;400ms
+          </div>
+          <div className="mt-1 text-xs text-[#1E4E8C]">
+            Single-block Solana execution
+          </div>
+        </Card>
       </div>
 
       {/* Role Switcher Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#3BA7F2]/25 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/25 pb-4">
         <div
-          className="inline-flex rounded-lg border border-[#3BA7F2]/30 bg-white/80 p-1"
+          className="inline-flex rounded-lg border border-white/[0.14] bg-[#121215] p-1"
           role="tablist"
           aria-label="Filter escrows by role"
         >
@@ -139,8 +168,8 @@ export default function DashboardPage() {
                 onClick={() => setRoleTab(tab.id)}
                 className={`rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                   active
-                    ? "bg-[#0B3D91] text-white shadow-sm"
-                    : "text-[#1E4E8C] hover:text-[#0B3D91] hover:bg-[#E8F6FF]"
+                    ? "bg-[#C6F432] text-[#0B0B0C] font-bold shadow-sm"
+                    : "bg-[#121215] text-[#D4D4D8] hover:text-white hover:bg-white/[0.06]"
                 }`}
               >
                 {tab.label}
