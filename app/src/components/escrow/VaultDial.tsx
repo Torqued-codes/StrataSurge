@@ -322,17 +322,17 @@ export function VaultDial({ mode, onAuthorize, protectedContent, requiredTurns =
             )}
 
             <div className="grid grid-cols-3 gap-2 text-center">
-              <div className="rounded-lg border border-[#3BA7F2]/20 bg-[#E8F6FF]/60 px-2 py-2">
-                <div className="font-mono text-[9px] uppercase text-[#476C9B]">Turns</div>
-                <div className="mt-0.5 font-mono text-sm font-bold tabular-nums text-[#0B3D91]">{completedTurns} / {safeRequiredTurns}</div>
+              <div className="ss-vault-stat rounded-lg border border-[#3BA7F2]/20 bg-[#E8F6FF]/60 px-2 py-2">
+                <div className="ss-vault-stat-label font-mono text-[9px] uppercase text-[#476C9B]">Turns</div>
+                <div className="ss-vault-stat-value mt-0.5 font-mono text-sm font-bold tabular-nums text-[#0B3D91]">{completedTurns} / {safeRequiredTurns}</div>
               </div>
-              <div className="rounded-lg border border-[#3BA7F2]/20 bg-white/75 px-2 py-2">
-                <div className="font-mono text-[9px] uppercase text-[#476C9B]">Progress</div>
-                <div className="mt-0.5 font-mono text-sm font-bold tabular-nums text-[#0B3D91]">{Math.round(progress)}%</div>
+              <div className="ss-vault-stat rounded-lg border border-[#3BA7F2]/20 bg-white/75 px-2 py-2">
+                <div className="ss-vault-stat-label font-mono text-[9px] uppercase text-[#476C9B]">Progress</div>
+                <div className="ss-vault-stat-value mt-0.5 font-mono text-sm font-bold tabular-nums text-[#0B3D91]" data-progress={progress > 0 ? "positive" : "zero"}>{Math.round(progress)}%</div>
               </div>
-              <div className="rounded-lg border border-[#7FE7D6] bg-[#7FE7D6]/15 px-2 py-2">
-                <div className="font-mono text-[9px] uppercase text-[#476C9B]">State</div>
-                <div className="mt-0.5 font-mono text-sm font-bold text-[#0B3D91]">{stateLabel}</div>
+              <div className="ss-vault-stat rounded-lg border border-[#7FE7D6] bg-[#7FE7D6]/15 px-2 py-2">
+                <div className="ss-vault-stat-label font-mono text-[9px] uppercase text-[#476C9B]">State</div>
+                <div className="ss-vault-stat-value mt-0.5 font-mono text-sm font-bold text-[#0B3D91]">{stateLabel}</div>
               </div>
             </div>
 

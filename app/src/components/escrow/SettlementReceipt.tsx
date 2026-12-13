@@ -338,23 +338,23 @@ export function SettlementReceipt({
             <span>Settlement line item</span>
             <span>Amount</span>
           </div>
-          <div className="grid grid-cols-[1fr_auto] gap-4 border-b border-[#3BA7F2]/15 px-4 py-3 text-xs">
+          <div className="ss-receipt-line-row grid grid-cols-[1fr_auto] gap-4 border-b border-[#3BA7F2]/15 px-4 py-3 text-xs">
             <span className="ss-receipt-line-label text-[#1E4E8C]">Principal</span>
             <span className="ss-receipt-line-amount ss-receipt-line-amount font-mono font-bold tabular-nums text-[#0B3D91]">{formatUsdc(receipt.amountRaw)} USDC</span>
           </div>
-          <div className="grid grid-cols-[1fr_auto] gap-4 border-b border-[#3BA7F2]/15 px-4 py-3 text-xs">
+          <div className="ss-receipt-line-row grid grid-cols-[1fr_auto] gap-4 border-b border-[#3BA7F2]/15 px-4 py-3 text-xs">
             <span className="ss-receipt-line-label text-[#1E4E8C]">INR equivalent</span>
             <span className="ss-receipt-line-amount font-mono font-bold tabular-nums text-[#0B3D91]">₹{receipt.amountInr}</span>
           </div>
-          <div className="grid grid-cols-[1fr_auto] gap-4 border-b border-[#3BA7F2]/15 px-4 py-3 text-xs">
+          <div className="ss-receipt-line-row grid grid-cols-[1fr_auto] gap-4 border-b border-[#3BA7F2]/15 px-4 py-3 text-xs">
             <span className="ss-receipt-line-label text-[#1E4E8C]">FX reference</span>
             <span className="ss-receipt-line-amount font-mono font-bold tabular-nums text-[#0B3D91]">1 USDC ≈ ₹{receipt.fxRate.toFixed(2)}</span>
           </div>
-          <div className="grid grid-cols-[1fr_auto] gap-4 border-b border-[#3BA7F2]/15 px-4 py-3 text-xs">
+          <div className="ss-receipt-line-row grid grid-cols-[1fr_auto] gap-4 border-b border-[#3BA7F2]/15 px-4 py-3 text-xs">
             <span className="ss-receipt-line-label text-[#1E4E8C]">Customer fee</span>
             <span className="ss-receipt-line-amount font-mono font-bold tabular-nums text-[#0B3D91]">₹{receipt.customerFeeInr} / 0.00%</span>
           </div>
-          <div className="grid grid-cols-[1fr_auto] gap-4 border-b border-[#3BA7F2]/15 px-4 py-3 text-xs">
+          <div className="ss-receipt-line-row grid grid-cols-[1fr_auto] gap-4 border-b border-[#3BA7F2]/15 px-4 py-3 text-xs">
             <span className="ss-receipt-line-label text-[#1E4E8C]">Provider settlement fee ({receipt.providerFeePercent}%)</span>
             <span className="ss-receipt-line-amount font-mono font-bold tabular-nums text-[#0B3D91]">-{receipt.providerFeeUsdc.toFixed(2)} USDC</span>
           </div>
@@ -448,7 +448,7 @@ export function SettlementReceipt({
 
         <div className={`relative flex min-h-0 flex-1 flex-col ${animated ? "ss-receipt-paper-wrap" : "pt-1"}`}>
           <div className="mb-3 flex shrink-0 items-center justify-between gap-3 print:hidden">
-            <div className="flex items-center gap-2 rounded-full border border-[#3BA7F2]/25 bg-white/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#0B3D91] shadow-sm">
+            <div className="ss-receipt-invoice-pill flex items-center gap-2 rounded-full px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider shadow-sm">
               <FileText className="h-3.5 w-3.5 text-[#3BA7F2]" />
               {animated ? "Confirmed settlement receipt" : "Invoice / Bill"}
             </div>
@@ -465,17 +465,17 @@ export function SettlementReceipt({
           {receiptBody}
 
           <div className="ss-receipt-action-bar mt-3 shrink-0 rounded-xl border border-[#3BA7F2]/20 bg-white/95 p-2.5 shadow-lg print:hidden sm:p-3">
-            <div className="flex flex-wrap items-center justify-end gap-2">
-              <button type="button" onClick={shareReceipt} className="ss-receipt-action">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <button type="button" onClick={shareReceipt} className="ss-receipt-action flex-1 justify-center">
                 <Share2 className="h-3.5 w-3.5" /> {shared ? "Shared" : "Share / Copy"}
               </button>
-              <button type="button" onClick={copyAudit} className="ss-receipt-action">
+              <button type="button" onClick={copyAudit} className="ss-receipt-action flex-1 justify-center">
                 {copied ? <Check className="h-3.5 w-3.5" /> : <Clipboard className="h-3.5 w-3.5" />} {copied ? "Copied" : "Copy Audit"}
               </button>
-              <button type="button" onClick={downloadAudit} className="ss-receipt-action">
+              <button type="button" onClick={downloadAudit} className="ss-receipt-action flex-1 justify-center">
                 <Download className="h-3.5 w-3.5" /> Download JSON
               </button>
-              <button type="button" onClick={() => window.print()} className="ss-receipt-action ss-receipt-action-primary">
+              <button type="button" onClick={() => window.print()} className="ss-receipt-action ss-receipt-action-primary flex-1 justify-center">
                 <Printer className="h-3.5 w-3.5" /> Print / Save PDF
               </button>
             </div>
