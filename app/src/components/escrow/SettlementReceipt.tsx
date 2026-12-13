@@ -62,7 +62,7 @@ export function SettlementReceipt({
   const [copied, setCopied] = useState(false);
   const [shared, setShared] = useState(false);
   const [copiedField, setCopiedField] = useState<string | null>(null);
-  const { usdcInrRate, status: fxStatus } = useFxRate();
+  const { rate, formattedRate, isLive, lastUpdated } = useFxRate();
 
   useEffect(() => setMounted(true), []);
 
@@ -122,19 +122,19 @@ export function SettlementReceipt({
       deliverableHash,
       amountRaw: escrow.amount,
       amountUsdc: escrow.amount / USDC_BASE_UNIT,
-      amountInr: formatInrFromRaw(escrow.amount, usdcInrRate),
+      amountInr: formatInrFromRaw(escrow.amount, rate),
       customerFeeInr: "0.00",
       providerFeePercent: breakdown.feePercent,
       providerFeeUsdc: breakdown.protocolFeeUsdc,
       providerNetRaw,
       providerNetUsdc: providerNetRaw / USDC_BASE_UNIT,
-      providerNetInr: formatInrFromUsdc(providerNetRaw / USDC_BASE_UNIT, usdcInrRate),
-      fxRate: usdcInrRate,
-      fxStatus,
+      providerNetInr: formatInrFromUsdc(providerNetRaw / USDC_BASE_UNIT, rate),
+      fxRate: rate,
+      fxStatus: isLive ? "live" : "connecting",
       status: escrow.status.toUpperCase(),
       timestamp,
     };
-  }, [escrow, fxStatus, usdcInrRate]);
+  }, [escrow, rate, isLive, lastUpdated]);
 
   const auditPayload = useMemo(
     () => ({
@@ -486,7 +486,7 @@ export function SettlementReceipt({
               className="ss-receipt-line-amount font-mono font-bold tabular-nums text-[#C6F432]"
               style={{ color: "#C6F432" }}
             >
-              1 USDC ≈ ₹{receipt.fxRate.toFixed(2)}
+              1 USDC ≈ {formattedRate}
             </span>
           </div>
           <div
@@ -654,11 +654,7 @@ export function SettlementReceipt({
             style={{ color: "#C6F432" }}
           />
           FX reference is captured from the shared{" "}
-          {receipt.fxStatus === "live"
-            ? "live WebSocket"
-            : receipt.fxStatus === "polling"
-              ? "live-rate polling"
-              : "safe fallback"}{" "}
+          {receipt.fxStatus === "live" ? "live WebSocket" : "WebSocket reconnecting"}{" "}
           feed at render time. No additional settlement transaction or backend call is made.
         </div>
       </div>

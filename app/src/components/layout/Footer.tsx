@@ -7,7 +7,7 @@ import { useFxRate } from "@/context/FxRateContext";
 import { shortenAddress } from "@/lib/constants";
 
 export function Footer() {
-  const { usdcInrRate, status } = useFxRate();
+  const { formattedRate, isLive } = useFxRate();
 
   return (
     <footer
@@ -44,9 +44,9 @@ export function Footer() {
             <span className="inline-flex items-center gap-1.5">
               <span
                 aria-hidden="true"
-                className={`h-1.5 w-1.5 rounded-full ${status === "live" ? "bg-emerald-500 animate-pulse" : "bg-slate-400"}`}
+                className={`h-1.5 w-1.5 rounded-full ${isLive ? "bg-emerald-500 animate-pulse" : "bg-slate-400"}`}
               />
-              FX Ref: 1 USDC ≈ ₹{usdcInrRate.toFixed(2)}
+              FX Ref: 1 USDC ≈ {formattedRate}
             </span>
           </span>
         </div>

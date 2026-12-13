@@ -19,8 +19,6 @@ export const USDC_MINT = new PublicKey(
 export const USDC_DECIMALS = 6;
 export const USDC_BASE_UNIT = 1_000_000;
 
-export const USDC_INR_FALLBACK_RATE = 92.5;
-
 export const PROTOCOL_FEE_BPS = 200; // 2.00%
 export const BPS_DENOMINATOR = 10_000;
 
@@ -41,7 +39,8 @@ export function formatUsdc(rawAmount: number): string {
   });
 }
 
-export function formatInrFromRaw(rawAmount: number, rate = USDC_INR_FALLBACK_RATE): string {
+export function formatInrFromRaw(rawAmount: number, rate: number | null): string {
+  if (rate == null) return "—";
   const usdc = rawAmount / USDC_BASE_UNIT;
   const inr = usdc * rate;
   return inr.toLocaleString("en-IN", {
@@ -50,7 +49,8 @@ export function formatInrFromRaw(rawAmount: number, rate = USDC_INR_FALLBACK_RAT
   });
 }
 
-export function formatInrFromUsdc(usdc: number, rate = USDC_INR_FALLBACK_RATE): string {
+export function formatInrFromUsdc(usdc: number, rate: number | null): string {
+  if (rate == null) return "—";
   const inr = usdc * rate;
   return inr.toLocaleString("en-IN", {
     minimumFractionDigits: 2,
