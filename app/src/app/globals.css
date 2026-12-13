@@ -155,14 +155,14 @@ h4 {
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(11, 61, 145, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-top: 0;
   border-radius: 0 0 10px 10px;
-  background: rgba(255, 255, 255, 0.98);
-  color: #476c9b;
+  background: #121215;
+  color: #c6f432;
   font: 700 9px/1 var(--font-jetbrains-mono), monospace;
   letter-spacing: 0.16em;
-  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
 }
 
 .ss-receipt-slot {
@@ -170,8 +170,8 @@ h4 {
   height: 9px;
   margin: 0 auto;
   border-radius: 0 0 7px 7px;
-  background: #0b3d91;
-  box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.35), 0 2px 0 rgba(255, 255, 255, 0.8);
+  background: #0b0b0c;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.7), 0 1px 0 rgba(198, 244, 50, 0.35);
 }
 
 .ss-receipt-paper-wrap {
@@ -186,11 +186,11 @@ h4 {
 .ss-receipt-stamp {
   align-items: center;
   gap: 0.35rem;
-  border: 1px solid rgba(59, 167, 242, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 999px;
-  background: rgba(232, 246, 255, 0.78);
+  background: #18181c;
   padding: 0.35rem 0.55rem;
-  color: #0b3d91;
+  color: #ffffff;
   font: 700 8px/1 var(--font-jetbrains-mono), monospace;
   letter-spacing: 0.08em;
   white-space: nowrap;
@@ -202,10 +202,10 @@ h4 {
   right: 0;
   height: 7px;
   pointer-events: none;
-  background-image: radial-gradient(circle, #c9dbe8 1.15px, transparent 1.3px);
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.25) 1.15px, transparent 1.3px);
   background-size: 8px 8px;
   background-position: 0 50%;
-  opacity: 0.95;
+  opacity: 0.4;
 }
 
 .ss-receipt-perforation-top {
@@ -214,7 +214,7 @@ h4 {
 
 .ss-receipt-perforation-bottom {
   bottom: -3px;
-  background-color: #fff;
+  background-color: #121215;
 }
 
 .ss-receipt-action {
@@ -223,10 +223,10 @@ h4 {
   gap: 0.4rem;
   min-height: 34px;
   padding: 0 0.75rem;
-  border: 1px solid rgba(59, 167, 242, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 0.5rem;
-  background: rgba(255, 255, 255, 0.96);
-  color: #0b3d91;
+  background: #18181b;
+  color: #ffffff;
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
@@ -235,14 +235,14 @@ h4 {
 
 .ss-receipt-action:hover {
   transform: translateY(-1px);
-  border-color: rgba(59, 167, 242, 0.65);
-  box-shadow: 0 5px 12px rgba(15, 23, 42, 0.08);
+  border-color: rgba(255, 255, 255, 0.36);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.35);
 }
 
 .ss-receipt-action-primary {
-  background: #0b3d91;
-  color: #fff;
-  border-color: #0b3d91;
+  background: #c6f432;
+  color: #0b0b0c;
+  border-color: #c6f432;
 }
 
 @keyframes ss-receipt-paper-emerge {
@@ -285,7 +285,7 @@ h4 {
   html,
   body {
     background: #fff !important;
-    color: #0b3d91 !important;
+    color: #0b0b0c !important;
   }
 
   body * {
@@ -306,14 +306,28 @@ h4 {
     min-height: auto !important;
     margin: 0 !important;
     overflow: visible !important;
-    border: 1px solid #d5e3ef !important;
+    border: 1px solid #d4d4d8 !important;
     border-radius: 0 !important;
     box-shadow: none !important;
     background: #fff !important;
+    background-image: none !important;
+    color: #0b0b0c !important;
   }
 
   #settlement-receipt-print-root > div {
     overflow: visible !important;
+  }
+
+  #settlement-receipt-print-root .ss-receipt-line-item,
+  #settlement-receipt-print-root .ss-receipt-line-header {
+    background: #fff !important;
+    border-color: #e4e4e7 !important;
+  }
+
+  #settlement-receipt-print-root .ss-receipt-line-label,
+  #settlement-receipt-print-root .ss-receipt-line-amount,
+  #settlement-receipt-print-root h2 {
+    color: #0b0b0c !important;
   }
 
   .ss-receipt-printer,
@@ -528,7 +542,7 @@ body:has(.ss-operational-canvas) {
   --ss-operational-bg: #0b0b0c;
   --ss-operational-surface: rgba(18, 18, 21, 0.88);
   --ss-operational-surface-elevated: rgba(18, 18, 21, 0.94);
-  --ss-operational-border: rgba(255, 255, 255, 0.22);
+  --ss-operational-border: rgba(255, 255, 255, 0.18);
   --ss-operational-text: #ffffff;
   --ss-operational-secondary: #9ca3af;
   --ss-operational-muted: #71717a;
@@ -541,7 +555,7 @@ body:has(.ss-operational-canvas) {
   --ss-surface: rgba(18, 18, 21, 0.88);
   --ss-surface-elevated: rgba(18, 18, 21, 0.94);
   --ss-nav-bg: rgba(11, 11, 12, 0.85);
-  --ss-border: rgba(255, 255, 255, 0.22);
+  --ss-border: rgba(255, 255, 255, 0.18);
   --ss-text-primary: #ffffff;
   --ss-text-secondary: #9ca3af;
   --ss-text-muted: #71717a;
@@ -571,7 +585,7 @@ body:has(.ss-operational-canvas) .bg-architectural-grid {
 /* Shared operational navbar/footer. */
 body:has(.ss-operational-canvas) header {
   background: rgba(11, 11, 12, 0.85) !important;
-  border-color: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
   backdrop-filter: blur(12px);
 }
 
@@ -595,19 +609,19 @@ body:has(.ss-operational-canvas) header a[href="/escrow/new"]:hover {
 
 body:has(.ss-operational-canvas) header a[href="/escrow/new"] {
   background: rgba(18, 18, 21, 0.88) !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
   color: #ffffff !important;
 }
 
 body:has(.ss-operational-canvas) .wallet-adapter-button-trigger {
   background: #121215 !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
   color: #ffffff !important;
 }
 
 body:has(.ss-operational-canvas) footer {
   background: rgba(11, 11, 12, 0.85) !important;
-  border-color: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
   color: #9ca3af !important;
 }
 
@@ -626,7 +640,7 @@ body:has(.ss-operational-canvas) footer .bg-emerald-500 {
   box-shadow: 0 0 8px rgba(198, 244, 50, 0.65);
 }
 
-/* Operational canvas/card primitives: no colored top/left stripes. */
+/* Operational canvas/card primitives: crisp borders, zero colored top/left stripes. */
 body:has(.ss-operational-canvas),
 body:has(.ss-operational-canvas) * {
   --tw-ring-color: rgba(198, 244, 50, 0.45);
@@ -656,14 +670,6 @@ body:has(.ss-operational-canvas) [class*="border-[#0B3D91"] {
 body:has(.ss-operational-canvas) [class*="border-t-"],
 body:has(.ss-operational-canvas) [class*="border-l-"] {
   border-width: 1px !important;
-}
-
-body:has(.ss-operational-canvas) .ss-card-shadow {
-  border: 1px solid rgba(255, 255, 255, 0.22) !important;
-}
-
-body:has(.ss-operational-canvas) .ss-card-shadow:hover {
-  border-color: rgba(255, 255, 255, 0.36) !important;
 }
 
 body:has(.ss-operational-canvas) [class*="text-[#0B3D91"],
@@ -705,7 +711,7 @@ body:has(.ss-operational-canvas) textarea,
 body:has(.ss-operational-canvas) select {
   background-color: #121215 !important;
   color: #ffffff !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
 }
 
 body:has(.ss-operational-canvas) input::placeholder,
@@ -732,7 +738,7 @@ body:has(.ss-operational-canvas) a[class*="bg-[#0B3D91"] {
 /* Dashboard filter tabs + luminous divider. */
 body:has(.ss-operational-canvas) [role="tablist"] {
   background: #121215 !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
 }
 
 body:has(.ss-operational-canvas) [role="tab"] {
@@ -793,7 +799,7 @@ body:has(.ss-operational-canvas) .ss-milestone-segment {
 /* Status badges. */
 body:has(.ss-operational-canvas) .ss-status-badge {
   background: #18181c !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
   color: #ffffff !important;
 }
 
@@ -806,20 +812,20 @@ body:has(.ss-operational-canvas) .ss-status-badge .bg-\[\#7FE7D6\] {
 /* Decryption Key Vault / tactile dial. */
 body:has(.ss-operational-canvas) .ss-vault-dial-shell {
   background: rgba(18, 18, 21, 0.88) !important;
-  border-color: rgba(255, 255, 255, 0.09) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
   color: #ffffff;
 }
 
 body:has(.ss-operational-canvas) .ss-vault-dial-shell .ss-vault-dial {
   background: radial-gradient(circle at 50% 42%, #18181c 0 38%, #121215 39% 68%, #0b0b0c 69% 100%) !important;
-  border-color: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
   box-shadow: inset 0 0 0 7px rgba(255, 255, 255, 0.04), inset 0 0 0 8px rgba(198, 244, 50, 0.12), 0 14px 28px rgba(0, 0, 0, 0.45) !important;
 }
 
 body:has(.ss-operational-canvas) .ss-vault-dial-shell .ss-vault-dial-face,
 body:has(.ss-operational-canvas) .ss-vault-dial-shell .ss-vault-dial-center {
   background: #18181c !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
   box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.28), 0 4px 12px rgba(0, 0, 0, 0.28) !important;
 }
 
@@ -848,7 +854,7 @@ body:has(.ss-operational-canvas) .ss-vault-dial-shell .ss-vault-dial-center {
 
 body:has(.ss-operational-canvas) .ss-vault-gate::before {
   background: #121215 !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
   color: #9ca3af !important;
 }
 
@@ -867,7 +873,7 @@ body:has(.ss-operational-canvas) .ss-vault-unseal-action:hover:not(:disabled) {
 
 body:has(.ss-operational-canvas) .ss-vault-unseal-action:disabled {
   background: #18181c !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
   color: #71717a !important;
 }
 
@@ -879,113 +885,8 @@ body:has(.ss-operational-canvas) .ss-vault-dial-shell [role="alert"] {
 
 body:has(.ss-operational-canvas) .ss-vault-dial-shell [role="alert"] button {
   background: #18181b !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
   color: #ffffff !important;
-}
-
-/* Receipt paper remains crisp white for print/PDF; only receipt chrome is recolored. */
-.ss-printable-receipt {
-  background: #ffffff !important;
-  color: #0b0b0c !important;
-  border-color: rgba(11, 11, 12, 0.14) !important;
-}
-
-.ss-printable-receipt .ss-receipt-ledger-heading {
-  color: #0b0b0c !important;
-}
-
-.ss-printable-receipt .ss-receipt-ledger-heading svg {
-  color: #c6f432 !important;
-  background: #0b0b0c;
-  border-radius: 0.25rem;
-  padding: 2px;
-  box-sizing: content-box;
-}
-
-.ss-printable-receipt .ss-receipt-status,
-.ss-printable-receipt .ss-receipt-stamp {
-  background: #0b0b0c !important;
-  border-color: #0b0b0c !important;
-  color: #ffffff !important;
-}
-
-.ss-printable-receipt .ss-receipt-stamp svg {
-  color: #c6f432 !important;
-}
-
-.ss-printable-receipt .ss-receipt-line-header {
-  background: #f4f4f5 !important;
-  color: #3f3f46 !important;
-  border-color: rgba(11, 11, 12, 0.12) !important;
-}
-
-.ss-printable-receipt .ss-receipt-line-row {
-  background: #ffffff !important;
-  border-bottom: 1px solid #e4e4e7 !important;
-}
-
-.ss-printable-receipt .ss-receipt-line-label {
-  color: #3f3f46 !important;
-}
-
-.ss-printable-receipt .ss-receipt-line-amount {
-  color: #0b0b0c !important;
-  font-weight: 600 !important;
-  font-variant-numeric: tabular-nums !important;
-}
-
-.ss-printable-receipt .ss-receipt-ledger-heading {
-  color: #0b0b0c !important;
-}
-
-.ss-receipt-invoice-pill {
-  background: #121215 !important;
-  border: 1px solid rgba(255, 255, 255, 0.22) !important;
-  color: #ffffff !important;
-}
-
-.ss-receipt-invoice-pill svg {
-  color: #c6f432 !important;
-}
-
-.ss-receipt-action-bar {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 0.75rem !important;
-  padding: 0.75rem 1rem !important;
-}
-
-.ss-receipt-action-bar .ss-receipt-action {
-  flex: 1 1 0% !important;
-  justify-content: center !important;
-  min-width: min(10rem, 100%) !important;
-  border-color: rgba(255, 255, 255, 0.22) !important;
-}
-
-
-.ss-receipt-action-bar {
-  background: rgba(18, 18, 21, 0.96) !important;
-  border-color: rgba(255, 255, 255, 0.22) !important;
-}
-
-.ss-receipt-action-bar .ss-receipt-action {
-  background: #18181b !important;
-  border-color: rgba(255, 255, 255, 0.22) !important;
-  color: #ffffff !important;
-}
-
-.ss-receipt-action-bar .ss-receipt-action:hover {
-  background: #242429 !important;
-  border-color: rgba(255, 255, 255, 0.22) !important;
-}
-
-.ss-receipt-action-bar .ss-receipt-action-primary {
-  background: #c6f432 !important;
-  border-color: #c6f432 !important;
-  color: #0b0b0c !important;
-  font-weight: 700 !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1023,20 +924,121 @@ body:has(.ss-operational-canvas) header [style*="--ss-accent-cyan"] {
   color: #c6f432 !important;
 }
 
-/* Surgical vault stat grading fix. */
-body:has(.ss-operational-canvas) .ss-vault-dial-shell .ss-vault-stat {
+/* Dark Midnight Black + Charcoal Settlement Receipt on Screen (Print remains white paper). */
+@media screen {
+  body:has(.ss-operational-canvas) #settlement-receipt-print-root,
+  body:has(.ss-operational-canvas) .ss-printable-receipt {
+    background: #121215 !important;
+    background-image: radial-gradient(circle at 85% 6%, rgba(198, 244, 50, 0.08), transparent 42%) !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+  }
+
+  body:has(.ss-operational-canvas) .ss-printable-receipt .ss-receipt-ledger-heading,
+  body:has(.ss-operational-canvas) .ss-printable-receipt .ss-receipt-ledger-heading * {
+    color: #c6f432 !important;
+  }
+
+  body:has(.ss-operational-canvas) .ss-printable-receipt .ss-receipt-ledger-heading svg {
+    color: #c6f432 !important;
+    background: #18181c !important;
+  }
+
+  body:has(.ss-operational-canvas) .ss-printable-receipt h2 {
+    color: #ffffff !important;
+  }
+
+  body:has(.ss-operational-canvas) .ss-printable-receipt .ss-receipt-status,
+  body:has(.ss-operational-canvas) .ss-printable-receipt .ss-receipt-stamp {
+    background: #18181c !important;
+    border-color: rgba(255, 255, 255, 0.16) !important;
+    color: #ffffff !important;
+  }
+
+  body:has(.ss-operational-canvas) .ss-printable-receipt .ss-receipt-stamp svg {
+    color: #c6f432 !important;
+  }
+
+  body:has(.ss-operational-canvas) .ss-printable-receipt .ss-receipt-line-header {
+    background: #0b0b0c !important;
+    color: #a1a1aa !important;
+    border-bottom-color: rgba(255, 255, 255, 0.15) !important;
+  }
+
+  body:has(.ss-operational-canvas) .ss-printable-receipt .ss-receipt-line-item {
+    background: #18181c !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  }
+
+  body:has(.ss-operational-canvas) .ss-printable-receipt .ss-receipt-line-item .ss-receipt-line-label {
+    color: #d4d4d8 !important;
+  }
+
+  body:has(.ss-operational-canvas) .ss-printable-receipt .ss-receipt-line-item .ss-receipt-line-amount {
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    font-variant-numeric: tabular-nums !important;
+  }
+
+  body:has(.ss-operational-canvas) .ss-printable-receipt .ss-receipt-dark-card {
+    background: #0b0b0c !important;
+    border-color: rgba(255, 255, 255, 0.15) !important;
+    color: #ffffff !important;
+  }
+
+  body:has(.ss-operational-canvas) .ss-printable-receipt .ss-receipt-dark-card * {
+    color: #ffffff !important;
+  }
+
+  body:has(.ss-operational-canvas) .ss-printable-receipt .ss-receipt-perforation-bottom {
+    background-color: #121215 !important;
+    opacity: 0.35 !important;
+  }
+}
+
+body:has(.ss-operational-canvas) .ss-receipt-invoice-pill {
   background: #121215 !important;
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
-}
-
-body:has(.ss-operational-canvas) .ss-vault-dial-shell .ss-vault-stat-label {
-  color: #9ca3af !important;
-}
-
-body:has(.ss-operational-canvas) .ss-vault-dial-shell .ss-vault-stat-value {
+  border-color: rgba(255, 255, 255, 0.22) !important;
   color: #ffffff !important;
 }
 
-body:has(.ss-operational-canvas) .ss-vault-dial-shell .ss-vault-stat-value[data-progress="positive"] {
+body:has(.ss-operational-canvas) .ss-receipt-invoice-pill svg {
   color: #c6f432 !important;
+}
+
+body:has(.ss-operational-canvas) .ss-receipt-action-bar {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 0.625rem !important;
+  padding: 0.75rem 1rem !important;
+  background: #121215 !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+body:has(.ss-operational-canvas) .ss-receipt-action-bar > div {
+  display: contents !important;
+}
+
+body:has(.ss-operational-canvas) .ss-receipt-action-bar .ss-receipt-action {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  justify-content: center !important;
+  white-space: nowrap !important;
+  background: #18181b !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: #ffffff !important;
+}
+
+body:has(.ss-operational-canvas) .ss-receipt-action-bar .ss-receipt-action:hover {
+  background: #242429 !important;
+  border-color: rgba(255, 255, 255, 0.36) !important;
+}
+
+body:has(.ss-operational-canvas) .ss-receipt-action-bar .ss-receipt-action-primary {
+  background: #c6f432 !important;
+  border-color: #c6f432 !important;
+  color: #0b0b0c !important;
+  font-weight: 700 !important;
 }
