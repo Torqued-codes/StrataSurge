@@ -18,3 +18,9 @@ app/out/
 .DS_Store
 Thumbs.db
 "@ | Set-Content -Path .gitignore
+.env
+.env.*
+app/.env.local
+target/
+*-keypair.json
+id.json
