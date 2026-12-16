@@ -166,7 +166,7 @@ if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelper
 }),
 "[project]/.gemini/antigravity/scratch/stratasurge/app/src/lib/idl/stratasurge.json (json)", ((__turbopack_context__) => {
 
-__turbopack_context__.v(JSON.parse("{\"address\":\"StRaTa1111111111111111111111111111111111111\",\"metadata\":{\"name\":\"stratasurge\",\"version\":\"0.1.0\",\"spec\":\"0.1.0\",\"description\":\"StrataSurge - Atomic Milestone Escrow & Settlement Protocol on Solana\"},\"instructions\":[{\"name\":\"approve_and_unlock\",\"discriminator\":[49,160,235,10,26,72,97,19],\"accounts\":[{\"name\":\"client\",\"writable\":true,\"signer\":true,\"relations\":[\"escrow_state\"]},{\"name\":\"config\",\"pda\":{\"seeds\":[{\"kind\":\"const\",\"value\":[99,111,110,102,105,103]}]}},{\"name\":\"escrow_state\",\"writable\":true,\"pda\":{\"seeds\":[{\"kind\":\"const\",\"value\":[101,115,99,114,111,119]},{\"kind\":\"account\",\"path\":\"client\"},{\"kind\":\"account\",\"path\":\"escrow_state.escrow_id\",\"account\":\"EscrowState\"}]}},{\"name\":\"escrow_vault\",\"writable\":true,\"pda\":{\"seeds\":[{\"kind\":\"const\",\"value\":[118,97,117,108,116]},{\"kind\":\"account\",\"path\":\"escrow_state\"}]}},{\"name\":\"provider_usdc\",\"writable\":true},{\"name\":\"treasury_usdc\",\"writable\":true},{\"name\":\"usdc_mint\"},{\"name\":\"token_program\",\"address\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\"}],\"args\":[]},{\"name\":\"cancel_expired_escrow\",\"discriminator\":[8,72,226,3,6,98,149,91],\"accounts\":[{\"name\":\"client\",\"writable\":true,\"signer\":true,\"relations\":[\"escrow_state\"]},{\"name\":\"config\",\"pda\":{\"seeds\":[{\"kind\":\"const\",\"value\":[99,111,110,102,105,103]}]}},{\"name\":\"escrow_state\",\"writable\":true,\"pda\":{\"seeds\":[{\"kind\":\"const\",\"value\":[101,115,99,114,111,119]},{\"kind\":\"account\",\"path\":\"client\"},{\"kind\":\"account\",\"path\":\"escrow_state.escrow_id\",\"account\":\"EscrowState\"}]}},{\"name\":\"escrow_vault\",\"writable\":true,\"pda\":{\"seeds\":[{\"kind\":\"const\",\"value\":[118,97,117,108,116]},{\"kind\":\"account\",\"path\":\"escrow_state\"}]}},{\"name\":\"client_usdc\",\"writable\":true},{\"name\":\"usdc_mint\"},{\"name\":\"token_program\",\"address\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\"}],\"args\":[]},{\"name\":\"create_escrow\",\"discriminator\":[253,215,165,116,36,108,68,80],\"accounts\":[{\"name\":\"client\",\"writable\":true,\"signer\":true},{\"name\":\"provider\"},{\"name\":\"config\",\"pda\":{\"seeds\":[{\"kind\":\"const\",\"value\":[99,111,110,102,105,103]}]}},{\"name\":\"usdc_mint\"},{\"name\":\"client_usdc\",\"writable\":true},{\"name\":\"escrow_state\",\"writable\":true,\"pda\":{\"seeds\":[{\"kind\":\"const\",\"value\":[101,115,99,114,111,119]},{\"kind\":\"account\",\"path\":\"client\"},{\"kind\":\"arg\",\"path\":\"escrow_id\"}]}},{\"name\":\"escrow_vault\",\"writable\":true,\"pda\":{\"seeds\":[{\"kind\":\"const\",\"value\":[118,97,117,108,116]},{\"kind\":\"account\",\"path\":\"escrow_state\"}]}},{\"name\":\"token_program\",\"address\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\"},{\"name\":\"system_program\",\"address\":\"11111111111111111111111111111111\"},{\"name\":\"rent\",\"address\":\"SysvarRent111111111111111111111111111111111\"}],\"args\":[{\"name\":\"escrow_id\",\"type\":\"u64\"},{\"name\":\"amount\",\"type\":\"u64\"},{\"name\":\"deadline\",\"type\":\"i64\"}]},{\"name\":\"initialize_config\",\"discriminator\":[208,127,21,1,194,190,196,70],\"accounts\":[{\"name\":\"admin\",\"writable\":true,\"signer\":true},{\"name\":\"arbitrator\"},{\"name\":\"treasury\"},{\"name\":\"usdc_mint\"},{\"name\":\"config\",\"writable\":true,\"pda\":{\"seeds\":[{\"kind\":\"const\",\"value\":[99,111,110,102,105,103]}]}},{\"name\":\"system_program\",\"address\":\"11111111111111111111111111111111\"}],\"args\":[{\"name\":\"fee_bps\",\"type\":\"u16\"}]},{\"name\":\"raise_dispute\",\"discriminator\":[41,243,1,51,150,95,246,73],\"accounts\":[{\"name\":\"caller\",\"signer\":true},{\"name\":\"escrow_state\",\"writable\":true,\"pda\":{\"seeds\":[{\"kind\":\"const\",\"value\":[101,115,99,114,111,119]},{\"kind\":\"account\",\"path\":\"escrow_state.client\",\"account\":\"EscrowState\"},{\"kind\":\"account\",\"path\":\"escrow_state.escrow_id\",\"account\":\"EscrowState\"}]}}],\"args\":[]},{\"name\":\"resolve_dispute\",\"discriminator\":[231,6,202,6,96,103,12,230],\"accounts\":[{\"name\":\"arbitrator\",\"signer\":true,\"relations\":[\"config\"]},{\"name\":\"client\",\"writable\":true},{\"name\":\"config\",\"pda\":{\"seeds\":[{\"kind\":\"const\",\"value\":[99,111,110,102,105,103]}]}},{\"name\":\"escrow_state\",\"writable\":true,\"pda\":{\"seeds\":[{\"kind\":\"const\",\"value\":[101,115,99,114,111,119]},{\"kind\":\"account\",\"path\":\"escrow_state.client\",\"account\":\"EscrowState\"},{\"kind\":\"account\",\"path\":\"escrow_state.escrow_id\",\"account\":\"EscrowState\"}]}},{\"name\":\"escrow_vault\",\"writable\":true,\"pda\":{\"seeds\":[{\"kind\":\"const\",\"value\":[118,97,117,108,116]},{\"kind\":\"account\",\"path\":\"escrow_state\"}]}},{\"name\":\"provider_usdc\",\"writable\":true},{\"name\":\"client_usdc\",\"writable\":true},{\"name\":\"treasury_usdc\",\"writable\":true},{\"name\":\"usdc_mint\"},{\"name\":\"token_program\",\"address\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\"}],\"args\":[{\"name\":\"provider_award\",\"type\":\"u64\"},{\"name\":\"client_refund\",\"type\":\"u64\"},{\"name\":\"release_key\",\"type\":\"bool\"}]},{\"name\":\"submit_deliverable\",\"discriminator\":[38,137,64,44,237,11,125,101],\"accounts\":[{\"name\":\"provider\",\"signer\":true,\"relations\":[\"escrow_state\"]},{\"name\":\"escrow_state\",\"writable\":true,\"pda\":{\"seeds\":[{\"kind\":\"const\",\"value\":[101,115,99,114,111,119]},{\"kind\":\"account\",\"path\":\"escrow_state.client\",\"account\":\"EscrowState\"},{\"kind\":\"account\",\"path\":\"escrow_state.escrow_id\",\"account\":\"EscrowState\"}]}}],\"args\":[{\"name\":\"deliverable_hash\",\"type\":{\"array\":[\"u8\",32]}},{\"name\":\"encrypted_key\",\"type\":{\"array\":[\"u8\",64]}},{\"name\":\"key_len\",\"type\":\"u8\"}]},{\"name\":\"update_config\",\"discriminator\":[29,158,252,191,10,83,219,99],\"accounts\":[{\"name\":\"admin\",\"signer\":true,\"relations\":[\"config\"]},{\"name\":\"config\",\"writable\":true,\"pda\":{\"seeds\":[{\"kind\":\"const\",\"value\":[99,111,110,102,105,103]}]}}],\"args\":[{\"name\":\"new_fee_bps\",\"type\":{\"option\":\"u16\"}},{\"name\":\"new_arbitrator\",\"type\":{\"option\":\"pubkey\"}},{\"name\":\"paused\",\"type\":{\"option\":\"bool\"}}]}],\"accounts\":[{\"name\":\"EscrowState\",\"discriminator\":[19,90,148,111,55,130,229,108]},{\"name\":\"ProtocolConfig\",\"discriminator\":[207,91,250,28,152,179,215,209]}],\"events\":[{\"name\":\"DeliverableSubmitted\",\"discriminator\":[128,198,110,44,67,73,255,99]},{\"name\":\"DeliverableUnlocked\",\"discriminator\":[37,33,172,74,247,90,183,49]},{\"name\":\"DisputeRaised\",\"discriminator\":[246,167,109,37,142,45,38,176]},{\"name\":\"DisputeResolved\",\"discriminator\":[121,64,249,153,139,128,236,187]},{\"name\":\"EscrowCancelled\",\"discriminator\":[98,241,195,122,213,0,162,161]},{\"name\":\"EscrowCreated\",\"discriminator\":[70,127,105,102,92,97,7,173]}],\"errors\":[{\"code\":6000,\"name\":\"FeeExceedsMaximum\",\"msg\":\"Protocol fee cannot exceed 1000 basis points (10%).\"},{\"code\":6001,\"name\":\"UnauthorizedAdmin\",\"msg\":\"Only the recorded protocol admin can perform this action.\"},{\"code\":6002,\"name\":\"ZeroDepositAmount\",\"msg\":\"Escrow deposit amount must be greater than zero.\"},{\"code\":6003,\"name\":\"InvalidDeadline\",\"msg\":\"Escrow deadline must be strictly in the future.\"},{\"code\":6004,\"name\":\"SelfEscrowNotAllowed\",\"msg\":\"Client and provider cannot be the same wallet.\"},{\"code\":6005,\"name\":\"ProtocolPaused\",\"msg\":\"Protocol is currently paused for new escrows.\"},{\"code\":6006,\"name\":\"UnauthorizedProvider\",\"msg\":\"Only the assigned provider can submit a deliverable.\"},{\"code\":6007,\"name\":\"InvalidEscrowStatus\",\"msg\":\"Escrow is not in the required status for this action.\"},{\"code\":6008,\"name\":\"DeadlineExpired\",\"msg\":\"The deadline for submitting this deliverable has passed.\"},{\"code\":6009,\"name\":\"EmptyDeliverablePayload\",\"msg\":\"Deliverable hash and encrypted key cannot be empty.\"},{\"code\":6010,\"name\":\"UnauthorizedClient\",\"msg\":\"Only the escrow client can perform this action.\"},{\"code\":6011,\"name\":\"DeadlineNotReachedOrInvalidStatus\",\"msg\":\"Deadline has not passed yet or escrow is not in Funded status.\"},{\"code\":6012,\"name\":\"UnauthorizedDisputeParty\",\"msg\":\"Only the escrow client or assigned provider can raise a dispute.\"},{\"code\":6013,\"name\":\"UnauthorizedArbitrator\",\"msg\":\"Only the designated protocol arbitrator can resolve disputes.\"},{\"code\":6014,\"name\":\"InvalidDisputeResolution\",\"msg\":\"Invalid dispute resolution status or payout split sum mismatch.\"},{\"code\":6015,\"name\":\"MathOverflow\",\"msg\":\"Arithmetic overflow occurred during fee calculation.\"}],\"types\":[{\"name\":\"DeliverableSubmitted\",\"type\":{\"kind\":\"struct\",\"fields\":[{\"name\":\"escrow_id\",\"type\":\"u64\"},{\"name\":\"provider\",\"type\":\"pubkey\"},{\"name\":\"deliverable_hash\",\"type\":{\"array\":[\"u8\",32]}}]}},{\"name\":\"DeliverableUnlocked\",\"type\":{\"kind\":\"struct\",\"fields\":[{\"name\":\"escrow_id\",\"type\":\"u64\"},{\"name\":\"client\",\"type\":\"pubkey\"},{\"name\":\"provider\",\"type\":\"pubkey\"},{\"name\":\"net_payout\",\"type\":\"u64\"},{\"name\":\"protocol_fee\",\"type\":\"u64\"},{\"name\":\"deliverable_hash\",\"type\":{\"array\":[\"u8\",32]}},{\"name\":\"encrypted_key\",\"type\":{\"array\":[\"u8\",64]}},{\"name\":\"key_len\",\"type\":\"u8\"}]}},{\"name\":\"DisputeRaised\",\"type\":{\"kind\":\"struct\",\"fields\":[{\"name\":\"escrow_id\",\"type\":\"u64\"},{\"name\":\"raised_by\",\"type\":\"pubkey\"}]}},{\"name\":\"DisputeResolved\",\"type\":{\"kind\":\"struct\",\"fields\":[{\"name\":\"escrow_id\",\"type\":\"u64\"},{\"name\":\"provider_payout\",\"type\":\"u64\"},{\"name\":\"client_refund\",\"type\":\"u64\"},{\"name\":\"protocol_fee\",\"type\":\"u64\"},{\"name\":\"key_released\",\"type\":\"bool\"},{\"name\":\"encrypted_key\",\"type\":{\"array\":[\"u8\",64]}},{\"name\":\"key_len\",\"type\":\"u8\"}]}},{\"name\":\"EscrowCancelled\",\"type\":{\"kind\":\"struct\",\"fields\":[{\"name\":\"escrow_id\",\"type\":\"u64\"},{\"name\":\"client\",\"type\":\"pubkey\"},{\"name\":\"refunded_amount\",\"type\":\"u64\"}]}},{\"name\":\"EscrowCreated\",\"type\":{\"kind\":\"struct\",\"fields\":[{\"name\":\"escrow_id\",\"type\":\"u64\"},{\"name\":\"client\",\"type\":\"pubkey\"},{\"name\":\"provider\",\"type\":\"pubkey\"},{\"name\":\"amount\",\"type\":\"u64\"},{\"name\":\"deadline\",\"type\":\"i64\"}]}},{\"name\":\"EscrowState\",\"type\":{\"kind\":\"struct\",\"fields\":[{\"name\":\"escrow_id\",\"type\":\"u64\"},{\"name\":\"client\",\"type\":\"pubkey\"},{\"name\":\"provider\",\"type\":\"pubkey\"},{\"name\":\"amount\",\"type\":\"u64\"},{\"name\":\"deadline\",\"type\":\"i64\"},{\"name\":\"status\",\"type\":{\"defined\":{\"name\":\"EscrowStatus\"}}},{\"name\":\"deliverable_hash\",\"type\":{\"array\":[\"u8\",32]}},{\"name\":\"encrypted_key\",\"type\":{\"array\":[\"u8\",64]}},{\"name\":\"key_len\",\"type\":\"u8\"},{\"name\":\"bump\",\"type\":\"u8\"},{\"name\":\"vault_bump\",\"type\":\"u8\"}]}},{\"name\":\"EscrowStatus\",\"type\":{\"kind\":\"enum\",\"variants\":[{\"name\":\"Funded\"},{\"name\":\"Submitted\"},{\"name\":\"Completed\"},{\"name\":\"Cancelled\"},{\"name\":\"Disputed\"},{\"name\":\"Resolved\"}]}},{\"name\":\"ProtocolConfig\",\"type\":{\"kind\":\"struct\",\"fields\":[{\"name\":\"admin\",\"type\":\"pubkey\"},{\"name\":\"arbitrator\",\"type\":\"pubkey\"},{\"name\":\"treasury\",\"type\":\"pubkey\"},{\"name\":\"usdc_mint\",\"type\":\"pubkey\"},{\"name\":\"fee_bps\",\"type\":\"u16\"},{\"name\":\"paused\",\"type\":\"bool\"},{\"name\":\"bump\",\"type\":\"u8\"}]}}]}"));}),
+__turbopack_context__.v(JSON.parse("{\"address\":\"Evu3uSTM4ho7AFG7qXZGgJUsXNzg4NrVbvmiUmzLbRSm\",\"metadata\":{\"name\":\"stratasurge\",\"version\":\"0.1.0\",\"spec\":\"0.1.0\",\"description\":\"StrataSurge - Atomic Milestone Escrow & Settlement Protocol on Solana\"},\"instructions\":[{\"name\":\"approve_and_unlock\",\"discriminator\":[49,160,235,10,26,72,97,19],\"accounts\":[{\"name\":\"client\",\"writable\":true,\"signer\":true,\"relations\":[\"escrow_state\"]},{\"name\":\"config\",\"pda\":{\"seeds\":[{\"kind\":\"const\",\"value\":[99,111,110,102,105,103]}]}},{\"name\":\"escrow_state\",\"writable\":true,\"pda\":{\"seeds\":[{\"kind\":\"const\",\"value\":[101,115,99,114,111,119]},{\"kind\":\"account\",\"path\":\"client\"},{\"kind\":\"account\",\"path\":\"escrow_state.escrow_id\",\"account\":\"EscrowState\"}]}},{\"name\":\"escrow_vault\",\"writable\":true,\"pda\":{\"seeds\":[{\"kind\":\"const\",\"value\":[118,97,117,108,116]},{\"kind\":\"account\",\"path\":\"escrow_state\"}]}},{\"name\":\"provider_usdc\",\"writable\":true},{\"name\":\"treasury_usdc\",\"writable\":true},{\"name\":\"usdc_mint\"},{\"name\":\"token_program\",\"address\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\"}],\"args\":[]},{\"name\":\"cancel_expired_escrow\",\"discriminator\":[8,72,226,3,6,98,149,91],\"accounts\":[{\"name\":\"client\",\"writable\":true,\"signer\":true,\"relations\":[\"escrow_state\"]},{\"name\":\"config\",\"pda\":{\"seeds\":[{\"kind\":\"const\",\"value\":[99,111,110,102,105,103]}]}},{\"name\":\"escrow_state\",\"writable\":true,\"pda\":{\"seeds\":[{\"kind\":\"const\",\"value\":[101,115,99,114,111,119]},{\"kind\":\"account\",\"path\":\"client\"},{\"kind\":\"account\",\"path\":\"escrow_state.escrow_id\",\"account\":\"EscrowState\"}]}},{\"name\":\"escrow_vault\",\"writable\":true,\"pda\":{\"seeds\":[{\"kind\":\"const\",\"value\":[118,97,117,108,116]},{\"kind\":\"account\",\"path\":\"escrow_state\"}]}},{\"name\":\"client_usdc\",\"writable\":true},{\"name\":\"usdc_mint\"},{\"name\":\"token_program\",\"address\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\"}],\"args\":[]},{\"name\":\"create_escrow\",\"discriminator\":[253,215,165,116,36,108,68,80],\"accounts\":[{\"name\":\"client\",\"writable\":true,\"signer\":true},{\"name\":\"provider\"},{\"name\":\"config\",\"pda\":{\"seeds\":[{\"kind\":\"const\",\"value\":[99,111,110,102,105,103]}]}},{\"name\":\"usdc_mint\"},{\"name\":\"client_usdc\",\"writable\":true},{\"name\":\"escrow_state\",\"writable\":true,\"pda\":{\"seeds\":[{\"kind\":\"const\",\"value\":[101,115,99,114,111,119]},{\"kind\":\"account\",\"path\":\"client\"},{\"kind\":\"arg\",\"path\":\"escrow_id\"}]}},{\"name\":\"escrow_vault\",\"writable\":true,\"pda\":{\"seeds\":[{\"kind\":\"const\",\"value\":[118,97,117,108,116]},{\"kind\":\"account\",\"path\":\"escrow_state\"}]}},{\"name\":\"token_program\",\"address\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\"},{\"name\":\"system_program\",\"address\":\"11111111111111111111111111111111\"},{\"name\":\"rent\",\"address\":\"SysvarRent111111111111111111111111111111111\"}],\"args\":[{\"name\":\"escrow_id\",\"type\":\"u64\"},{\"name\":\"amount\",\"type\":\"u64\"},{\"name\":\"deadline\",\"type\":\"i64\"}]},{\"name\":\"initialize_config\",\"discriminator\":[208,127,21,1,194,190,196,70],\"accounts\":[{\"name\":\"admin\",\"writable\":true,\"signer\":true},{\"name\":\"arbitrator\"},{\"name\":\"treasury\"},{\"name\":\"usdc_mint\"},{\"name\":\"config\",\"writable\":true,\"pda\":{\"seeds\":[{\"kind\":\"const\",\"value\":[99,111,110,102,105,103]}]}},{\"name\":\"system_program\",\"address\":\"11111111111111111111111111111111\"}],\"args\":[{\"name\":\"fee_bps\",\"type\":\"u16\"}]},{\"name\":\"raise_dispute\",\"discriminator\":[41,243,1,51,150,95,246,73],\"accounts\":[{\"name\":\"caller\",\"signer\":true},{\"name\":\"escrow_state\",\"writable\":true,\"pda\":{\"seeds\":[{\"kind\":\"const\",\"value\":[101,115,99,114,111,119]},{\"kind\":\"account\",\"path\":\"escrow_state.client\",\"account\":\"EscrowState\"},{\"kind\":\"account\",\"path\":\"escrow_state.escrow_id\",\"account\":\"EscrowState\"}]}}],\"args\":[]},{\"name\":\"resolve_dispute\",\"discriminator\":[231,6,202,6,96,103,12,230],\"accounts\":[{\"name\":\"arbitrator\",\"signer\":true,\"relations\":[\"config\"]},{\"name\":\"client\",\"writable\":true},{\"name\":\"config\",\"pda\":{\"seeds\":[{\"kind\":\"const\",\"value\":[99,111,110,102,105,103]}]}},{\"name\":\"escrow_state\",\"writable\":true,\"pda\":{\"seeds\":[{\"kind\":\"const\",\"value\":[101,115,99,114,111,119]},{\"kind\":\"account\",\"path\":\"escrow_state.client\",\"account\":\"EscrowState\"},{\"kind\":\"account\",\"path\":\"escrow_state.escrow_id\",\"account\":\"EscrowState\"}]}},{\"name\":\"escrow_vault\",\"writable\":true,\"pda\":{\"seeds\":[{\"kind\":\"const\",\"value\":[118,97,117,108,116]},{\"kind\":\"account\",\"path\":\"escrow_state\"}]}},{\"name\":\"provider_usdc\",\"writable\":true},{\"name\":\"client_usdc\",\"writable\":true},{\"name\":\"treasury_usdc\",\"writable\":true},{\"name\":\"usdc_mint\"},{\"name\":\"token_program\",\"address\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\"}],\"args\":[{\"name\":\"provider_award\",\"type\":\"u64\"},{\"name\":\"client_refund\",\"type\":\"u64\"},{\"name\":\"release_key\",\"type\":\"bool\"}]},{\"name\":\"submit_deliverable\",\"discriminator\":[38,137,64,44,237,11,125,101],\"accounts\":[{\"name\":\"provider\",\"signer\":true,\"relations\":[\"escrow_state\"]},{\"name\":\"escrow_state\",\"writable\":true,\"pda\":{\"seeds\":[{\"kind\":\"const\",\"value\":[101,115,99,114,111,119]},{\"kind\":\"account\",\"path\":\"escrow_state.client\",\"account\":\"EscrowState\"},{\"kind\":\"account\",\"path\":\"escrow_state.escrow_id\",\"account\":\"EscrowState\"}]}}],\"args\":[{\"name\":\"deliverable_hash\",\"type\":{\"array\":[\"u8\",32]}},{\"name\":\"encrypted_key\",\"type\":{\"array\":[\"u8\",64]}},{\"name\":\"key_len\",\"type\":\"u8\"}]},{\"name\":\"update_config\",\"discriminator\":[29,158,252,191,10,83,219,99],\"accounts\":[{\"name\":\"admin\",\"signer\":true,\"relations\":[\"config\"]},{\"name\":\"config\",\"writable\":true,\"pda\":{\"seeds\":[{\"kind\":\"const\",\"value\":[99,111,110,102,105,103]}]}}],\"args\":[{\"name\":\"new_fee_bps\",\"type\":{\"option\":\"u16\"}},{\"name\":\"new_arbitrator\",\"type\":{\"option\":\"pubkey\"}},{\"name\":\"paused\",\"type\":{\"option\":\"bool\"}}]}],\"accounts\":[{\"name\":\"EscrowState\",\"discriminator\":[19,90,148,111,55,130,229,108]},{\"name\":\"ProtocolConfig\",\"discriminator\":[207,91,250,28,152,179,215,209]}],\"events\":[{\"name\":\"DeliverableSubmitted\",\"discriminator\":[128,198,110,44,67,73,255,99]},{\"name\":\"DeliverableUnlocked\",\"discriminator\":[37,33,172,74,247,90,183,49]},{\"name\":\"DisputeRaised\",\"discriminator\":[246,167,109,37,142,45,38,176]},{\"name\":\"DisputeResolved\",\"discriminator\":[121,64,249,153,139,128,236,187]},{\"name\":\"EscrowCancelled\",\"discriminator\":[98,241,195,122,213,0,162,161]},{\"name\":\"EscrowCreated\",\"discriminator\":[70,127,105,102,92,97,7,173]}],\"errors\":[{\"code\":6000,\"name\":\"FeeExceedsMaximum\",\"msg\":\"Protocol fee cannot exceed 1000 basis points (10%).\"},{\"code\":6001,\"name\":\"UnauthorizedAdmin\",\"msg\":\"Only the recorded protocol admin can perform this action.\"},{\"code\":6002,\"name\":\"ZeroDepositAmount\",\"msg\":\"Escrow deposit amount must be greater than zero.\"},{\"code\":6003,\"name\":\"InvalidDeadline\",\"msg\":\"Escrow deadline must be strictly in the future.\"},{\"code\":6004,\"name\":\"SelfEscrowNotAllowed\",\"msg\":\"Client and provider cannot be the same wallet.\"},{\"code\":6005,\"name\":\"ProtocolPaused\",\"msg\":\"Protocol is currently paused for new escrows.\"},{\"code\":6006,\"name\":\"UnauthorizedProvider\",\"msg\":\"Only the assigned provider can submit a deliverable.\"},{\"code\":6007,\"name\":\"InvalidEscrowStatus\",\"msg\":\"Escrow is not in the required status for this action.\"},{\"code\":6008,\"name\":\"DeadlineExpired\",\"msg\":\"The deadline for submitting this deliverable has passed.\"},{\"code\":6009,\"name\":\"EmptyDeliverablePayload\",\"msg\":\"Deliverable hash and encrypted key cannot be empty.\"},{\"code\":6010,\"name\":\"UnauthorizedClient\",\"msg\":\"Only the escrow client can perform this action.\"},{\"code\":6011,\"name\":\"DeadlineNotReachedOrInvalidStatus\",\"msg\":\"Deadline has not passed yet or escrow is not in Funded status.\"},{\"code\":6012,\"name\":\"UnauthorizedDisputeParty\",\"msg\":\"Only the escrow client or assigned provider can raise a dispute.\"},{\"code\":6013,\"name\":\"UnauthorizedArbitrator\",\"msg\":\"Only the designated protocol arbitrator can resolve disputes.\"},{\"code\":6014,\"name\":\"InvalidDisputeResolution\",\"msg\":\"Invalid dispute resolution status or payout split sum mismatch.\"},{\"code\":6015,\"name\":\"MathOverflow\",\"msg\":\"Arithmetic overflow occurred during fee calculation.\"}],\"types\":[{\"name\":\"DeliverableSubmitted\",\"type\":{\"kind\":\"struct\",\"fields\":[{\"name\":\"escrow_id\",\"type\":\"u64\"},{\"name\":\"provider\",\"type\":\"pubkey\"},{\"name\":\"deliverable_hash\",\"type\":{\"array\":[\"u8\",32]}}]}},{\"name\":\"DeliverableUnlocked\",\"type\":{\"kind\":\"struct\",\"fields\":[{\"name\":\"escrow_id\",\"type\":\"u64\"},{\"name\":\"client\",\"type\":\"pubkey\"},{\"name\":\"provider\",\"type\":\"pubkey\"},{\"name\":\"net_payout\",\"type\":\"u64\"},{\"name\":\"protocol_fee\",\"type\":\"u64\"},{\"name\":\"deliverable_hash\",\"type\":{\"array\":[\"u8\",32]}},{\"name\":\"encrypted_key\",\"type\":{\"array\":[\"u8\",64]}},{\"name\":\"key_len\",\"type\":\"u8\"}]}},{\"name\":\"DisputeRaised\",\"type\":{\"kind\":\"struct\",\"fields\":[{\"name\":\"escrow_id\",\"type\":\"u64\"},{\"name\":\"raised_by\",\"type\":\"pubkey\"}]}},{\"name\":\"DisputeResolved\",\"type\":{\"kind\":\"struct\",\"fields\":[{\"name\":\"escrow_id\",\"type\":\"u64\"},{\"name\":\"provider_payout\",\"type\":\"u64\"},{\"name\":\"client_refund\",\"type\":\"u64\"},{\"name\":\"protocol_fee\",\"type\":\"u64\"},{\"name\":\"key_released\",\"type\":\"bool\"},{\"name\":\"encrypted_key\",\"type\":{\"array\":[\"u8\",64]}},{\"name\":\"key_len\",\"type\":\"u8\"}]}},{\"name\":\"EscrowCancelled\",\"type\":{\"kind\":\"struct\",\"fields\":[{\"name\":\"escrow_id\",\"type\":\"u64\"},{\"name\":\"client\",\"type\":\"pubkey\"},{\"name\":\"refunded_amount\",\"type\":\"u64\"}]}},{\"name\":\"EscrowCreated\",\"type\":{\"kind\":\"struct\",\"fields\":[{\"name\":\"escrow_id\",\"type\":\"u64\"},{\"name\":\"client\",\"type\":\"pubkey\"},{\"name\":\"provider\",\"type\":\"pubkey\"},{\"name\":\"amount\",\"type\":\"u64\"},{\"name\":\"deadline\",\"type\":\"i64\"}]}},{\"name\":\"EscrowState\",\"type\":{\"kind\":\"struct\",\"fields\":[{\"name\":\"escrow_id\",\"type\":\"u64\"},{\"name\":\"client\",\"type\":\"pubkey\"},{\"name\":\"provider\",\"type\":\"pubkey\"},{\"name\":\"amount\",\"type\":\"u64\"},{\"name\":\"deadline\",\"type\":\"i64\"},{\"name\":\"status\",\"type\":{\"defined\":{\"name\":\"EscrowStatus\"}}},{\"name\":\"deliverable_hash\",\"type\":{\"array\":[\"u8\",32]}},{\"name\":\"encrypted_key\",\"type\":{\"array\":[\"u8\",64]}},{\"name\":\"key_len\",\"type\":\"u8\"},{\"name\":\"bump\",\"type\":\"u8\"},{\"name\":\"vault_bump\",\"type\":\"u8\"}]}},{\"name\":\"EscrowStatus\",\"type\":{\"kind\":\"enum\",\"variants\":[{\"name\":\"Funded\"},{\"name\":\"Submitted\"},{\"name\":\"Completed\"},{\"name\":\"Cancelled\"},{\"name\":\"Disputed\"},{\"name\":\"Resolved\"}]}},{\"name\":\"ProtocolConfig\",\"type\":{\"kind\":\"struct\",\"fields\":[{\"name\":\"admin\",\"type\":\"pubkey\"},{\"name\":\"arbitrator\",\"type\":\"pubkey\"},{\"name\":\"treasury\",\"type\":\"pubkey\"},{\"name\":\"usdc_mint\",\"type\":\"pubkey\"},{\"name\":\"fee_bps\",\"type\":\"u16\"},{\"name\":\"paused\",\"type\":\"bool\"},{\"name\":\"bump\",\"type\":\"u8\"}]}}]}"));}),
 "[project]/.gemini/antigravity/scratch/stratasurge/app/src/hooks/useStratasurgeProgram.ts [app-client] (ecmascript)", ((__turbopack_context__) => {
 "use strict";
 
@@ -178,6 +178,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$s
 var __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f40$coral$2d$xyz$2f$anchor$2f$dist$2f$browser$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__ = __turbopack_context__.i("[project]/.gemini/antigravity/scratch/stratasurge/app/node_modules/@coral-xyz/anchor/dist/browser/index.js [app-client] (ecmascript) <locals>");
 var __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f40$solana$2f$wallet$2d$adapter$2d$react$2f$lib$2f$esm$2f$useConnection$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/.gemini/antigravity/scratch/stratasurge/app/node_modules/@solana/wallet-adapter-react/lib/esm/useConnection.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f40$solana$2f$wallet$2d$adapter$2d$react$2f$lib$2f$esm$2f$useAnchorWallet$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/.gemini/antigravity/scratch/stratasurge/app/node_modules/@solana/wallet-adapter-react/lib/esm/useAnchorWallet.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f40$solana$2f$web3$2e$js$2f$lib$2f$index$2e$browser$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/.gemini/antigravity/scratch/stratasurge/app/node_modules/@solana/web3.js/lib/index.browser.esm.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$idl$2f$stratasurge$2e$json__$28$json$29$__ = __turbopack_context__.i("[project]/.gemini/antigravity/scratch/stratasurge/app/src/lib/idl/stratasurge.json (json)");
 var __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/.gemini/antigravity/scratch/stratasurge/app/src/lib/constants.ts [app-client] (ecmascript)");
 var _s = __turbopack_context__.k.signature();
@@ -187,26 +188,45 @@ var _s = __turbopack_context__.k.signature();
 ;
 ;
 ;
+;
 function useStratasurgeProgram() {
     _s();
     const { connection } = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f40$solana$2f$wallet$2d$adapter$2d$react$2f$lib$2f$esm$2f$useConnection$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useConnection"])();
     const wallet = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f40$solana$2f$wallet$2d$adapter$2d$react$2f$lib$2f$esm$2f$useAnchorWallet$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useAnchorWallet"])();
+    const readOnlyWallet = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useMemo"])({
+        "useStratasurgeProgram.useMemo[readOnlyWallet]": ()=>({
+                publicKey: __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f40$solana$2f$web3$2e$js$2f$lib$2f$index$2e$browser$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SystemProgram"].programId,
+                signTransaction: ({
+                    "useStratasurgeProgram.useMemo[readOnlyWallet]": async ()=>{
+                        throw new Error("A connected wallet is required to sign this transaction.");
+                    }
+                })["useStratasurgeProgram.useMemo[readOnlyWallet]"],
+                signAllTransactions: ({
+                    "useStratasurgeProgram.useMemo[readOnlyWallet]": async ()=>{
+                        throw new Error("A connected wallet is required to sign this transaction.");
+                    }
+                })["useStratasurgeProgram.useMemo[readOnlyWallet]"]
+            })
+    }["useStratasurgeProgram.useMemo[readOnlyWallet]"], []);
     const provider = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useMemo"])({
         "useStratasurgeProgram.useMemo[provider]": ()=>{
-            if (!wallet) return null;
-            return new __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f40$coral$2d$xyz$2f$anchor$2f$dist$2f$browser$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["AnchorProvider"](connection, wallet, {
+            return new __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f40$coral$2d$xyz$2f$anchor$2f$dist$2f$browser$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["AnchorProvider"](connection, wallet !== null && wallet !== void 0 ? wallet : readOnlyWallet, {
                 preflightCommitment: "confirmed"
             });
         }
     }["useStratasurgeProgram.useMemo[provider]"], [
         connection,
+        readOnlyWallet,
         wallet
     ]);
     const program = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useMemo"])({
         "useStratasurgeProgram.useMemo[program]": ()=>{
             if (!provider) return null;
             try {
-                return new __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f40$coral$2d$xyz$2f$anchor$2f$dist$2f$browser$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["Program"](__TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$idl$2f$stratasurge$2e$json__$28$json$29$__["default"], provider);
+                return new __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f40$coral$2d$xyz$2f$anchor$2f$dist$2f$browser$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["Program"]({
+                    ...__TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$idl$2f$stratasurge$2e$json__$28$json$29$__["default"],
+                    address: __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PROGRAM_ID"].toBase58()
+                }, provider);
             } catch (e) {
                 return null;
             }
@@ -223,7 +243,7 @@ function useStratasurgeProgram() {
         isConnected: Boolean(wallet === null || wallet === void 0 ? void 0 : wallet.publicKey)
     };
 }
-_s(useStratasurgeProgram, "Liyaep5XkY4mpL3IvJmNvI3y+z4=", false, function() {
+_s(useStratasurgeProgram, "xx3d2W7ZR9GYoYEVLcbvRzEKq0c=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f40$solana$2f$wallet$2d$adapter$2d$react$2f$lib$2f$esm$2f$useConnection$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useConnection"],
         __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f40$solana$2f$wallet$2d$adapter$2d$react$2f$lib$2f$esm$2f$useAnchorWallet$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useAnchorWallet"]
@@ -241,7 +261,12 @@ __turbopack_context__.s([
     ()=>useEscrows
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/.gemini/antigravity/scratch/stratasurge/app/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f40$coral$2d$xyz$2f$anchor$2f$dist$2f$browser$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__ = __turbopack_context__.i("[project]/.gemini/antigravity/scratch/stratasurge/app/node_modules/@coral-xyz/anchor/dist/browser/index.js [app-client] (ecmascript) <locals>");
+var __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$bn$2e$js$2f$lib$2f$bn$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__BN$3e$__ = __turbopack_context__.i("[project]/.gemini/antigravity/scratch/stratasurge/app/node_modules/bn.js/lib/bn.js [app-client] (ecmascript) <export default as BN>");
 var __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f40$solana$2f$web3$2e$js$2f$lib$2f$index$2e$browser$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/.gemini/antigravity/scratch/stratasurge/app/node_modules/@solana/web3.js/lib/index.browser.esm.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$node_modules$2f40$solana$2f$spl$2d$token$2f$lib$2f$esm$2f$instructions$2f$associatedTokenAccount$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/.gemini/antigravity/scratch/stratasurge/node_modules/@solana/spl-token/lib/esm/instructions/associatedTokenAccount.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$node_modules$2f40$solana$2f$spl$2d$token$2f$lib$2f$esm$2f$state$2f$mint$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/.gemini/antigravity/scratch/stratasurge/node_modules/@solana/spl-token/lib/esm/state/mint.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$node_modules$2f40$solana$2f$spl$2d$token$2f$lib$2f$esm$2f$constants$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/.gemini/antigravity/scratch/stratasurge/node_modules/@solana/spl-token/lib/esm/constants.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/.gemini/antigravity/scratch/stratasurge/app/src/lib/constants.ts [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$crypto$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/.gemini/antigravity/scratch/stratasurge/app/src/lib/crypto.ts [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$pda$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/.gemini/antigravity/scratch/stratasurge/app/src/lib/pda.ts [app-client] (ecmascript)");
@@ -254,7 +279,10 @@ var _s = __turbopack_context__.k.signature();
 ;
 ;
 ;
+;
+;
 const STORAGE_KEY = "stratasurge_escrows_v1";
+const TRACKED_PDA_STORAGE_KEY = "stratasurge_tracked_escrow_pdas_v1";
 function createSeedEscrows() {
     const now = Math.floor(Date.now() / 1000);
     const clientPk = new __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f40$solana$2f$web3$2e$js$2f$lib$2f$index$2e$browser$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PublicKey"](__TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DEMO_CLIENT_PUBKEY"]);
@@ -368,67 +396,390 @@ function createSeedEscrows() {
         }
     ];
 }
+function readTrackedPdas() {
+    try {
+        const raw = localStorage.getItem(TRACKED_PDA_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return new Set(Array.isArray(parsed) ? parsed.filter((item)=>typeof item === "string") : []);
+    } catch (e) {
+        return new Set();
+    }
+}
+function trackPda(publicKey) {
+    try {
+        const tracked = readTrackedPdas();
+        tracked.add(publicKey);
+        localStorage.setItem(TRACKED_PDA_STORAGE_KEY, JSON.stringify(Array.from(tracked)));
+    } catch (e) {
+    // Tracking is only a client-side continuity aid; chain state remains authoritative.
+    }
+}
+function asPublicKey(value) {
+    if (value instanceof __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f40$solana$2f$web3$2e$js$2f$lib$2f$index$2e$browser$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PublicKey"]) return value;
+    if (typeof value !== "string") return null;
+    return (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$pda$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["safePublicKey"])(value);
+}
+function asNumber(value) {
+    let fallback = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : 0;
+    if (value instanceof __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$bn$2e$js$2f$lib$2f$bn$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__BN$3e$__["BN"]) return Number(value.toString());
+    if (typeof value === "bigint") return Number(value);
+    const parsed = Number(value);
+    return Number.isFinite(parsed) ? parsed : fallback;
+}
+function asBytes(value, length) {
+    if (value instanceof Uint8Array) return Array.from(value).slice(0, length);
+    if (Array.isArray(value)) return value.map(Number).slice(0, length);
+    return new Array(length).fill(0);
+}
+function anchorStatus(value) {
+    const key = typeof value === "string" ? value : value && typeof value === "object" ? Object.keys(value)[0] : undefined;
+    switch((key !== null && key !== void 0 ? key : "").toLowerCase()){
+        case "submitted":
+            return "Submitted";
+        case "completed":
+            return "Completed";
+        case "cancelled":
+        case "canceled":
+            return "Cancelled";
+        case "disputed":
+            return "Disputed";
+        case "resolved":
+            return "Resolved";
+        default:
+            return "Funded";
+    }
+}
+function readMetadata() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+        return [];
+    }
+}
+function writeMetadata(items) {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    } catch (e) {
+    // LocalStorage is only a metadata/cache layer; chain state remains authoritative.
+    }
+}
 function useEscrows() {
     var _wallet_publicKey;
     _s();
-    const { wallet, isConnected } = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$hooks$2f$useStratasurgeProgram$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useStratasurgeProgram"])();
+    const { program, connection, wallet, isConnected } = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$hooks$2f$useStratasurgeProgram$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useStratasurgeProgram"])();
     const [escrows, setEscrows] = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])([]);
     const [loading, setLoading] = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(true);
-    (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
-        "useEscrows.useEffect": ()=>{
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (Array.isArray(parsed) && parsed.length > 0) {
-                        setEscrows(parsed);
-                        setLoading(false);
-                        return;
-                    }
-                }
-            } catch (e) {
-            // Fallback to seed data
-            }
-            const seeded = createSeedEscrows();
-            setEscrows(seeded);
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
-            } catch (e) {
-            // Ignore storage quota issues
-            }
-            setLoading(false);
-        }
-    }["useEscrows.useEffect"], []);
+    // Stabilize references so public Devnet RPC is not hammered on every render
+    const programRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(program);
+    programRef.current = program;
+    const inFlightRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(false);
+    const lastFetchedWalletRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
+    var _wallet_publicKey_toBase58;
+    const activeWallet = (_wallet_publicKey_toBase58 = wallet === null || wallet === void 0 ? void 0 : (_wallet_publicKey = wallet.publicKey) === null || _wallet_publicKey === void 0 ? void 0 : _wallet_publicKey.toBase58()) !== null && _wallet_publicKey_toBase58 !== void 0 ? _wallet_publicKey_toBase58 : "";
     const persist = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCallback"])({
         "useEscrows.useCallback[persist]": (next)=>{
             setEscrows(next);
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-            } catch (e) {
-            // Ignore storage quota issues
-            }
+            writeMetadata(next);
         }
     }["useEscrows.useCallback[persist]"], []);
-    var _wallet_publicKey_toBase58;
-    const activeWallet = (_wallet_publicKey_toBase58 = wallet === null || wallet === void 0 ? void 0 : (_wallet_publicKey = wallet.publicKey) === null || _wallet_publicKey === void 0 ? void 0 : _wallet_publicKey.toBase58()) !== null && _wallet_publicKey_toBase58 !== void 0 ? _wallet_publicKey_toBase58 : __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DEMO_CLIENT_PUBKEY"];
+    const requireWallet = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCallback"])({
+        "useEscrows.useCallback[requireWallet]": ()=>{
+            if (!program || !(wallet === null || wallet === void 0 ? void 0 : wallet.publicKey) || !isConnected) {
+                throw new Error("Connect your Phantom wallet on Devnet first.");
+            }
+            return wallet.publicKey;
+        }
+    }["useEscrows.useCallback[requireWallet]"], [
+        isConnected,
+        program,
+        wallet
+    ]);
+    const ensureProtocolConfig = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCallback"])({
+        "useEscrows.useCallback[ensureProtocolConfig]": async ()=>{
+            var _accountNamespace_protocolConfig;
+            const client = requireWallet();
+            if (!program) throw new Error("Connect your Phantom wallet on Devnet first.");
+            const [configPda] = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$pda$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getProtocolConfigPda"])(__TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PROGRAM_ID"]);
+            const accountNamespace = program.account;
+            const config = await ((_accountNamespace_protocolConfig = accountNamespace.protocolConfig) === null || _accountNamespace_protocolConfig === void 0 ? void 0 : _accountNamespace_protocolConfig.fetchNullable(configPda));
+            if (!config) {
+                var _accountNamespace_protocolConfig1;
+                try {
+                    await program.methods.initializeConfig(__TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PROTOCOL_FEE_BPS"]).accountsPartial({
+                        admin: client,
+                        arbitrator: client,
+                        treasury: client,
+                        usdcMint: __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["USDC_MINT"],
+                        config: configPda,
+                        systemProgram: __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f40$solana$2f$web3$2e$js$2f$lib$2f$index$2e$browser$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SystemProgram"].programId
+                    }).rpc();
+                } catch (error) {
+                    throw new Error("ProtocolConfig is not initialized on Devnet and automatic initialization failed. " + "Connect the intended admin wallet and retry. ".concat(error instanceof Error ? error.message : String(error)));
+                }
+                const initialized = await ((_accountNamespace_protocolConfig1 = accountNamespace.protocolConfig) === null || _accountNamespace_protocolConfig1 === void 0 ? void 0 : _accountNamespace_protocolConfig1.fetchNullable(configPda));
+                if (!initialized) {
+                    throw new Error("ProtocolConfig initialization was submitted but could not be fetched from Devnet yet.");
+                }
+                return {
+                    pda: configPda,
+                    config: initialized
+                };
+            }
+            var _config_usdcMint;
+            const configuredMint = asPublicKey((_config_usdcMint = config.usdcMint) !== null && _config_usdcMint !== void 0 ? _config_usdcMint : config.usdc_mint);
+            if (!configuredMint || !configuredMint.equals(__TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["USDC_MINT"])) {
+                var _configuredMint_toBase58;
+                throw new Error("Devnet ProtocolConfig uses USDC mint ".concat((_configuredMint_toBase58 = configuredMint === null || configuredMint === void 0 ? void 0 : configuredMint.toBase58()) !== null && _configuredMint_toBase58 !== void 0 ? _configuredMint_toBase58 : "unknown", ", ") + "but StrataSurge requires ".concat(__TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["USDC_MINT"].toBase58(), "."));
+            }
+            return {
+                pda: configPda,
+                config
+            };
+        }
+    }["useEscrows.useCallback[ensureProtocolConfig]"], [
+        program,
+        requireWallet
+    ]);
+    const refreshFromChain = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCallback"])({
+        "useEscrows.useCallback[refreshFromChain]": async ()=>{
+            const baseline = createSeedEscrows();
+            const trackedPdas = readTrackedPdas();
+            const currentProgram = programRef.current;
+            // Do not call getProgramAccounts when no wallet is connected and no PDAs are tracked
+            if (!currentProgram || !activeWallet && trackedPdas.size === 0) {
+                const local = readMetadata();
+                const byPda = new Map();
+                baseline.forEach({
+                    "useEscrows.useCallback[refreshFromChain]": (item)=>byPda.set(item.publicKey, item)
+                }["useEscrows.useCallback[refreshFromChain]"]);
+                local.forEach({
+                    "useEscrows.useCallback[refreshFromChain]": (item)=>{
+                        if (trackedPdas.has(item.publicKey)) byPda.set(item.publicKey, item);
+                    }
+                }["useEscrows.useCallback[refreshFromChain]"]);
+                const merged = Array.from(byPda.values());
+                setEscrows(merged);
+                writeMetadata(merged);
+                setLoading(false);
+                return merged;
+            }
+            // Prevent concurrent duplicate RPC bursts on public Devnet
+            if (inFlightRef.current) {
+                return escrows;
+            }
+            inFlightRef.current = true;
+            setLoading(true);
+            try {
+                const local = readMetadata();
+                const metadataByPublicKey = new Map(local.map({
+                    "useEscrows.useCallback[refreshFromChain]": (item)=>[
+                            item.publicKey,
+                            item
+                        ]
+                }["useEscrows.useCallback[refreshFromChain]"]));
+                const escrowAccountNs = currentProgram.account.escrowState;
+                const rowMap = new Map();
+                // 1. Use targeted memcmp filters (offset 8 = client/buyer, offset 40 = provider/seller)
+                // instead of unfiltered getProgramAccounts to avoid public Devnet 429 throttling.
+                if (activeWallet) {
+                    const [clientRows, providerRows] = await Promise.all([
+                        escrowAccountNs.all([
+                            {
+                                memcmp: {
+                                    offset: 8,
+                                    bytes: activeWallet
+                                }
+                            }
+                        ]).catch({
+                            "useEscrows.useCallback[refreshFromChain]": ()=>[]
+                        }["useEscrows.useCallback[refreshFromChain]"]),
+                        escrowAccountNs.all([
+                            {
+                                memcmp: {
+                                    offset: 40,
+                                    bytes: activeWallet
+                                }
+                            }
+                        ]).catch({
+                            "useEscrows.useCallback[refreshFromChain]": ()=>[]
+                        }["useEscrows.useCallback[refreshFromChain]"])
+                    ]);
+                    for (const row of [
+                        ...clientRows,
+                        ...providerRows
+                    ]){
+                        rowMap.set(row.publicKey.toBase58(), row);
+                    }
+                }
+                // 2. Fetch any session-tracked PDAs via single batched getMultipleAccounts RPC call
+                const missingTrackedKeys = Array.from(trackedPdas).filter({
+                    "useEscrows.useCallback[refreshFromChain].missingTrackedKeys": (pda)=>!rowMap.has(pda)
+                }["useEscrows.useCallback[refreshFromChain].missingTrackedKeys"]).map({
+                    "useEscrows.useCallback[refreshFromChain].missingTrackedKeys": (pda)=>(0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$pda$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["safePublicKey"])(pda)
+                }["useEscrows.useCallback[refreshFromChain].missingTrackedKeys"]).filter({
+                    "useEscrows.useCallback[refreshFromChain].missingTrackedKeys": (pk)=>pk !== null
+                }["useEscrows.useCallback[refreshFromChain].missingTrackedKeys"]);
+                if (missingTrackedKeys.length > 0 && typeof escrowAccountNs.fetchMultiple === "function") {
+                    const fetchedAccounts = await escrowAccountNs.fetchMultiple(missingTrackedKeys).catch({
+                        "useEscrows.useCallback[refreshFromChain]": ()=>[]
+                    }["useEscrows.useCallback[refreshFromChain]"]);
+                    fetchedAccounts.forEach({
+                        "useEscrows.useCallback[refreshFromChain]": (account, idx)=>{
+                            if (account) {
+                                const pk = missingTrackedKeys[idx];
+                                rowMap.set(pk.toBase58(), {
+                                    publicKey: pk,
+                                    account
+                                });
+                            }
+                        }
+                    }["useEscrows.useCallback[refreshFromChain]"]);
+                }
+                const now = Math.floor(Date.now() / 1000);
+                const mapped = Array.from(rowMap.values()).map({
+                    "useEscrows.useCallback[refreshFromChain].mapped": (param)=>{
+                        let { publicKey, account } = param;
+                        var _asPublicKey, _asPublicKey1;
+                        const publicKeyString = publicKey.toBase58();
+                        const existing = metadataByPublicKey.get(publicKeyString);
+                        var _account_client, _asPublicKey_toBase58, _ref;
+                        const client = (_ref = (_asPublicKey_toBase58 = (_asPublicKey = asPublicKey((_account_client = account.client) !== null && _account_client !== void 0 ? _account_client : account.buyer)) === null || _asPublicKey === void 0 ? void 0 : _asPublicKey.toBase58()) !== null && _asPublicKey_toBase58 !== void 0 ? _asPublicKey_toBase58 : existing === null || existing === void 0 ? void 0 : existing.client) !== null && _ref !== void 0 ? _ref : "";
+                        var _account_provider, _asPublicKey_toBase581, _ref1;
+                        const provider = (_ref1 = (_asPublicKey_toBase581 = (_asPublicKey1 = asPublicKey((_account_provider = account.provider) !== null && _account_provider !== void 0 ? _account_provider : account.seller)) === null || _asPublicKey1 === void 0 ? void 0 : _asPublicKey1.toBase58()) !== null && _asPublicKey_toBase581 !== void 0 ? _asPublicKey_toBase581 : existing === null || existing === void 0 ? void 0 : existing.provider) !== null && _ref1 !== void 0 ? _ref1 : "";
+                        var _account_escrowId, _existing_escrowId;
+                        const escrowId = asNumber((_account_escrowId = account.escrowId) !== null && _account_escrowId !== void 0 ? _account_escrowId : account.escrow_id, Number((_existing_escrowId = existing === null || existing === void 0 ? void 0 : existing.escrowId) !== null && _existing_escrowId !== void 0 ? _existing_escrowId : 0));
+                        var _existing_deadline;
+                        const deadline = asNumber(account.deadline, (_existing_deadline = existing === null || existing === void 0 ? void 0 : existing.deadline) !== null && _existing_deadline !== void 0 ? _existing_deadline : now);
+                        const status = anchorStatus(account.status);
+                        var _existing_amount, _account_deliverableHash, _account_encryptedKey, _account_keyLen, _existing_keyLen, _existing_bump, _account_vaultBump, _existing_vaultBump, _existing_title, _existing_description, _existing_createdAt;
+                        return {
+                            publicKey: publicKeyString,
+                            escrowId: String(escrowId),
+                            client,
+                            provider,
+                            mint: __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["USDC_MINT"].toBase58(),
+                            amount: asNumber(account.amount, (_existing_amount = existing === null || existing === void 0 ? void 0 : existing.amount) !== null && _existing_amount !== void 0 ? _existing_amount : 0),
+                            deadline,
+                            status,
+                            deliverableHash: asBytes((_account_deliverableHash = account.deliverableHash) !== null && _account_deliverableHash !== void 0 ? _account_deliverableHash : account.deliverable_hash, 32),
+                            encryptedKey: asBytes((_account_encryptedKey = account.encryptedKey) !== null && _account_encryptedKey !== void 0 ? _account_encryptedKey : account.encrypted_key, 64),
+                            keyLen: asNumber((_account_keyLen = account.keyLen) !== null && _account_keyLen !== void 0 ? _account_keyLen : account.key_len, (_existing_keyLen = existing === null || existing === void 0 ? void 0 : existing.keyLen) !== null && _existing_keyLen !== void 0 ? _existing_keyLen : 0),
+                            bump: asNumber(account.bump, (_existing_bump = existing === null || existing === void 0 ? void 0 : existing.bump) !== null && _existing_bump !== void 0 ? _existing_bump : 0),
+                            vaultBump: asNumber((_account_vaultBump = account.vaultBump) !== null && _account_vaultBump !== void 0 ? _account_vaultBump : account.vault_bump, (_existing_vaultBump = existing === null || existing === void 0 ? void 0 : existing.vaultBump) !== null && _existing_vaultBump !== void 0 ? _existing_vaultBump : 0),
+                            title: (_existing_title = existing === null || existing === void 0 ? void 0 : existing.title) !== null && _existing_title !== void 0 ? _existing_title : "Escrow #".concat(escrowId),
+                            description: (_existing_description = existing === null || existing === void 0 ? void 0 : existing.description) !== null && _existing_description !== void 0 ? _existing_description : "On-chain StrataSurge escrow.",
+                            ipfsCid: existing === null || existing === void 0 ? void 0 : existing.ipfsCid,
+                            encryptedPayload: existing === null || existing === void 0 ? void 0 : existing.encryptedPayload,
+                            disputeReason: existing === null || existing === void 0 ? void 0 : existing.disputeReason,
+                            resolvedProviderAmount: existing === null || existing === void 0 ? void 0 : existing.resolvedProviderAmount,
+                            resolvedClientRefund: existing === null || existing === void 0 ? void 0 : existing.resolvedClientRefund,
+                            createdAt: (_existing_createdAt = existing === null || existing === void 0 ? void 0 : existing.createdAt) !== null && _existing_createdAt !== void 0 ? _existing_createdAt : now,
+                            settledAt: existing === null || existing === void 0 ? void 0 : existing.settledAt,
+                            txSignature: existing === null || existing === void 0 ? void 0 : existing.txSignature
+                        };
+                    }
+                }["useEscrows.useCallback[refreshFromChain].mapped"]);
+                const byPda = new Map();
+                baseline.forEach({
+                    "useEscrows.useCallback[refreshFromChain]": (item)=>byPda.set(item.publicKey, item)
+                }["useEscrows.useCallback[refreshFromChain]"]);
+                mapped.forEach({
+                    "useEscrows.useCallback[refreshFromChain]": (item)=>byPda.set(item.publicKey, item)
+                }["useEscrows.useCallback[refreshFromChain]"]);
+                const merged = Array.from(byPda.values());
+                setEscrows(merged);
+                writeMetadata(merged);
+                return merged;
+            } catch (e) {
+                // Fall back gracefully to cached/baseline state on transient RPC 429 errors
+                const local = readMetadata();
+                const byPda = new Map();
+                baseline.forEach({
+                    "useEscrows.useCallback[refreshFromChain]": (item)=>byPda.set(item.publicKey, item)
+                }["useEscrows.useCallback[refreshFromChain]"]);
+                local.forEach({
+                    "useEscrows.useCallback[refreshFromChain]": (item)=>byPda.set(item.publicKey, item)
+                }["useEscrows.useCallback[refreshFromChain]"]);
+                const fallback = Array.from(byPda.values());
+                setEscrows(fallback);
+                return fallback;
+            } finally{
+                inFlightRef.current = false;
+                setLoading(false);
+            }
+        }
+    }["useEscrows.useCallback[refreshFromChain]"], [
+        activeWallet
+    ]); // eslint-disable-line react-hooks/exhaustive-deps
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
+        "useEscrows.useEffect": ()=>{
+            const fetchKey = "".concat(activeWallet, ":").concat(Boolean(program));
+            if (lastFetchedWalletRef.current === fetchKey) return;
+            lastFetchedWalletRef.current = fetchKey;
+            void refreshFromChain();
+        }
+    }["useEscrows.useEffect"], [
+        activeWallet,
+        program,
+        refreshFromChain
+    ]);
+    const saveTransactionMetadata = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCallback"])({
+        "useEscrows.useCallback[saveTransactionMetadata]": (updated)=>{
+            const current = readMetadata().filter({
+                "useEscrows.useCallback[saveTransactionMetadata].current": (item)=>item.publicKey !== updated.publicKey
+            }["useEscrows.useCallback[saveTransactionMetadata].current"]);
+            writeMetadata([
+                updated,
+                ...current
+            ]);
+        }
+    }["useEscrows.useCallback[saveTransactionMetadata]"], []);
     const createEscrow = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCallback"])({
         "useEscrows.useCallback[createEscrow]": async (input)=>{
-            var _wallet_publicKey;
-            const clientPubkey = (_wallet_publicKey = wallet === null || wallet === void 0 ? void 0 : wallet.publicKey) !== null && _wallet_publicKey !== void 0 ? _wallet_publicKey : new __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f40$solana$2f$web3$2e$js$2f$lib$2f$index$2e$browser$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PublicKey"](__TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DEMO_CLIENT_PUBKEY"]);
+            const client = requireWallet();
+            if (!program || !connection) throw new Error("Connect your Phantom wallet on Devnet first.");
             const providerPk = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$pda$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["safePublicKey"])(input.provider);
-            if (!providerPk) {
-                throw new Error("Invalid provider Solana public key.");
+            if (!providerPk) throw new Error("Invalid provider Solana public key.");
+            if (providerPk.equals(client)) {
+                throw new Error("Provider (Payee) wallet must be different from your connected Client (Payer) wallet");
             }
-            const escrowIdNum = Math.floor(1000 + Math.random() * 900000);
-            const [escrowPda, bump] = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$pda$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getEscrowStatePda"])(clientPubkey, escrowIdNum);
-            const [, vaultBump] = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$pda$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getVaultPda"])(escrowPda);
-            const newEscrow = {
+            const { pda: configPda } = await ensureProtocolConfig();
+            const escrowIdNum = Math.floor(Date.now() % 900000000);
+            const [escrowPda, bump] = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$pda$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getEscrowStatePda"])(client, escrowIdNum);
+            const [vaultPda, vaultBump] = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$pda$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getVaultPda"])(escrowPda);
+            const clientUsdc = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$node_modules$2f40$solana$2f$spl$2d$token$2f$lib$2f$esm$2f$state$2f$mint$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getAssociatedTokenAddressSync"])(__TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["USDC_MINT"], client);
+            const amountRaw = Math.round(input.amountUsdc * __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["USDC_BASE_UNIT"]);
+            const preInstructions = [];
+            if (!await connection.getAccountInfo(clientUsdc)) {
+                preInstructions.push((0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$node_modules$2f40$solana$2f$spl$2d$token$2f$lib$2f$esm$2f$instructions$2f$associatedTokenAccount$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["createAssociatedTokenAccountInstruction"])(client, clientUsdc, client, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["USDC_MINT"]));
+            }
+            let txSignature;
+            try {
+                txSignature = await program.methods.createEscrow(new __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$bn$2e$js$2f$lib$2f$bn$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__BN$3e$__["BN"](escrowIdNum), new __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$bn$2e$js$2f$lib$2f$bn$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__BN$3e$__["BN"](amountRaw), new __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$bn$2e$js$2f$lib$2f$bn$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__BN$3e$__["BN"](Math.floor(input.deadlineTimestamp))).accountsPartial({
+                    client,
+                    provider: providerPk,
+                    config: configPda,
+                    escrowState: escrowPda,
+                    escrowVault: vaultPda,
+                    clientUsdc,
+                    usdcMint: __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["USDC_MINT"],
+                    tokenProgram: __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$node_modules$2f40$solana$2f$spl$2d$token$2f$lib$2f$esm$2f$constants$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TOKEN_PROGRAM_ID"],
+                    systemProgram: __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f40$solana$2f$web3$2e$js$2f$lib$2f$index$2e$browser$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SystemProgram"].programId,
+                    rent: __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f40$solana$2f$web3$2e$js$2f$lib$2f$index$2e$browser$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SYSVAR_RENT_PUBKEY"]
+                }).preInstructions(preInstructions).rpc();
+            } catch (error) {
+                throw new Error("Create escrow transaction failed on Devnet: ".concat(error instanceof Error ? error.message : String(error)));
+            }
+            const metadata = {
                 publicKey: escrowPda.toBase58(),
                 escrowId: String(escrowIdNum),
-                client: clientPubkey.toBase58(),
+                client: client.toBase58(),
                 provider: providerPk.toBase58(),
                 mint: __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["USDC_MINT"].toBase58(),
-                amount: Math.round(input.amountUsdc * __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["USDC_BASE_UNIT"]),
+                amount: amountRaw,
                 deadline: input.deadlineTimestamp,
                 status: "Funded",
                 deliverableHash: new Array(32).fill(0),
@@ -439,26 +790,45 @@ function useEscrows() {
                 title: input.title.trim(),
                 description: input.description.trim(),
                 createdAt: Math.floor(Date.now() / 1000),
-                txSignature: "ss".concat(Date.now().toString(36), "Create").concat(escrowIdNum)
+                txSignature
             };
-            persist([
-                newEscrow,
-                ...escrows
-            ]);
-            return newEscrow;
+            trackPda(metadata.publicKey);
+            saveTransactionMetadata(metadata);
+            try {
+                const fresh = await refreshFromChain();
+                var _fresh_find;
+                return (_fresh_find = fresh.find({
+                    "useEscrows.useCallback[createEscrow]": (item)=>item.publicKey === metadata.publicKey
+                }["useEscrows.useCallback[createEscrow]"])) !== null && _fresh_find !== void 0 ? _fresh_find : metadata;
+            } catch (e) {
+                persist([
+                    metadata,
+                    ...escrows.filter({
+                        "useEscrows.useCallback[createEscrow]": (item)=>item.publicKey !== metadata.publicKey
+                    }["useEscrows.useCallback[createEscrow]"])
+                ]);
+                return metadata;
+            }
         }
     }["useEscrows.useCallback[createEscrow]"], [
+        connection,
+        ensureProtocolConfig,
         escrows,
         persist,
-        wallet
+        program,
+        refreshFromChain,
+        requireWallet,
+        saveTransactionMetadata
     ]);
     const submitDeliverable = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCallback"])({
         "useEscrows.useCallback[submitDeliverable]": async (input)=>{
+            const client = requireWallet();
+            if (!program) throw new Error("Connect your Phantom wallet on Devnet first.");
             const target = escrows.find({
                 "useEscrows.useCallback[submitDeliverable].target": (item)=>item.publicKey === input.escrowPublicKey
             }["useEscrows.useCallback[submitDeliverable].target"]);
             if (!target) throw new Error("Escrow not found.");
-            if (!(wallet === null || wallet === void 0 ? void 0 : wallet.publicKey) || wallet.publicKey.toBase58() !== target.provider) {
+            if (client.toBase58() !== target.provider) {
                 throw new Error("The connected wallet must match the Provider wallet for this escrow.");
             }
             if (target.status !== "Funded" && target.status !== "Submitted") {
@@ -484,132 +854,248 @@ function useEscrows() {
                     if (data.cid) ipfsCid = data.cid;
                 }
             } catch (e) {
-            // Offline / local fallback keeps deterministic CID
+            // IPFS is auxiliary metadata; the escrow state transition below remains on-chain.
             }
-            let updated = null;
-            const next = escrows.map({
-                "useEscrows.useCallback[submitDeliverable].next": (item)=>{
-                    if (item.publicKey !== input.escrowPublicKey) return item;
-                    updated = {
-                        ...item,
-                        status: "Submitted",
-                        deliverableHash: encrypted.deliverableHash,
-                        encryptedKey: padded,
-                        keyLen,
-                        ipfsCid,
-                        encryptedPayload: encrypted.encryptedPayload,
-                        txSignature: "ss".concat(Date.now().toString(36), "Submit")
-                    };
-                    return updated;
-                }
-            }["useEscrows.useCallback[submitDeliverable].next"]);
-            if (!updated) throw new Error("Escrow not found.");
-            persist(next);
-            return updated;
+            const { pda: configPda } = await ensureProtocolConfig();
+            let txSignature;
+            try {
+                txSignature = await program.methods.submitDeliverable(encrypted.deliverableHash, padded, keyLen).accountsPartial({
+                    provider: client,
+                    config: configPda,
+                    escrowState: new __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f40$solana$2f$web3$2e$js$2f$lib$2f$index$2e$browser$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PublicKey"](target.publicKey)
+                }).rpc();
+            } catch (error) {
+                throw new Error("Submit deliverable transaction failed on Devnet: ".concat(error instanceof Error ? error.message : String(error)));
+            }
+            const metadata = {
+                ...target,
+                status: "Submitted",
+                deliverableHash: Array.from(encrypted.deliverableHash),
+                encryptedKey: padded,
+                keyLen,
+                ipfsCid,
+                encryptedPayload: encrypted.encryptedPayload,
+                txSignature
+            };
+            saveTransactionMetadata(metadata);
+            try {
+                const fresh = await refreshFromChain();
+                var _fresh_find;
+                return (_fresh_find = fresh.find({
+                    "useEscrows.useCallback[submitDeliverable]": (item)=>item.publicKey === target.publicKey
+                }["useEscrows.useCallback[submitDeliverable]"])) !== null && _fresh_find !== void 0 ? _fresh_find : metadata;
+            } catch (e) {
+                persist(escrows.map({
+                    "useEscrows.useCallback[submitDeliverable]": (item)=>item.publicKey === target.publicKey ? metadata : item
+                }["useEscrows.useCallback[submitDeliverable]"]));
+                return metadata;
+            }
         }
     }["useEscrows.useCallback[submitDeliverable]"], [
+        ensureProtocolConfig,
         escrows,
         persist,
-        wallet
+        program,
+        refreshFromChain,
+        requireWallet,
+        saveTransactionMetadata
     ]);
     const approveAndUnlock = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCallback"])({
         "useEscrows.useCallback[approveAndUnlock]": async (escrowPublicKey)=>{
-            let updated = null;
-            const next = escrows.map({
-                "useEscrows.useCallback[approveAndUnlock].next": (item)=>{
-                    if (item.publicKey !== escrowPublicKey) return item;
-                    if (!(wallet === null || wallet === void 0 ? void 0 : wallet.publicKey) || wallet.publicKey.toBase58() !== item.client) {
-                        throw new Error("The connected wallet must match the Client wallet for this escrow.");
-                    }
-                    updated = {
-                        ...item,
-                        status: "Completed",
-                        settledAt: Math.floor(Date.now() / 1000),
-                        txSignature: "ss".concat(Date.now().toString(36), "Unlock")
-                    };
-                    return updated;
-                }
-            }["useEscrows.useCallback[approveAndUnlock].next"]);
-            if (!updated) throw new Error("Escrow not found.");
-            persist(next);
-            return updated;
+            const client = requireWallet();
+            if (!program || !connection) throw new Error("Connect your Phantom wallet on Devnet first.");
+            const target = escrows.find({
+                "useEscrows.useCallback[approveAndUnlock].target": (item)=>item.publicKey === escrowPublicKey
+            }["useEscrows.useCallback[approveAndUnlock].target"]);
+            if (!target) throw new Error("Escrow not found.");
+            if (client.toBase58() !== target.client) {
+                throw new Error("The connected wallet must match the Client wallet for this escrow.");
+            }
+            const { pda: configPda, config } = await ensureProtocolConfig();
+            const escrowPk = new __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f40$solana$2f$web3$2e$js$2f$lib$2f$index$2e$browser$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PublicKey"](target.publicKey);
+            const vaultPda = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$pda$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getVaultPda"])(escrowPk)[0];
+            const providerPk = new __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f40$solana$2f$web3$2e$js$2f$lib$2f$index$2e$browser$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PublicKey"](target.provider);
+            const treasuryPk = asPublicKey(config.treasury);
+            if (!treasuryPk) throw new Error("Devnet ProtocolConfig treasury is invalid.");
+            const providerUsdc = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$node_modules$2f40$solana$2f$spl$2d$token$2f$lib$2f$esm$2f$state$2f$mint$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getAssociatedTokenAddressSync"])(__TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["USDC_MINT"], providerPk);
+            const treasuryUsdc = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$node_modules$2f40$solana$2f$spl$2d$token$2f$lib$2f$esm$2f$state$2f$mint$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getAssociatedTokenAddressSync"])(__TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["USDC_MINT"], treasuryPk);
+            const preInstructions = [];
+            if (!await connection.getAccountInfo(providerUsdc)) {
+                preInstructions.push((0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$node_modules$2f40$solana$2f$spl$2d$token$2f$lib$2f$esm$2f$instructions$2f$associatedTokenAccount$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["createAssociatedTokenAccountInstruction"])(client, providerUsdc, providerPk, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["USDC_MINT"]));
+            }
+            if (!await connection.getAccountInfo(treasuryUsdc)) {
+                preInstructions.push((0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$node_modules$2f40$solana$2f$spl$2d$token$2f$lib$2f$esm$2f$instructions$2f$associatedTokenAccount$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["createAssociatedTokenAccountInstruction"])(client, treasuryUsdc, treasuryPk, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["USDC_MINT"]));
+            }
+            let txSignature;
+            try {
+                txSignature = await program.methods.approveAndUnlock().accountsPartial({
+                    client,
+                    config: configPda,
+                    escrowState: escrowPk,
+                    escrowVault: vaultPda,
+                    providerUsdc,
+                    treasuryUsdc,
+                    usdcMint: __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["USDC_MINT"],
+                    tokenProgram: __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$node_modules$2f40$solana$2f$spl$2d$token$2f$lib$2f$esm$2f$constants$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TOKEN_PROGRAM_ID"]
+                }).preInstructions(preInstructions).rpc();
+            } catch (error) {
+                throw new Error("Unlock transaction failed on Devnet: ".concat(error instanceof Error ? error.message : String(error)));
+            }
+            const metadata = {
+                ...target,
+                status: "Completed",
+                settledAt: Math.floor(Date.now() / 1000),
+                txSignature
+            };
+            saveTransactionMetadata(metadata);
+            try {
+                const fresh = await refreshFromChain();
+                var _fresh_find;
+                return (_fresh_find = fresh.find({
+                    "useEscrows.useCallback[approveAndUnlock]": (item)=>item.publicKey === target.publicKey
+                }["useEscrows.useCallback[approveAndUnlock]"])) !== null && _fresh_find !== void 0 ? _fresh_find : metadata;
+            } catch (e) {
+                persist(escrows.map({
+                    "useEscrows.useCallback[approveAndUnlock]": (item)=>item.publicKey === target.publicKey ? metadata : item
+                }["useEscrows.useCallback[approveAndUnlock]"]));
+                return metadata;
+            }
         }
     }["useEscrows.useCallback[approveAndUnlock]"], [
+        connection,
+        ensureProtocolConfig,
         escrows,
         persist,
-        wallet
+        program,
+        refreshFromChain,
+        requireWallet,
+        saveTransactionMetadata
     ]);
     const cancelExpiredEscrow = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCallback"])({
         "useEscrows.useCallback[cancelExpiredEscrow]": async (escrowPublicKey)=>{
-            let updated = null;
-            const next = escrows.map({
-                "useEscrows.useCallback[cancelExpiredEscrow].next": (item)=>{
-                    if (item.publicKey !== escrowPublicKey) return item;
-                    if (!(wallet === null || wallet === void 0 ? void 0 : wallet.publicKey) || wallet.publicKey.toBase58() !== item.client) {
-                        throw new Error("The connected wallet must match the Client wallet for this escrow.");
-                    }
-                    if (item.status !== "Funded" || Math.floor(Date.now() / 1000) <= item.deadline) {
-                        throw new Error("Cancellation is available only to the Client after the escrow deadline.");
-                    }
-                    updated = {
-                        ...item,
-                        status: "Cancelled",
-                        settledAt: Math.floor(Date.now() / 1000),
-                        txSignature: "ss".concat(Date.now().toString(36), "Cancel")
-                    };
-                    return updated;
-                }
-            }["useEscrows.useCallback[cancelExpiredEscrow].next"]);
-            if (!updated) throw new Error("Escrow not found.");
-            persist(next);
-            return updated;
+            const client = requireWallet();
+            if (!program || !connection) throw new Error("Connect your Phantom wallet on Devnet first.");
+            const target = escrows.find({
+                "useEscrows.useCallback[cancelExpiredEscrow].target": (item)=>item.publicKey === escrowPublicKey
+            }["useEscrows.useCallback[cancelExpiredEscrow].target"]);
+            if (!target) throw new Error("Escrow not found.");
+            if (client.toBase58() !== target.client) {
+                throw new Error("The connected wallet must match the Client wallet for this escrow.");
+            }
+            if (Math.floor(Date.now() / 1000) <= target.deadline) {
+                throw new Error("Cancellation is available only to the Client after the escrow deadline.");
+            }
+            const { pda: configPda } = await ensureProtocolConfig();
+            const escrowPk = new __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f40$solana$2f$web3$2e$js$2f$lib$2f$index$2e$browser$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PublicKey"](target.publicKey);
+            const vaultPda = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$pda$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getVaultPda"])(escrowPk)[0];
+            const clientUsdc = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$node_modules$2f40$solana$2f$spl$2d$token$2f$lib$2f$esm$2f$state$2f$mint$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getAssociatedTokenAddressSync"])(__TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["USDC_MINT"], client);
+            const preInstructions = [];
+            if (!await connection.getAccountInfo(clientUsdc)) {
+                preInstructions.push((0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$node_modules$2f40$solana$2f$spl$2d$token$2f$lib$2f$esm$2f$instructions$2f$associatedTokenAccount$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["createAssociatedTokenAccountInstruction"])(client, clientUsdc, client, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["USDC_MINT"]));
+            }
+            let txSignature;
+            try {
+                txSignature = await program.methods.cancelExpiredEscrow().accountsPartial({
+                    client,
+                    config: configPda,
+                    escrowState: escrowPk,
+                    escrowVault: vaultPda,
+                    clientUsdc,
+                    usdcMint: __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["USDC_MINT"],
+                    tokenProgram: __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$node_modules$2f40$solana$2f$spl$2d$token$2f$lib$2f$esm$2f$constants$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TOKEN_PROGRAM_ID"]
+                }).preInstructions(preInstructions).rpc();
+            } catch (error) {
+                throw new Error("Cancel transaction failed on Devnet: ".concat(error instanceof Error ? error.message : String(error)));
+            }
+            const metadata = {
+                ...target,
+                status: "Cancelled",
+                settledAt: Math.floor(Date.now() / 1000),
+                txSignature
+            };
+            saveTransactionMetadata(metadata);
+            try {
+                const fresh = await refreshFromChain();
+                var _fresh_find;
+                return (_fresh_find = fresh.find({
+                    "useEscrows.useCallback[cancelExpiredEscrow]": (item)=>item.publicKey === target.publicKey
+                }["useEscrows.useCallback[cancelExpiredEscrow]"])) !== null && _fresh_find !== void 0 ? _fresh_find : metadata;
+            } catch (e) {
+                persist(escrows.map({
+                    "useEscrows.useCallback[cancelExpiredEscrow]": (item)=>item.publicKey === target.publicKey ? metadata : item
+                }["useEscrows.useCallback[cancelExpiredEscrow]"]));
+                return metadata;
+            }
         }
     }["useEscrows.useCallback[cancelExpiredEscrow]"], [
+        connection,
+        ensureProtocolConfig,
         escrows,
         persist,
-        wallet
+        program,
+        refreshFromChain,
+        requireWallet,
+        saveTransactionMetadata
     ]);
     const raiseDispute = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCallback"])({
         "useEscrows.useCallback[raiseDispute]": async (escrowPublicKey, reason)=>{
-            let updated = null;
-            const next = escrows.map({
-                "useEscrows.useCallback[raiseDispute].next": (item)=>{
-                    if (item.publicKey !== escrowPublicKey) return item;
-                    if (!(wallet === null || wallet === void 0 ? void 0 : wallet.publicKey) || wallet.publicKey.toBase58() !== item.client && wallet.publicKey.toBase58() !== item.provider) {
-                        throw new Error("The connected wallet must match the Client or Provider wallet for this escrow.");
-                    }
-                    if (item.status !== "Submitted") {
-                        throw new Error("A dispute can only be raised after deliverable submission.");
-                    }
-                    updated = {
-                        ...item,
-                        status: "Disputed",
-                        disputeReason: reason.trim() || "Dispute raised by counterparty.",
-                        txSignature: "ss".concat(Date.now().toString(36), "Dispute")
-                    };
-                    return updated;
-                }
-            }["useEscrows.useCallback[raiseDispute].next"]);
-            if (!updated) throw new Error("Escrow not found.");
-            persist(next);
-            return updated;
+            const caller = requireWallet();
+            if (!program) throw new Error("Connect your Phantom wallet on Devnet first.");
+            const target = escrows.find({
+                "useEscrows.useCallback[raiseDispute].target": (item)=>item.publicKey === escrowPublicKey
+            }["useEscrows.useCallback[raiseDispute].target"]);
+            if (!target) throw new Error("Escrow not found.");
+            if (caller.toBase58() !== target.client && caller.toBase58() !== target.provider) {
+                throw new Error("The connected wallet must match the Client or Provider wallet for this escrow.");
+            }
+            if (target.status !== "Submitted") {
+                throw new Error("A dispute can only be raised after deliverable submission.");
+            }
+            let txSignature;
+            try {
+                txSignature = await program.methods.raiseDispute().accountsPartial({
+                    caller,
+                    escrowState: new __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f40$solana$2f$web3$2e$js$2f$lib$2f$index$2e$browser$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PublicKey"](target.publicKey)
+                }).rpc();
+            } catch (error) {
+                throw new Error("Dispute transaction failed on Devnet: ".concat(error instanceof Error ? error.message : String(error)));
+            }
+            const metadata = {
+                ...target,
+                status: "Disputed",
+                disputeReason: reason.trim() || "Dispute raised by counterparty.",
+                txSignature
+            };
+            saveTransactionMetadata(metadata);
+            try {
+                const fresh = await refreshFromChain();
+                var _fresh_find;
+                return (_fresh_find = fresh.find({
+                    "useEscrows.useCallback[raiseDispute]": (item)=>item.publicKey === target.publicKey
+                }["useEscrows.useCallback[raiseDispute]"])) !== null && _fresh_find !== void 0 ? _fresh_find : metadata;
+            } catch (e) {
+                persist(escrows.map({
+                    "useEscrows.useCallback[raiseDispute]": (item)=>item.publicKey === target.publicKey ? metadata : item
+                }["useEscrows.useCallback[raiseDispute]"]));
+                return metadata;
+            }
         }
     }["useEscrows.useCallback[raiseDispute]"], [
         escrows,
         persist,
-        wallet
+        program,
+        refreshFromChain,
+        requireWallet,
+        saveTransactionMetadata
     ]);
     const requestModifications = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCallback"])({
         "useEscrows.useCallback[requestModifications]": async (escrowPublicKey)=>{
-            if (!(wallet === null || wallet === void 0 ? void 0 : wallet.publicKey)) {
-                throw new Error("Connect the Client wallet before requesting modifications.");
-            }
-            const clientWallet = wallet.publicKey.toBase58();
+            const client = requireWallet();
             const item = escrows.find({
                 "useEscrows.useCallback[requestModifications].item": (escrow)=>escrow.publicKey === escrowPublicKey
             }["useEscrows.useCallback[requestModifications].item"]);
             if (!item) throw new Error("Escrow not found.");
-            if (clientWallet !== item.client) {
+            if (client.toBase58() !== item.client) {
                 throw new Error("The connected wallet must match the Client wallet for this escrow.");
             }
             if (item.status !== "Submitted") {
@@ -619,44 +1105,104 @@ function useEscrows() {
         }
     }["useEscrows.useCallback[requestModifications]"], [
         escrows,
-        wallet
+        requireWallet
     ]);
     const resolveDispute = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCallback"])({
         "useEscrows.useCallback[resolveDispute]": async (input)=>{
-            let updated = null;
-            const next = escrows.map({
-                "useEscrows.useCallback[resolveDispute].next": (item)=>{
-                    if (item.publicKey !== input.escrowPublicKey) return item;
-                    const rawProviderAward = Math.min(item.amount, Math.max(0, Math.round(input.providerAwardUsdc * __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["USDC_BASE_UNIT"])));
-                    const fee = Math.floor(rawProviderAward * __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PROTOCOL_FEE_BPS"] / __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BPS_DENOMINATOR"]);
-                    const netProvider = rawProviderAward - fee;
-                    const clientRefund = item.amount - rawProviderAward;
-                    updated = {
-                        ...item,
-                        status: "Resolved",
-                        resolvedProviderAmount: netProvider,
-                        resolvedClientRefund: clientRefund,
-                        settledAt: Math.floor(Date.now() / 1000),
-                        txSignature: "ss".concat(Date.now().toString(36), "Resolve")
-                    };
-                    return updated;
-                }
-            }["useEscrows.useCallback[resolveDispute].next"]);
-            if (!updated) throw new Error("Escrow not found.");
-            persist(next);
-            return updated;
+            const arbitrator = requireWallet();
+            if (!program || !connection) throw new Error("Connect your Phantom wallet on Devnet first.");
+            const target = escrows.find({
+                "useEscrows.useCallback[resolveDispute].target": (item)=>item.publicKey === input.escrowPublicKey
+            }["useEscrows.useCallback[resolveDispute].target"]);
+            if (!target) throw new Error("Escrow not found.");
+            const { pda: configPda, config } = await ensureProtocolConfig();
+            const configuredArbitrator = asPublicKey(config.arbitrator);
+            if (!configuredArbitrator || !configuredArbitrator.equals(arbitrator)) {
+                throw new Error("The connected wallet is not the configured Devnet arbitrator for this escrow.");
+            }
+            const escrowPk = new __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f40$solana$2f$web3$2e$js$2f$lib$2f$index$2e$browser$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PublicKey"](target.publicKey);
+            const vaultPda = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$pda$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getVaultPda"])(escrowPk)[0];
+            const providerPk = new __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f40$solana$2f$web3$2e$js$2f$lib$2f$index$2e$browser$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PublicKey"](target.provider);
+            const clientPk = new __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f40$solana$2f$web3$2e$js$2f$lib$2f$index$2e$browser$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PublicKey"](target.client);
+            const treasuryPk = asPublicKey(config.treasury);
+            if (!treasuryPk) throw new Error("Devnet ProtocolConfig treasury is invalid.");
+            const rawProviderAward = Math.min(target.amount, Math.max(0, Math.round(input.providerAwardUsdc * __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["USDC_BASE_UNIT"])));
+            const clientRefund = target.amount - rawProviderAward;
+            const providerUsdc = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$node_modules$2f40$solana$2f$spl$2d$token$2f$lib$2f$esm$2f$state$2f$mint$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getAssociatedTokenAddressSync"])(__TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["USDC_MINT"], providerPk);
+            const clientUsdc = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$node_modules$2f40$solana$2f$spl$2d$token$2f$lib$2f$esm$2f$state$2f$mint$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getAssociatedTokenAddressSync"])(__TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["USDC_MINT"], clientPk);
+            const treasuryUsdc = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$node_modules$2f40$solana$2f$spl$2d$token$2f$lib$2f$esm$2f$state$2f$mint$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getAssociatedTokenAddressSync"])(__TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["USDC_MINT"], treasuryPk);
+            const preInstructions = [];
+            if (!await connection.getAccountInfo(providerUsdc)) {
+                preInstructions.push((0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$node_modules$2f40$solana$2f$spl$2d$token$2f$lib$2f$esm$2f$instructions$2f$associatedTokenAccount$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["createAssociatedTokenAccountInstruction"])(arbitrator, providerUsdc, providerPk, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["USDC_MINT"]));
+            }
+            if (!await connection.getAccountInfo(clientUsdc)) {
+                preInstructions.push((0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$node_modules$2f40$solana$2f$spl$2d$token$2f$lib$2f$esm$2f$instructions$2f$associatedTokenAccount$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["createAssociatedTokenAccountInstruction"])(arbitrator, clientUsdc, clientPk, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["USDC_MINT"]));
+            }
+            if (!await connection.getAccountInfo(treasuryUsdc)) {
+                preInstructions.push((0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$node_modules$2f40$solana$2f$spl$2d$token$2f$lib$2f$esm$2f$instructions$2f$associatedTokenAccount$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["createAssociatedTokenAccountInstruction"])(arbitrator, treasuryUsdc, treasuryPk, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["USDC_MINT"]));
+            }
+            let txSignature;
+            try {
+                txSignature = await program.methods.resolveDispute(new __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$bn$2e$js$2f$lib$2f$bn$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__BN$3e$__["BN"](rawProviderAward), new __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$bn$2e$js$2f$lib$2f$bn$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__BN$3e$__["BN"](clientRefund), input.releaseKey).accountsPartial({
+                    arbitrator,
+                    client: clientPk,
+                    config: configPda,
+                    escrowState: escrowPk,
+                    escrowVault: vaultPda,
+                    providerUsdc,
+                    clientUsdc,
+                    treasuryUsdc,
+                    usdcMint: __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["USDC_MINT"],
+                    tokenProgram: __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$node_modules$2f40$solana$2f$spl$2d$token$2f$lib$2f$esm$2f$constants$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TOKEN_PROGRAM_ID"]
+                }).preInstructions(preInstructions).rpc();
+            } catch (error) {
+                throw new Error("Resolve dispute transaction failed on Devnet: ".concat(error instanceof Error ? error.message : String(error)));
+            }
+            const fee = Math.floor(rawProviderAward * __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PROTOCOL_FEE_BPS"] / 10_000);
+            const metadata = {
+                ...target,
+                status: "Resolved",
+                resolvedProviderAmount: rawProviderAward - fee,
+                resolvedClientRefund: clientRefund,
+                settledAt: Math.floor(Date.now() / 1000),
+                txSignature
+            };
+            saveTransactionMetadata(metadata);
+            try {
+                const fresh = await refreshFromChain();
+                var _fresh_find;
+                return (_fresh_find = fresh.find({
+                    "useEscrows.useCallback[resolveDispute]": (item)=>item.publicKey === target.publicKey
+                }["useEscrows.useCallback[resolveDispute]"])) !== null && _fresh_find !== void 0 ? _fresh_find : metadata;
+            } catch (e) {
+                persist(escrows.map({
+                    "useEscrows.useCallback[resolveDispute]": (item)=>item.publicKey === target.publicKey ? metadata : item
+                }["useEscrows.useCallback[resolveDispute]"]));
+                return metadata;
+            }
         }
     }["useEscrows.useCallback[resolveDispute]"], [
+        connection,
+        ensureProtocolConfig,
         escrows,
-        persist
+        persist,
+        program,
+        refreshFromChain,
+        requireWallet,
+        saveTransactionMetadata
     ]);
     const resetDemoData = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCallback"])({
-        "useEscrows.useCallback[resetDemoData]": ()=>{
-            const seeded = createSeedEscrows();
-            persist(seeded);
+        "useEscrows.useCallback[resetDemoData]": async ()=>{
+            if (!program) {
+                persist([]);
+                return;
+            }
+            await refreshFromChain();
         }
     }["useEscrows.useCallback[resetDemoData]"], [
-        persist
+        persist,
+        program,
+        refreshFromChain
     ]);
     const getEscrowById = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCallback"])({
         "useEscrows.useCallback[getEscrowById]": (idOrPubkey)=>escrows.find({
@@ -678,10 +1224,11 @@ function useEscrows() {
         resolveDispute,
         requestModifications,
         getEscrowById,
-        resetDemoData
+        resetDemoData,
+        refreshEscrows: refreshFromChain
     };
 }
-_s(useEscrows, "LLWhhbgLK/UzqVdYZ4JZuNnSJEo=", false, function() {
+_s(useEscrows, "lmz0xwBHTKyfAYtchLoDSpPU2z8=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$hooks$2f$useStratasurgeProgram$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useStratasurgeProgram"]
     ];

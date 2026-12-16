@@ -1,30 +1,43 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
-import { PublicKey } from "@solana/web3.js";
+import { useState, useEffect, useCallback, useRef } from "react";
+import { BN } from "@coral-xyz/anchor";
+import { PublicKey, SystemProgram, SYSVAR_RENT_PUBKEY } from "@solana/web3.js";
+import {
+  createAssociatedTokenAccountInstruction,
+  getAssociatedTokenAddressSync,
+  TOKEN_PROGRAM_ID,
+} from "@solana/spl-token";
 import {
   CreateEscrowInput,
   EscrowState,
+  EscrowStatus,
   ResolveDisputeInput,
   SubmitDeliverableInput,
 } from "@/types/escrow";
 import {
-  DEMO_CLIENT_PUBKEY,
-  DEMO_PROVIDER_PUBKEY,
   USDC_BASE_UNIT,
   USDC_MINT,
   PROTOCOL_FEE_BPS,
-  BPS_DENOMINATOR,
+  PROGRAM_ID,
+  DEMO_CLIENT_PUBKEY,
+  DEMO_PROVIDER_PUBKEY,
 } from "@/lib/constants";
 import {
   encryptDeliverable,
   padEncryptedKey64,
   bytesToHex,
 } from "@/lib/crypto";
-import { getEscrowStatePda, getVaultPda, safePublicKey } from "@/lib/pda";
+import {
+  getEscrowStatePda,
+  getProtocolConfigPda,
+  getVaultPda,
+  safePublicKey,
+} from "@/lib/pda";
 import { useStratasurgeProgram } from "./useStratasurgeProgram";
 
 const STORAGE_KEY = "stratasurge_escrows_v1";
+const TRACKED_PDA_STORAGE_KEY = "stratasurge_tracked_escrow_pdas_v1";
 
 function createSeedEscrows(): EscrowState[] {
   const now = Math.floor(Date.now() / 1000);
@@ -136,66 +149,404 @@ function createSeedEscrows(): EscrowState[] {
   ];
 }
 
+function readTrackedPdas(): Set<string> {
+  try {
+    const raw = localStorage.getItem(TRACKED_PDA_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return new Set(
+      Array.isArray(parsed)
+        ? parsed.filter((item): item is string => typeof item === "string")
+        : []
+    );
+  } catch {
+    return new Set();
+  }
+}
+
+function trackPda(publicKey: string) {
+  try {
+    const tracked = readTrackedPdas();
+    tracked.add(publicKey);
+    localStorage.setItem(TRACKED_PDA_STORAGE_KEY, JSON.stringify(Array.from(tracked)));
+  } catch {
+    // Tracking is only a client-side continuity aid; chain state remains authoritative.
+  }
+}
+
+type AnchorEscrowAccount = Record<string, unknown> & {
+  escrowId?: BN | number | string;
+  escrow_id?: BN | number | string;
+  client?: PublicKey | string;
+  provider?: PublicKey | string;
+  arbitrator?: PublicKey | string;
+  buyer?: PublicKey | string;
+  seller?: PublicKey | string;
+  amount?: BN | number | string;
+  deadline?: BN | number | string;
+  status?: unknown;
+  deliverableHash?: Uint8Array | number[];
+  deliverable_hash?: Uint8Array | number[];
+  encryptedKey?: Uint8Array | number[];
+  encrypted_key?: Uint8Array | number[];
+  keyLen?: number;
+  key_len?: number;
+  bump?: number;
+  vaultBump?: number;
+  vault_bump?: number;
+};
+
+function asPublicKey(value: unknown): PublicKey | null {
+  if (value instanceof PublicKey) return value;
+  if (typeof value !== "string") return null;
+  return safePublicKey(value);
+}
+
+function asNumber(value: unknown, fallback = 0): number {
+  if (value instanceof BN) return Number(value.toString());
+  if (typeof value === "bigint") return Number(value);
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : fallback;
+}
+
+function asBytes(value: unknown, length: number): number[] {
+  if (value instanceof Uint8Array) return Array.from(value).slice(0, length);
+  if (Array.isArray(value)) return value.map(Number).slice(0, length);
+  return new Array(length).fill(0);
+}
+
+function anchorStatus(value: unknown): EscrowStatus {
+  const key =
+    typeof value === "string"
+      ? value
+      : value && typeof value === "object"
+        ? Object.keys(value as Record<string, unknown>)[0]
+        : undefined;
+  switch ((key ?? "").toLowerCase()) {
+    case "submitted":
+      return "Submitted";
+    case "completed":
+      return "Completed";
+    case "cancelled":
+    case "canceled":
+      return "Cancelled";
+    case "disputed":
+      return "Disputed";
+    case "resolved":
+      return "Resolved";
+    default:
+      return "Funded";
+  }
+}
+
+function readMetadata(): EscrowState[] {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as EscrowState[];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeMetadata(items: EscrowState[]) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+  } catch {
+    // LocalStorage is only a metadata/cache layer; chain state remains authoritative.
+  }
+}
+
 export function useEscrows() {
-  const { wallet, isConnected } = useStratasurgeProgram();
+  const { program, connection, wallet, isConnected } = useStratasurgeProgram();
   const [escrows, setEscrows] = useState<EscrowState[]>([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as EscrowState[];
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          setEscrows(parsed);
-          setLoading(false);
-          return;
-        }
-      }
-    } catch {
-      // Fallback to seed data
-    }
-    const seeded = createSeedEscrows();
-    setEscrows(seeded);
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
-    } catch {
-      // Ignore storage quota issues
-    }
-    setLoading(false);
-  }, []);
+  // Stabilize references so public Devnet RPC is not hammered on every render
+  const programRef = useRef(program);
+  programRef.current = program;
+  const inFlightRef = useRef(false);
+  const lastFetchedWalletRef = useRef<string | null>(null);
+
+  const activeWallet = wallet?.publicKey?.toBase58() ?? "";
 
   const persist = useCallback((next: EscrowState[]) => {
     setEscrows(next);
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-    } catch {
-      // Ignore storage quota issues
-    }
+    writeMetadata(next);
   }, []);
 
-  const activeWallet = wallet?.publicKey?.toBase58() ?? DEMO_CLIENT_PUBKEY;
+  const requireWallet = useCallback(() => {
+    if (!program || !wallet?.publicKey || !isConnected) {
+      throw new Error("Connect your Phantom wallet on Devnet first.");
+    }
+    return wallet.publicKey;
+  }, [isConnected, program, wallet]);
+
+  const ensureProtocolConfig = useCallback(async () => {
+    const client = requireWallet();
+    if (!program) throw new Error("Connect your Phantom wallet on Devnet first.");
+
+    const [configPda] = getProtocolConfigPda(PROGRAM_ID);
+    const accountNamespace = program.account as unknown as {
+      protocolConfig?: {
+        fetchNullable: (pda: PublicKey) => Promise<Record<string, unknown> | null>;
+      };
+    };
+    const config = await accountNamespace.protocolConfig?.fetchNullable(configPda);
+
+    if (!config) {
+      try {
+        await program.methods
+          .initializeConfig(PROTOCOL_FEE_BPS)
+          .accountsPartial({
+            admin: client,
+            arbitrator: client,
+            treasury: client,
+            usdcMint: USDC_MINT,
+            config: configPda,
+            systemProgram: SystemProgram.programId,
+          })
+          .rpc();
+      } catch (error) {
+        throw new Error(
+          `ProtocolConfig is not initialized on Devnet and automatic initialization failed. ` +
+            `Connect the intended admin wallet and retry. ${error instanceof Error ? error.message : String(error)}`
+        );
+      }
+
+      const initialized = await accountNamespace.protocolConfig?.fetchNullable(configPda);
+      if (!initialized) {
+        throw new Error("ProtocolConfig initialization was submitted but could not be fetched from Devnet yet.");
+      }
+      return { pda: configPda, config: initialized };
+    }
+
+    const configuredMint = asPublicKey(config.usdcMint ?? config.usdc_mint);
+    if (!configuredMint || !configuredMint.equals(USDC_MINT)) {
+      throw new Error(
+        `Devnet ProtocolConfig uses USDC mint ${configuredMint?.toBase58() ?? "unknown"}, ` +
+          `but StrataSurge requires ${USDC_MINT.toBase58()}.`
+      );
+    }
+
+    return { pda: configPda, config };
+  }, [program, requireWallet]);
+
+  const refreshFromChain = useCallback(async () => {
+    const baseline = createSeedEscrows();
+    const trackedPdas = readTrackedPdas();
+    const currentProgram = programRef.current;
+
+    // Do not call getProgramAccounts when no wallet is connected and no PDAs are tracked
+    if (!currentProgram || (!activeWallet && trackedPdas.size === 0)) {
+      const local = readMetadata();
+      const byPda = new Map<string, EscrowState>();
+      baseline.forEach((item) => byPda.set(item.publicKey, item));
+      local.forEach((item) => {
+        if (trackedPdas.has(item.publicKey)) byPda.set(item.publicKey, item);
+      });
+      const merged = Array.from(byPda.values());
+      setEscrows(merged);
+      writeMetadata(merged);
+      setLoading(false);
+      return merged;
+    }
+
+    // Prevent concurrent duplicate RPC bursts on public Devnet
+    if (inFlightRef.current) {
+      return escrows;
+    }
+    inFlightRef.current = true;
+    setLoading(true);
+
+    try {
+      const local = readMetadata();
+      const metadataByPublicKey = new Map(local.map((item) => [item.publicKey, item]));
+      const escrowAccountNs = currentProgram.account.escrowState as unknown as {
+        all: (
+          filters?: Array<{ memcmp: { offset: number; bytes: string } }>
+        ) => Promise<Array<{ publicKey: PublicKey; account: AnchorEscrowAccount }>>;
+        fetchMultiple: (
+          pubkeys: PublicKey[]
+        ) => Promise<Array<AnchorEscrowAccount | null>>;
+      };
+
+      const rowMap = new Map<string, { publicKey: PublicKey; account: AnchorEscrowAccount }>();
+
+      // 1. Use targeted memcmp filters (offset 8 = client/buyer, offset 40 = provider/seller)
+      // instead of unfiltered getProgramAccounts to avoid public Devnet 429 throttling.
+      if (activeWallet) {
+        const [clientRows, providerRows] = await Promise.all([
+          escrowAccountNs
+            .all([{ memcmp: { offset: 8, bytes: activeWallet } }])
+            .catch(() => []),
+          escrowAccountNs
+            .all([{ memcmp: { offset: 40, bytes: activeWallet } }])
+            .catch(() => []),
+        ]);
+
+        for (const row of [...clientRows, ...providerRows]) {
+          rowMap.set(row.publicKey.toBase58(), row);
+        }
+      }
+
+      // 2. Fetch any session-tracked PDAs via single batched getMultipleAccounts RPC call
+      const missingTrackedKeys = Array.from(trackedPdas)
+        .filter((pda) => !rowMap.has(pda))
+        .map((pda) => safePublicKey(pda))
+        .filter((pk): pk is PublicKey => pk !== null);
+
+      if (missingTrackedKeys.length > 0 && typeof escrowAccountNs.fetchMultiple === "function") {
+        const fetchedAccounts = await escrowAccountNs
+          .fetchMultiple(missingTrackedKeys)
+          .catch(() => []);
+        fetchedAccounts.forEach((account, idx) => {
+          if (account) {
+            const pk = missingTrackedKeys[idx];
+            rowMap.set(pk.toBase58(), { publicKey: pk, account });
+          }
+        });
+      }
+
+      const now = Math.floor(Date.now() / 1000);
+      const mapped = Array.from(rowMap.values()).map(({ publicKey, account }) => {
+        const publicKeyString = publicKey.toBase58();
+        const existing = metadataByPublicKey.get(publicKeyString);
+        const client =
+          asPublicKey(account.client ?? account.buyer)?.toBase58() ?? existing?.client ?? "";
+        const provider =
+          asPublicKey(account.provider ?? account.seller)?.toBase58() ?? existing?.provider ?? "";
+        const escrowId = asNumber(
+          account.escrowId ?? account.escrow_id,
+          Number(existing?.escrowId ?? 0)
+        );
+        const deadline = asNumber(account.deadline, existing?.deadline ?? now);
+        const status = anchorStatus(account.status);
+
+        return {
+          publicKey: publicKeyString,
+          escrowId: String(escrowId),
+          client,
+          provider,
+          mint: USDC_MINT.toBase58(),
+          amount: asNumber(account.amount, existing?.amount ?? 0),
+          deadline,
+          status,
+          deliverableHash: asBytes(account.deliverableHash ?? account.deliverable_hash, 32),
+          encryptedKey: asBytes(account.encryptedKey ?? account.encrypted_key, 64),
+          keyLen: asNumber(account.keyLen ?? account.key_len, existing?.keyLen ?? 0),
+          bump: asNumber(account.bump, existing?.bump ?? 0),
+          vaultBump: asNumber(account.vaultBump ?? account.vault_bump, existing?.vaultBump ?? 0),
+          title: existing?.title ?? `Escrow #${escrowId}`,
+          description: existing?.description ?? "On-chain StrataSurge escrow.",
+          ipfsCid: existing?.ipfsCid,
+          encryptedPayload: existing?.encryptedPayload,
+          disputeReason: existing?.disputeReason,
+          resolvedProviderAmount: existing?.resolvedProviderAmount,
+          resolvedClientRefund: existing?.resolvedClientRefund,
+          createdAt: existing?.createdAt ?? now,
+          settledAt: existing?.settledAt,
+          txSignature: existing?.txSignature,
+        } satisfies EscrowState;
+      });
+
+      const byPda = new Map<string, EscrowState>();
+      baseline.forEach((item) => byPda.set(item.publicKey, item));
+      mapped.forEach((item) => byPda.set(item.publicKey, item));
+      const merged = Array.from(byPda.values());
+
+      setEscrows(merged);
+      writeMetadata(merged);
+      return merged;
+    } catch {
+      // Fall back gracefully to cached/baseline state on transient RPC 429 errors
+      const local = readMetadata();
+      const byPda = new Map<string, EscrowState>();
+      baseline.forEach((item) => byPda.set(item.publicKey, item));
+      local.forEach((item) => byPda.set(item.publicKey, item));
+      const fallback = Array.from(byPda.values());
+      setEscrows(fallback);
+      return fallback;
+    } finally {
+      inFlightRef.current = false;
+      setLoading(false);
+    }
+  }, [activeWallet]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    const fetchKey = `${activeWallet}:${Boolean(program)}`;
+    if (lastFetchedWalletRef.current === fetchKey) return;
+    lastFetchedWalletRef.current = fetchKey;
+    void refreshFromChain();
+  }, [activeWallet, program, refreshFromChain]);
+
+  const saveTransactionMetadata = useCallback((updated: EscrowState) => {
+    const current = readMetadata().filter((item) => item.publicKey !== updated.publicKey);
+    writeMetadata([updated, ...current]);
+  }, []);
 
   const createEscrow = useCallback(
     async (input: CreateEscrowInput): Promise<EscrowState> => {
-      const clientPubkey =
-        wallet?.publicKey ?? new PublicKey(DEMO_CLIENT_PUBKEY);
+      const client = requireWallet();
+      if (!program || !connection) throw new Error("Connect your Phantom wallet on Devnet first.");
+
       const providerPk = safePublicKey(input.provider);
-      if (!providerPk) {
-        throw new Error("Invalid provider Solana public key.");
+      if (!providerPk) throw new Error("Invalid provider Solana public key.");
+      if (providerPk.equals(client)) {
+        throw new Error(
+          "Provider (Payee) wallet must be different from your connected Client (Payer) wallet"
+        );
       }
 
-      const escrowIdNum = Math.floor(1000 + Math.random() * 900000);
-      const [escrowPda, bump] = getEscrowStatePda(clientPubkey, escrowIdNum);
-      const [, vaultBump] = getVaultPda(escrowPda);
+      const { pda: configPda } = await ensureProtocolConfig();
+      const escrowIdNum = Math.floor(Date.now() % 900000000);
+      const [escrowPda, bump] = getEscrowStatePda(client, escrowIdNum);
+      const [vaultPda, vaultBump] = getVaultPda(escrowPda);
+      const clientUsdc = getAssociatedTokenAddressSync(USDC_MINT, client);
+      const amountRaw = Math.round(input.amountUsdc * USDC_BASE_UNIT);
+      const preInstructions = [];
 
-      const newEscrow: EscrowState = {
+      if (!(await connection.getAccountInfo(clientUsdc))) {
+        preInstructions.push(
+          createAssociatedTokenAccountInstruction(client, clientUsdc, client, USDC_MINT)
+        );
+      }
+
+      let txSignature: string;
+      try {
+        txSignature = await program.methods
+          .createEscrow(
+            new BN(escrowIdNum),
+            new BN(amountRaw),
+            new BN(Math.floor(input.deadlineTimestamp))
+          )
+          .accountsPartial({
+            client,
+            provider: providerPk,
+            config: configPda,
+            escrowState: escrowPda,
+            escrowVault: vaultPda,
+            clientUsdc,
+            usdcMint: USDC_MINT,
+            tokenProgram: TOKEN_PROGRAM_ID,
+            systemProgram: SystemProgram.programId,
+            rent: SYSVAR_RENT_PUBKEY,
+          })
+          .preInstructions(preInstructions)
+          .rpc();
+      } catch (error) {
+        throw new Error(
+          `Create escrow transaction failed on Devnet: ${error instanceof Error ? error.message : String(error)}`
+        );
+      }
+
+      const metadata: EscrowState = {
         publicKey: escrowPda.toBase58(),
         escrowId: String(escrowIdNum),
-        client: clientPubkey.toBase58(),
+        client: client.toBase58(),
         provider: providerPk.toBase58(),
         mint: USDC_MINT.toBase58(),
-        amount: Math.round(input.amountUsdc * USDC_BASE_UNIT),
+        amount: amountRaw,
         deadline: input.deadlineTimestamp,
         status: "Funded",
         deliverableHash: new Array(32).fill(0),
@@ -206,20 +557,38 @@ export function useEscrows() {
         title: input.title.trim(),
         description: input.description.trim(),
         createdAt: Math.floor(Date.now() / 1000),
-        txSignature: `ss${Date.now().toString(36)}Create${escrowIdNum}`,
+        txSignature,
       };
+      trackPda(metadata.publicKey);
+      saveTransactionMetadata(metadata);
 
-      persist([newEscrow, ...escrows]);
-      return newEscrow;
+      try {
+        const fresh = await refreshFromChain();
+        return fresh.find((item) => item.publicKey === metadata.publicKey) ?? metadata;
+      } catch {
+        persist([metadata, ...escrows.filter((item) => item.publicKey !== metadata.publicKey)]);
+        return metadata;
+      }
     },
-    [escrows, persist, wallet]
+    [
+      connection,
+      ensureProtocolConfig,
+      escrows,
+      persist,
+      program,
+      refreshFromChain,
+      requireWallet,
+      saveTransactionMetadata,
+    ]
   );
 
   const submitDeliverable = useCallback(
     async (input: SubmitDeliverableInput): Promise<EscrowState> => {
+      const client = requireWallet();
+      if (!program) throw new Error("Connect your Phantom wallet on Devnet first.");
       const target = escrows.find((item) => item.publicKey === input.escrowPublicKey);
       if (!target) throw new Error("Escrow not found.");
-      if (!wallet?.publicKey || wallet.publicKey.toBase58() !== target.provider) {
+      if (client.toBase58() !== target.provider) {
         throw new Error("The connected wallet must match the Provider wallet for this escrow.");
       }
       if (target.status !== "Funded" && target.status !== "Submitted") {
@@ -229,7 +598,6 @@ export function useEscrows() {
       const payloadToEncrypt = input.secretNote
         ? `${input.deliverableUrlOrContent}\n\n--- Provider Note ---\n${input.secretNote}`
         : input.deliverableUrlOrContent;
-
       const encrypted = await encryptDeliverable(payloadToEncrypt);
       const { padded, keyLen } = padEncryptedKey64(encrypted.rawKeyBytes);
 
@@ -248,116 +616,260 @@ export function useEscrows() {
           if (data.cid) ipfsCid = data.cid;
         }
       } catch {
-        // Offline / local fallback keeps deterministic CID
+        // IPFS is auxiliary metadata; the escrow state transition below remains on-chain.
       }
 
-      let updated: EscrowState | null = null;
-      const next = escrows.map((item) => {
-        if (item.publicKey !== input.escrowPublicKey) return item;
-        updated = {
-          ...item,
-          status: "Submitted",
-          deliverableHash: encrypted.deliverableHash,
-          encryptedKey: padded,
-          keyLen,
-          ipfsCid,
-          encryptedPayload: encrypted.encryptedPayload,
-          txSignature: `ss${Date.now().toString(36)}Submit`,
-        };
-        return updated;
-      });
+      const { pda: configPda } = await ensureProtocolConfig();
+      let txSignature: string;
+      try {
+        txSignature = await program.methods
+          .submitDeliverable(encrypted.deliverableHash, padded, keyLen)
+          .accountsPartial({
+            provider: client,
+            config: configPda,
+            escrowState: new PublicKey(target.publicKey),
+          })
+          .rpc();
+      } catch (error) {
+        throw new Error(
+          `Submit deliverable transaction failed on Devnet: ${error instanceof Error ? error.message : String(error)}`
+        );
+      }
 
-      if (!updated) throw new Error("Escrow not found.");
-      persist(next);
-      return updated;
+      const metadata = {
+        ...target,
+        status: "Submitted" as const,
+        deliverableHash: Array.from(encrypted.deliverableHash),
+        encryptedKey: padded,
+        keyLen,
+        ipfsCid,
+        encryptedPayload: encrypted.encryptedPayload,
+        txSignature,
+      };
+      saveTransactionMetadata(metadata);
+      try {
+        const fresh = await refreshFromChain();
+        return fresh.find((item) => item.publicKey === target.publicKey) ?? metadata;
+      } catch {
+        persist(escrows.map((item) => (item.publicKey === target.publicKey ? metadata : item)));
+        return metadata;
+      }
     },
-    [escrows, persist, wallet]
+    [
+      ensureProtocolConfig,
+      escrows,
+      persist,
+      program,
+      refreshFromChain,
+      requireWallet,
+      saveTransactionMetadata,
+    ]
   );
 
   const approveAndUnlock = useCallback(
     async (escrowPublicKey: string): Promise<EscrowState> => {
-      let updated: EscrowState | null = null;
-      const next = escrows.map((item) => {
-        if (item.publicKey !== escrowPublicKey) return item;
-        if (!wallet?.publicKey || wallet.publicKey.toBase58() !== item.client) {
-          throw new Error("The connected wallet must match the Client wallet for this escrow.");
-        }
-        updated = {
-          ...item,
-          status: "Completed",
-          settledAt: Math.floor(Date.now() / 1000),
-          txSignature: `ss${Date.now().toString(36)}Unlock`,
-        };
-        return updated;
-      });
-      if (!updated) throw new Error("Escrow not found.");
-      persist(next);
-      return updated;
+      const client = requireWallet();
+      if (!program || !connection) throw new Error("Connect your Phantom wallet on Devnet first.");
+      const target = escrows.find((item) => item.publicKey === escrowPublicKey);
+      if (!target) throw new Error("Escrow not found.");
+      if (client.toBase58() !== target.client) {
+        throw new Error("The connected wallet must match the Client wallet for this escrow.");
+      }
+
+      const { pda: configPda, config } = await ensureProtocolConfig();
+      const escrowPk = new PublicKey(target.publicKey);
+      const vaultPda = getVaultPda(escrowPk)[0];
+      const providerPk = new PublicKey(target.provider);
+      const treasuryPk = asPublicKey(config.treasury);
+      if (!treasuryPk) throw new Error("Devnet ProtocolConfig treasury is invalid.");
+
+      const providerUsdc = getAssociatedTokenAddressSync(USDC_MINT, providerPk);
+      const treasuryUsdc = getAssociatedTokenAddressSync(USDC_MINT, treasuryPk);
+      const preInstructions = [];
+      if (!(await connection.getAccountInfo(providerUsdc))) {
+        preInstructions.push(
+          createAssociatedTokenAccountInstruction(client, providerUsdc, providerPk, USDC_MINT)
+        );
+      }
+      if (!(await connection.getAccountInfo(treasuryUsdc))) {
+        preInstructions.push(
+          createAssociatedTokenAccountInstruction(client, treasuryUsdc, treasuryPk, USDC_MINT)
+        );
+      }
+
+      let txSignature: string;
+      try {
+        txSignature = await program.methods
+          .approveAndUnlock()
+          .accountsPartial({
+            client,
+            config: configPda,
+            escrowState: escrowPk,
+            escrowVault: vaultPda,
+            providerUsdc,
+            treasuryUsdc,
+            usdcMint: USDC_MINT,
+            tokenProgram: TOKEN_PROGRAM_ID,
+          })
+          .preInstructions(preInstructions)
+          .rpc();
+      } catch (error) {
+        throw new Error(
+          `Unlock transaction failed on Devnet: ${error instanceof Error ? error.message : String(error)}`
+        );
+      }
+
+      const metadata = {
+        ...target,
+        status: "Completed" as const,
+        settledAt: Math.floor(Date.now() / 1000),
+        txSignature,
+      };
+      saveTransactionMetadata(metadata);
+      try {
+        const fresh = await refreshFromChain();
+        return fresh.find((item) => item.publicKey === target.publicKey) ?? metadata;
+      } catch {
+        persist(escrows.map((item) => (item.publicKey === target.publicKey ? metadata : item)));
+        return metadata;
+      }
     },
-    [escrows, persist, wallet]
+    [
+      connection,
+      ensureProtocolConfig,
+      escrows,
+      persist,
+      program,
+      refreshFromChain,
+      requireWallet,
+      saveTransactionMetadata,
+    ]
   );
 
   const cancelExpiredEscrow = useCallback(
     async (escrowPublicKey: string): Promise<EscrowState> => {
-      let updated: EscrowState | null = null;
-      const next = escrows.map((item) => {
-        if (item.publicKey !== escrowPublicKey) return item;
-        if (!wallet?.publicKey || wallet.publicKey.toBase58() !== item.client) {
-          throw new Error("The connected wallet must match the Client wallet for this escrow.");
-        }
-        if (item.status !== "Funded" || Math.floor(Date.now() / 1000) <= item.deadline) {
-          throw new Error("Cancellation is available only to the Client after the escrow deadline.");
-        }
-        updated = {
-          ...item,
-          status: "Cancelled",
-          settledAt: Math.floor(Date.now() / 1000),
-          txSignature: `ss${Date.now().toString(36)}Cancel`,
-        };
-        return updated;
-      });
-      if (!updated) throw new Error("Escrow not found.");
-      persist(next);
-      return updated;
+      const client = requireWallet();
+      if (!program || !connection) throw new Error("Connect your Phantom wallet on Devnet first.");
+      const target = escrows.find((item) => item.publicKey === escrowPublicKey);
+      if (!target) throw new Error("Escrow not found.");
+      if (client.toBase58() !== target.client) {
+        throw new Error("The connected wallet must match the Client wallet for this escrow.");
+      }
+      if (Math.floor(Date.now() / 1000) <= target.deadline) {
+        throw new Error("Cancellation is available only to the Client after the escrow deadline.");
+      }
+
+      const { pda: configPda } = await ensureProtocolConfig();
+      const escrowPk = new PublicKey(target.publicKey);
+      const vaultPda = getVaultPda(escrowPk)[0];
+      const clientUsdc = getAssociatedTokenAddressSync(USDC_MINT, client);
+      const preInstructions = [];
+      if (!(await connection.getAccountInfo(clientUsdc))) {
+        preInstructions.push(
+          createAssociatedTokenAccountInstruction(client, clientUsdc, client, USDC_MINT)
+        );
+      }
+
+      let txSignature: string;
+      try {
+        txSignature = await program.methods
+          .cancelExpiredEscrow()
+          .accountsPartial({
+            client,
+            config: configPda,
+            escrowState: escrowPk,
+            escrowVault: vaultPda,
+            clientUsdc,
+            usdcMint: USDC_MINT,
+            tokenProgram: TOKEN_PROGRAM_ID,
+          })
+          .preInstructions(preInstructions)
+          .rpc();
+      } catch (error) {
+        throw new Error(
+          `Cancel transaction failed on Devnet: ${error instanceof Error ? error.message : String(error)}`
+        );
+      }
+
+      const metadata = {
+        ...target,
+        status: "Cancelled" as const,
+        settledAt: Math.floor(Date.now() / 1000),
+        txSignature,
+      };
+      saveTransactionMetadata(metadata);
+      try {
+        const fresh = await refreshFromChain();
+        return fresh.find((item) => item.publicKey === target.publicKey) ?? metadata;
+      } catch {
+        persist(escrows.map((item) => (item.publicKey === target.publicKey ? metadata : item)));
+        return metadata;
+      }
     },
-    [escrows, persist, wallet]
+    [
+      connection,
+      ensureProtocolConfig,
+      escrows,
+      persist,
+      program,
+      refreshFromChain,
+      requireWallet,
+      saveTransactionMetadata,
+    ]
   );
 
   const raiseDispute = useCallback(
     async (escrowPublicKey: string, reason: string): Promise<EscrowState> => {
-      let updated: EscrowState | null = null;
-      const next = escrows.map((item) => {
-        if (item.publicKey !== escrowPublicKey) return item;
-        if (!wallet?.publicKey || (wallet.publicKey.toBase58() !== item.client && wallet.publicKey.toBase58() !== item.provider)) {
-          throw new Error("The connected wallet must match the Client or Provider wallet for this escrow.");
-        }
-        if (item.status !== "Submitted") {
-          throw new Error("A dispute can only be raised after deliverable submission.");
-        }
-        updated = {
-          ...item,
-          status: "Disputed",
-          disputeReason: reason.trim() || "Dispute raised by counterparty.",
-          txSignature: `ss${Date.now().toString(36)}Dispute`,
-        };
-        return updated;
-      });
-      if (!updated) throw new Error("Escrow not found.");
-      persist(next);
-      return updated;
+      const caller = requireWallet();
+      if (!program) throw new Error("Connect your Phantom wallet on Devnet first.");
+      const target = escrows.find((item) => item.publicKey === escrowPublicKey);
+      if (!target) throw new Error("Escrow not found.");
+      if (caller.toBase58() !== target.client && caller.toBase58() !== target.provider) {
+        throw new Error("The connected wallet must match the Client or Provider wallet for this escrow.");
+      }
+      if (target.status !== "Submitted") {
+        throw new Error("A dispute can only be raised after deliverable submission.");
+      }
+
+      let txSignature: string;
+      try {
+        txSignature = await program.methods
+          .raiseDispute()
+          .accountsPartial({
+            caller,
+            escrowState: new PublicKey(target.publicKey),
+          })
+          .rpc();
+      } catch (error) {
+        throw new Error(
+          `Dispute transaction failed on Devnet: ${error instanceof Error ? error.message : String(error)}`
+        );
+      }
+
+      const metadata = {
+        ...target,
+        status: "Disputed" as const,
+        disputeReason: reason.trim() || "Dispute raised by counterparty.",
+        txSignature,
+      };
+      saveTransactionMetadata(metadata);
+      try {
+        const fresh = await refreshFromChain();
+        return fresh.find((item) => item.publicKey === target.publicKey) ?? metadata;
+      } catch {
+        persist(escrows.map((item) => (item.publicKey === target.publicKey ? metadata : item)));
+        return metadata;
+      }
     },
-    [escrows, persist, wallet]
+    [escrows, persist, program, refreshFromChain, requireWallet, saveTransactionMetadata]
   );
 
   const requestModifications = useCallback(
     async (escrowPublicKey: string): Promise<EscrowState> => {
-      if (!wallet?.publicKey) {
-        throw new Error("Connect the Client wallet before requesting modifications.");
-      }
-      const clientWallet = wallet.publicKey.toBase58();
+      const client = requireWallet();
       const item = escrows.find((escrow) => escrow.publicKey === escrowPublicKey);
       if (!item) throw new Error("Escrow not found.");
-      if (clientWallet !== item.client) {
+      if (client.toBase58() !== item.client) {
         throw new Error("The connected wallet must match the Client wallet for this escrow.");
       }
       if (item.status !== "Submitted") {
@@ -365,51 +877,120 @@ export function useEscrows() {
       }
       return item;
     },
-    [escrows, wallet]
+    [escrows, requireWallet]
   );
 
   const resolveDispute = useCallback(
     async (input: ResolveDisputeInput): Promise<EscrowState> => {
-      let updated: EscrowState | null = null;
-      const next = escrows.map((item) => {
-        if (item.publicKey !== input.escrowPublicKey) return item;
-        const rawProviderAward = Math.min(
-          item.amount,
-          Math.max(0, Math.round(input.providerAwardUsdc * USDC_BASE_UNIT))
-        );
-        const fee = Math.floor(
-          (rawProviderAward * PROTOCOL_FEE_BPS) / BPS_DENOMINATOR
-        );
-        const netProvider = rawProviderAward - fee;
-        const clientRefund = item.amount - rawProviderAward;
+      const arbitrator = requireWallet();
+      if (!program || !connection) throw new Error("Connect your Phantom wallet on Devnet first.");
+      const target = escrows.find((item) => item.publicKey === input.escrowPublicKey);
+      if (!target) throw new Error("Escrow not found.");
 
-        updated = {
-          ...item,
-          status: "Resolved",
-          resolvedProviderAmount: netProvider,
-          resolvedClientRefund: clientRefund,
-          settledAt: Math.floor(Date.now() / 1000),
-          txSignature: `ss${Date.now().toString(36)}Resolve`,
-        };
-        return updated;
-      });
-      if (!updated) throw new Error("Escrow not found.");
-      persist(next);
-      return updated;
+      const { pda: configPda, config } = await ensureProtocolConfig();
+      const configuredArbitrator = asPublicKey(config.arbitrator);
+      if (!configuredArbitrator || !configuredArbitrator.equals(arbitrator)) {
+        throw new Error("The connected wallet is not the configured Devnet arbitrator for this escrow.");
+      }
+
+      const escrowPk = new PublicKey(target.publicKey);
+      const vaultPda = getVaultPda(escrowPk)[0];
+      const providerPk = new PublicKey(target.provider);
+      const clientPk = new PublicKey(target.client);
+      const treasuryPk = asPublicKey(config.treasury);
+      if (!treasuryPk) throw new Error("Devnet ProtocolConfig treasury is invalid.");
+
+      const rawProviderAward = Math.min(
+        target.amount,
+        Math.max(0, Math.round(input.providerAwardUsdc * USDC_BASE_UNIT))
+      );
+      const clientRefund = target.amount - rawProviderAward;
+      const providerUsdc = getAssociatedTokenAddressSync(USDC_MINT, providerPk);
+      const clientUsdc = getAssociatedTokenAddressSync(USDC_MINT, clientPk);
+      const treasuryUsdc = getAssociatedTokenAddressSync(USDC_MINT, treasuryPk);
+      const preInstructions = [];
+
+      if (!(await connection.getAccountInfo(providerUsdc))) {
+        preInstructions.push(
+          createAssociatedTokenAccountInstruction(arbitrator, providerUsdc, providerPk, USDC_MINT)
+        );
+      }
+      if (!(await connection.getAccountInfo(clientUsdc))) {
+        preInstructions.push(
+          createAssociatedTokenAccountInstruction(arbitrator, clientUsdc, clientPk, USDC_MINT)
+        );
+      }
+      if (!(await connection.getAccountInfo(treasuryUsdc))) {
+        preInstructions.push(
+          createAssociatedTokenAccountInstruction(arbitrator, treasuryUsdc, treasuryPk, USDC_MINT)
+        );
+      }
+
+      let txSignature: string;
+      try {
+        txSignature = await program.methods
+          .resolveDispute(new BN(rawProviderAward), new BN(clientRefund), input.releaseKey)
+          .accountsPartial({
+            arbitrator,
+            client: clientPk,
+            config: configPda,
+            escrowState: escrowPk,
+            escrowVault: vaultPda,
+            providerUsdc,
+            clientUsdc,
+            treasuryUsdc,
+            usdcMint: USDC_MINT,
+            tokenProgram: TOKEN_PROGRAM_ID,
+          })
+          .preInstructions(preInstructions)
+          .rpc();
+      } catch (error) {
+        throw new Error(
+          `Resolve dispute transaction failed on Devnet: ${error instanceof Error ? error.message : String(error)}`
+        );
+      }
+
+      const fee = Math.floor((rawProviderAward * PROTOCOL_FEE_BPS) / 10_000);
+      const metadata = {
+        ...target,
+        status: "Resolved" as const,
+        resolvedProviderAmount: rawProviderAward - fee,
+        resolvedClientRefund: clientRefund,
+        settledAt: Math.floor(Date.now() / 1000),
+        txSignature,
+      };
+      saveTransactionMetadata(metadata);
+      try {
+        const fresh = await refreshFromChain();
+        return fresh.find((item) => item.publicKey === target.publicKey) ?? metadata;
+      } catch {
+        persist(escrows.map((item) => (item.publicKey === target.publicKey ? metadata : item)));
+        return metadata;
+      }
     },
-    [escrows, persist]
+    [
+      connection,
+      ensureProtocolConfig,
+      escrows,
+      persist,
+      program,
+      refreshFromChain,
+      requireWallet,
+      saveTransactionMetadata,
+    ]
   );
 
-  const resetDemoData = useCallback(() => {
-    const seeded = createSeedEscrows();
-    persist(seeded);
-  }, [persist]);
+  const resetDemoData = useCallback(async () => {
+    if (!program) {
+      persist([]);
+      return;
+    }
+    await refreshFromChain();
+  }, [persist, program, refreshFromChain]);
 
   const getEscrowById = useCallback(
     (idOrPubkey: string): EscrowState | undefined =>
-      escrows.find(
-        (e) => e.publicKey === idOrPubkey || e.escrowId === idOrPubkey
-      ),
+      escrows.find((e) => e.publicKey === idOrPubkey || e.escrowId === idOrPubkey),
     [escrows]
   );
 
@@ -427,5 +1008,6 @@ export function useEscrows() {
     requestModifications,
     getEscrowById,
     resetDemoData,
+    refreshEscrows: refreshFromChain,
   };
 }
