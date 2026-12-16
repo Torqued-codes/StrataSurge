@@ -55,6 +55,7 @@ export default function EscrowDetailPage() {
   const {
     getEscrowById,
     submitDeliverable,
+    requestModifications,
     approveAndUnlock,
     cancelExpiredEscrow,
     raiseDispute,
@@ -124,14 +125,15 @@ export default function EscrowDetailPage() {
     escrow.status === "Completed" || escrow.status === "Resolved";
   const keyHex = bytesToHex(escrow.encryptedKey.slice(0, escrow.keyLen || 32));
   const breakdown = calculateFeeBreakdown(escrow.amount / USDC_BASE_UNIT);
-  const isClientView = Boolean(connectedWallet && connectedWallet === escrow.client);
+  const isRawClient = Boolean(connectedWallet && connectedWallet === escrow.client);
   const isProviderView = Boolean(connectedWallet && connectedWallet === escrow.provider);
+  const isClientView = isRawClient && !isProviderView;
   const isObserverView = !isClientView && !isProviderView;
   const isArbitratorView = Boolean(connectedWallet && connectedWallet === config.arbitrator);
   const isRevisionRequested = Boolean(
     escrow.status === "Submitted" &&
     latestMetadata?.revisionRequests.length &&
-    (latestMetadata.timeline.at(-1)?.type === "revision_requested")
+    latestMetadata.timeline.at(-1)?.type === "revision_requested"
   );
   const isPastDeadline = Math.floor(Date.now() / 1000) > escrow.deadline;
 
@@ -295,6 +297,8 @@ export default function EscrowDetailPage() {
             </div>
           </Card>
 
+          {!isProviderView && (
+          <>
           {/* Unlocked Decryption Key Vault */}
           <Card
             elevated
@@ -412,12 +416,12 @@ export default function EscrowDetailPage() {
             )}
             {!isClientView && (
               <div className="rounded-lg border border-[#3BA7F2]/20 bg-white/70 p-3.5 text-xs text-[#476C9B]">
-                {isProviderView
-                  ? "Provider view: Client-only AES-256 key unseal controls are hidden."
-                  : "Observer view: protected key material and client settlement controls remain gated."}
+                Observer view: protected key material and client settlement controls remain gated.
               </div>
             )}
           </Card>
+          </>
+          )}
 
         </div>
 
@@ -451,6 +455,19 @@ export default function EscrowDetailPage() {
                     <p className="mt-2 whitespace-pre-wrap text-xs leading-relaxed text-[#1E4E8C]">
                       {currentMetadata.releaseNotes || "No release notes were supplied."}
                     </p>
+                  </div>
+                  <div className="rounded-lg border border-[#3BA7F2]/20 bg-white p-3.5">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#476C9B]">Deliverable Metadata</div>
+                    <div className="mt-2 space-y-1.5 text-xs text-[#1E4E8C]">
+                      <div className="flex items-start justify-between gap-3">
+                        <span className="text-[#476C9B]">Escrow</span>
+                        <span className="font-mono font-semibold">#{currentMetadata.escrowId}</span>
+                      </div>
+                      <div className="flex items-start justify-between gap-3">
+                        <span className="text-[#476C9B]">SHA-256</span>
+                        <span className="max-w-[70%] break-all text-right font-mono font-semibold">0x{currentMetadata.deliverableHash}</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
               ) : (

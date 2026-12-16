@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useWallet } from "@solana/wallet-adapter-react";
 import { Shield, ArrowRight } from "lucide-react";
 import {
   DEMO_PROVIDER_PUBKEY,
@@ -29,6 +30,7 @@ export function CreateEscrowForm({
   onChangePreview,
 }: CreateEscrowFormProps) {
   const router = useRouter();
+  const { publicKey } = useWallet();
   const { usdcInrRate } = useFxRate();
   const [provider, setProvider] = useState(DEMO_PROVIDER_PUBKEY);
   const [title, setTitle] = useState("");
@@ -73,6 +75,12 @@ export function CreateEscrowForm({
 
     if (!safePublicKey(provider)) {
       setError("Enter a valid Solana base58 public key for the Provider.");
+      return;
+    }
+    if (publicKey && provider.trim() === publicKey.toBase58()) {
+      setError(
+        "Provider (Payee) wallet must be different from your connected Client (Payer) wallet"
+      );
       return;
     }
     if (!title.trim()) {

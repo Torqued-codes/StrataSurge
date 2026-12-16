@@ -57,7 +57,7 @@ export function SubmitDeliverableModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B3D91]/35 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#090B0A] p-4 backdrop-blur-sm" style={{ backgroundImage: "linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px)", backgroundSize: "32px 32px" }}
       role="dialog"
       aria-modal="true"
       aria-labelledby="submit-deliverable-title"

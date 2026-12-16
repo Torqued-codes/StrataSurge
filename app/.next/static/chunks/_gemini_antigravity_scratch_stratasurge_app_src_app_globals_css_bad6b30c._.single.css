@@ -1271,6 +1271,10 @@
     max-width: var(--container-7xl);
   }
 
+  .max-w-\[70\%\] {
+    max-width: 70%;
+  }
+
   .max-w-lg {
     max-width: var(--container-lg);
   }
@@ -1830,6 +1834,10 @@
     background-color: lab(85.0398% -34.7574 -1.63046 / .45);
   }
 
+  .bg-\[\#090B0A\] {
+    background-color: #090b0a;
+  }
+
   .bg-\[\#476C9B\] {
     background-color: #476c9b;
   }
@@ -1990,8 +1998,8 @@
     background-color: var(--color-zinc-500);
   }
 
-  .object-cover {
-    object-fit: cover;
+  .object-contain {
+    object-fit: contain;
   }
 
   .p-1 {
