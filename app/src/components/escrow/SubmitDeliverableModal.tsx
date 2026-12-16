@@ -11,6 +11,8 @@ interface SubmitDeliverableModalProps {
   onSubmit: (payload: {
     deliverableUrlOrContent: string;
     secretNote?: string;
+    stagingUrl?: string;
+    releaseNotes?: string;
   }) => Promise<void>;
 }
 
@@ -21,6 +23,8 @@ export function SubmitDeliverableModal({
 }: SubmitDeliverableModalProps) {
   const [content, setContent] = useState("");
   const [secretNote, setSecretNote] = useState("");
+  const [stagingUrl, setStagingUrl] = useState("");
+  const [releaseNotes, setReleaseNotes] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -38,6 +42,8 @@ export function SubmitDeliverableModal({
       await onSubmit({
         deliverableUrlOrContent: content.trim(),
         secretNote: secretNote.trim() || undefined,
+        stagingUrl: stagingUrl.trim() || undefined,
+        releaseNotes: releaseNotes.trim() || undefined,
       });
       onClose();
     } catch (err) {
@@ -93,6 +99,32 @@ export function SubmitDeliverableModal({
             mono
             hint="This payload is encrypted locally before pinning to IPFS."
           />
+
+          <Input
+            label="Staging / Preview URL (Optional)"
+            value={stagingUrl}
+            onChange={(e) => setStagingUrl(e.target.value)}
+            placeholder="https://staging.example.com/escrow-1001"
+            mono
+            hint="Give the Client a live test environment to verify before unlock."
+          />
+
+          <div className="space-y-1.5">
+            <label
+              htmlFor="release-notes"
+              className="block text-xs font-semibold uppercase tracking-wider text-[#0B3D91]/80"
+            >
+              Release Notes / Test Checklist (Optional)
+            </label>
+            <textarea
+              id="release-notes"
+              rows={4}
+              value={releaseNotes}
+              onChange={(e) => setReleaseNotes(e.target.value)}
+              placeholder="List completed acceptance criteria, test steps, known limitations, and release notes..."
+              className="w-full rounded-lg border border-[#3BA7F2]/35 bg-white px-3.5 py-2.5 text-xs text-[#0B3D91] placeholder-[#476C9B]/60 focus:border-[#3BA7F2] focus:outline-none focus:ring-2 focus:ring-[#3BA7F2]/25"
+            />
+          </div>
 
           <div className="space-y-1.5">
             <label
