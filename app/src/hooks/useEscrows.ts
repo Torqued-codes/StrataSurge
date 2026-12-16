@@ -217,6 +217,15 @@ export function useEscrows() {
 
   const submitDeliverable = useCallback(
     async (input: SubmitDeliverableInput): Promise<EscrowState> => {
+      const target = escrows.find((item) => item.publicKey === input.escrowPublicKey);
+      if (!target) throw new Error("Escrow not found.");
+      if (!wallet?.publicKey || wallet.publicKey.toBase58() !== target.provider) {
+        throw new Error("The connected wallet must match the Provider wallet for this escrow.");
+      }
+      if (target.status !== "Funded" && target.status !== "Submitted") {
+        throw new Error("This escrow is not accepting a deliverable submission.");
+      }
+
       const payloadToEncrypt = input.secretNote
         ? `${input.deliverableUrlOrContent}\n\n--- Provider Note ---\n${input.secretNote}`
         : input.deliverableUrlOrContent;
@@ -262,7 +271,7 @@ export function useEscrows() {
       persist(next);
       return updated;
     },
-    [escrows, persist]
+    [escrows, persist, wallet]
   );
 
   const approveAndUnlock = useCallback(
@@ -270,6 +279,9 @@ export function useEscrows() {
       let updated: EscrowState | null = null;
       const next = escrows.map((item) => {
         if (item.publicKey !== escrowPublicKey) return item;
+        if (!wallet?.publicKey || wallet.publicKey.toBase58() !== item.client) {
+          throw new Error("The connected wallet must match the Client wallet for this escrow.");
+        }
         updated = {
           ...item,
           status: "Completed",
@@ -282,7 +294,7 @@ export function useEscrows() {
       persist(next);
       return updated;
     },
-    [escrows, persist]
+    [escrows, persist, wallet]
   );
 
   const cancelExpiredEscrow = useCallback(
@@ -290,6 +302,12 @@ export function useEscrows() {
       let updated: EscrowState | null = null;
       const next = escrows.map((item) => {
         if (item.publicKey !== escrowPublicKey) return item;
+        if (!wallet?.publicKey || wallet.publicKey.toBase58() !== item.client) {
+          throw new Error("The connected wallet must match the Client wallet for this escrow.");
+        }
+        if (item.status !== "Funded" || Math.floor(Date.now() / 1000) <= item.deadline) {
+          throw new Error("Cancellation is available only to the Client after the escrow deadline.");
+        }
         updated = {
           ...item,
           status: "Cancelled",
@@ -302,7 +320,7 @@ export function useEscrows() {
       persist(next);
       return updated;
     },
-    [escrows, persist]
+    [escrows, persist, wallet]
   );
 
   const raiseDispute = useCallback(
@@ -310,6 +328,12 @@ export function useEscrows() {
       let updated: EscrowState | null = null;
       const next = escrows.map((item) => {
         if (item.publicKey !== escrowPublicKey) return item;
+        if (!wallet?.publicKey || (wallet.publicKey.toBase58() !== item.client && wallet.publicKey.toBase58() !== item.provider)) {
+          throw new Error("The connected wallet must match the Client or Provider wallet for this escrow.");
+        }
+        if (item.status !== "Submitted") {
+          throw new Error("A dispute can only be raised after deliverable submission.");
+        }
         updated = {
           ...item,
           status: "Disputed",
@@ -322,7 +346,26 @@ export function useEscrows() {
       persist(next);
       return updated;
     },
-    [escrows, persist]
+    [escrows, persist, wallet]
+  );
+
+  const requestModifications = useCallback(
+    async (escrowPublicKey: string): Promise<EscrowState> => {
+      if (!wallet?.publicKey) {
+        throw new Error("Connect the Client wallet before requesting modifications.");
+      }
+      const clientWallet = wallet.publicKey.toBase58();
+      const item = escrows.find((escrow) => escrow.publicKey === escrowPublicKey);
+      if (!item) throw new Error("Escrow not found.");
+      if (clientWallet !== item.client) {
+        throw new Error("The connected wallet must match the Client wallet for this escrow.");
+      }
+      if (item.status !== "Submitted") {
+        throw new Error("Modifications can only be requested while the deliverable is Submitted.");
+      }
+      return item;
+    },
+    [escrows, wallet]
   );
 
   const resolveDispute = useCallback(
@@ -381,6 +424,7 @@ export function useEscrows() {
     cancelExpiredEscrow,
     raiseDispute,
     resolveDispute,
+    requestModifications,
     getEscrowById,
     resetDemoData,
   };
