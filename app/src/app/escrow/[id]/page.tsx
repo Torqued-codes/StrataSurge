@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import {
@@ -13,6 +13,9 @@ import {
   Unlock,
   UploadCloud,
   XCircle,
+  ExternalLink,
+  ClipboardEdit,
+  FileCheck2,
 } from "lucide-react";
 import { useEscrows } from "@/hooks/useEscrows";
 import type { EscrowState } from "@/types/escrow";
@@ -32,6 +35,15 @@ import { SubmitDeliverableModal } from "@/components/escrow/SubmitDeliverableMod
 import { SettlementReceipt } from "@/components/escrow/SettlementReceipt";
 import { VaultDial } from "@/components/escrow/VaultDial";
 import { DisputeModal } from "@/components/escrow/DisputeModal";
+import { RequestModificationsModal } from "@/components/escrow/RequestModificationsModal";
+import { useStratasurgeProgram } from "@/hooks/useStratasurgeProgram";
+import { useProtocolConfig } from "@/hooks/useProtocolConfig";
+import {
+  getDeliverableMetadata,
+  getLatestDeliverableMetadata,
+  requestDeliverableModifications,
+  saveDeliverableSubmissionMetadata,
+} from "@/lib/deliverableMetadata";
 import { useFxRate } from "@/context/FxRateContext";
 
 const STEPPER = ["Funded", "Submitted", "Review / Dispute", "Settled"] as const;
@@ -46,15 +58,18 @@ export default function EscrowDetailPage() {
     approveAndUnlock,
     cancelExpiredEscrow,
     raiseDispute,
-    activeWallet,
-    isWalletConnected,
   } = useEscrows();
   const { usdcInrRate } = useFxRate();
+  const { wallet } = useStratasurgeProgram();
+  const { config } = useProtocolConfig();
+  const connectedWallet = wallet?.publicKey?.toBase58() ?? null;
 
   const escrow = getEscrowById(escrowIdParam);
 
   const [submitModalOpen, setSubmitModalOpen] = useState(false);
   const [disputeModalOpen, setDisputeModalOpen] = useState(false);
+  const [revisionModalOpen, setRevisionModalOpen] = useState(false);
+  const [metadataVersion, setMetadataVersion] = useState(0);
   const [decryptedText, setDecryptedText] = useState<string | null>(null);
   const [decrypting, setDecrypting] = useState(false);
   const [copiedKey, setCopiedKey] = useState(false);
@@ -96,6 +111,23 @@ export default function EscrowDetailPage() {
   const hashHex = bytesToHex(escrow.deliverableHash);
   const keyHex = bytesToHex(escrow.encryptedKey.slice(0, escrow.keyLen || 32));
   const breakdown = calculateFeeBreakdown(escrow.amount / USDC_BASE_UNIT);
+  const isClientView = Boolean(connectedWallet && connectedWallet === escrow.client);
+  const isProviderView = Boolean(connectedWallet && connectedWallet === escrow.provider);
+  const isObserverView = !isClientView && !isProviderView;
+  const isArbitratorView = Boolean(connectedWallet && connectedWallet === config.arbitrator);
+  const [currentMetadata, setCurrentMetadata] = useState<ReturnType<typeof getDeliverableMetadata>>(null);
+  const [latestMetadata, setLatestMetadata] = useState<ReturnType<typeof getLatestDeliverableMetadata>>(null);
+
+  useEffect(() => {
+    setCurrentMetadata(getDeliverableMetadata(escrow.escrowId, hashHex));
+    setLatestMetadata(getLatestDeliverableMetadata(escrow.escrowId));
+  }, [escrow.escrowId, hashHex, metadataVersion]);
+  const isRevisionRequested = Boolean(
+    escrow.status === "Submitted" &&
+    latestMetadata?.revisionRequests.length &&
+    (latestMetadata.timeline.at(-1)?.type === "revision_requested")
+  );
+  const isPastDeadline = Math.floor(Date.now() / 1000) > escrow.deadline;
 
   const handleDecrypt = async () => {
     setDecrypting(true);
@@ -115,8 +147,6 @@ export default function EscrowDetailPage() {
       setDecrypting(false);
     }
   };
-
-  const isSeededDemoEscrow = ["1001", "1002", "1003", "1004"].includes(escrow.escrowId);
 
   const handleCopyKey = async () => {
     await navigator.clipboard.writeText(keyHex);
@@ -282,7 +312,8 @@ export default function EscrowDetailPage() {
               </span>
             </div>
 
-            <VaultDial
+            {isClientView && (
+              <VaultDial
               mode={escrow.status === "Submitted" ? "authorize" : "unseal"}
               disabledReason={
                 escrow.status === "Funded"
@@ -295,8 +326,8 @@ export default function EscrowDetailPage() {
                 const currentStatus = escrow.status;
 
                 if (currentStatus === "Submitted") {
-                  if (!isSeededDemoEscrow && isWalletConnected && activeWallet !== escrow.client) {
-                    throw new Error("The connected wallet does not match the Client (Payer) wallet for this escrow.");
+                  if (!isClientView) {
+                    throw new Error("Only the connected Client wallet can authorize and unlock this vault.");
                   }
 
                   const updated = await approveAndUnlock(escrow.publicKey);
@@ -316,12 +347,8 @@ export default function EscrowDetailPage() {
                 }
 
                 if (currentStatus === "Completed") {
-                  const demoMode = !isWalletConnected;
-                  const liveAuthorizedWallet =
-                    activeWallet === escrow.client || activeWallet === escrow.provider;
-
-                  if (!demoMode && !isSeededDemoEscrow && !liveAuthorizedWallet) {
-                    throw new Error("The connected wallet must match the Client (Payer) or Provider (Merchant) wallet for this completed escrow.");
+                  if (!isClientView && !isProviderView && !isArbitratorView) {
+                    throw new Error("This completed vault is read-only for observer wallets.");
                   }
                   return;
                 }
@@ -375,13 +402,76 @@ export default function EscrowDetailPage() {
                   )}
                 </div>
               }
-            />
+              />
+            )}
+            {!isClientView && (
+              <div className="rounded-lg border border-[#3BA7F2]/20 bg-white/70 p-3.5 text-xs text-[#476C9B]">
+                {isProviderView
+                  ? "Provider view: Client-only AES-256 key unseal controls are hidden."
+                  : "Observer view: protected key material and client settlement controls remain gated."}
+              </div>
+            )}
           </Card>
 
         </div>
 
         {/* Right: Role-Aware Action Panels */}
         <div className="lg:col-span-5 space-y-6">
+          {isClientView && escrow.status === "Submitted" && (
+            <Card elevated className="p-5 space-y-4">
+              <div className="flex items-center gap-2 border-b border-[#3BA7F2]/20 pb-3">
+                <FileCheck2 className="h-4 w-4 text-[#3BA7F2]" />
+                <h2 className="text-sm font-semibold text-[#0B3D91]">Pre-Unlock Verification Preview</h2>
+              </div>
+              {currentMetadata ? (
+                <div className="space-y-3">
+                  <div className="rounded-lg border border-[#3BA7F2]/25 bg-[#E8F6FF]/70 p-3.5">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#476C9B]">Staging / Preview</div>
+                    {currentMetadata.stagingUrl ? (
+                      <a
+                        href={currentMetadata.stagingUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mt-2 inline-flex items-center gap-1.5 break-all text-xs font-semibold text-[#0B3D91] hover:text-[#3BA7F2]"
+                      >
+                        Test Staging <ExternalLink className="h-3 w-3 shrink-0" />
+                      </a>
+                    ) : (
+                      <p className="mt-2 text-xs text-[#476C9B]">No staging URL was supplied by the Provider.</p>
+                    )}
+                  </div>
+                  <div className="rounded-lg border border-[#3BA7F2]/20 bg-white p-3.5">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#476C9B]">Release Notes / Test Checklist</div>
+                    <p className="mt-2 whitespace-pre-wrap text-xs leading-relaxed text-[#1E4E8C]">
+                      {currentMetadata.releaseNotes || "No release notes were supplied."}
+                    </p>
+                  </div>
+                </div>
+              ) : (
+                <div className="rounded-lg border border-[#F59E0B]/35 bg-[#F59E0B]/10 p-3.5 text-xs text-[#92400E]">
+                  No client-side staging metadata was recorded for this submission. Verify the encrypted deliverable details before unlocking.
+                </div>
+              )}
+            </Card>
+          )}
+
+          {escrow.status === "Disputed" && (
+            <Card elevated className="p-5 space-y-3">
+              <div className="flex items-center gap-2">
+                <AlertTriangle className="h-4 w-4 text-[#B45309]" />
+                <h2 className="text-sm font-semibold text-[#0B3D91]">Vault Frozen in Dispute</h2>
+              </div>
+              <p className="text-xs leading-relaxed text-[#1E4E8C]">{escrow.disputeReason}</p>
+              {isArbitratorView && (
+                <Link href="/arbitrator" className="block pt-1">
+                  <Button variant="secondary" size="md" className="w-full">
+                    Open Arbitrator Console
+                  </Button>
+                </Link>
+              )}
+            </Card>
+          )}
+
           <Card elevated className="p-6 space-y-4">
             <h2 className="text-sm font-semibold text-[#0B3D91] border-b border-[#3BA7F2]/20 pb-3">
               Settlement & Action Controls
@@ -402,67 +492,104 @@ export default function EscrowDetailPage() {
               </div>
             </div>
 
-            {escrow.status === "Funded" && (
+            {isProviderView && (escrow.status === "Funded" || isRevisionRequested) && (
               <div className="space-y-3">
-                <Button
-                  size="lg"
-                  className="w-full"
-                  onClick={() => setSubmitModalOpen(true)}
-                >
+                <div className="rounded-lg border border-[#7FE7D6] bg-[#7FE7D6]/20 p-3.5 text-xs text-[#1E4E8C]">
+                  <div className="font-semibold text-[#0B3D91]">
+                    {isRevisionRequested ? "Revision Requested — Resubmit for Client Review" : "Provider Submission Window"}
+                  </div>
+                  <p className="mt-1 leading-relaxed">
+                    AES-256-GCM encryption and IPFS staging remain unchanged. Add a live preview URL and release/test checklist so the Client can verify before unlocking.
+                  </p>
+                </div>
+                <Button size="lg" className="w-full" onClick={() => setSubmitModalOpen(true)}>
                   <UploadCloud className="h-4 w-4" />
                   Provider: Encrypt & Submit Deliverable
-                </Button>
-                <Button
-                  variant="outline"
-                  size="md"
-                  className="w-full"
-                  onClick={() => cancelExpiredEscrow(escrow.publicKey)}
-                >
-                  <XCircle className="h-4 w-4" />
-                  Client: Cancel & Refund (If Expired)
                 </Button>
               </div>
             )}
 
-            {escrow.status === "Submitted" && (
+            {isClientView && escrow.status === "Funded" && isPastDeadline && (
+              <Button
+                variant="outline"
+                size="md"
+                className="w-full"
+                onClick={() => void cancelExpiredEscrow(escrow.publicKey)}
+              >
+                <XCircle className="h-4 w-4" />
+                Cancel & Reclaim Funds
+              </Button>
+            )}
+
+            {isClientView && escrow.status === "Submitted" && (
               <div className="space-y-3">
                 <div className="rounded-lg border border-[#3BA7F2]/25 bg-[#E8F6FF]/75 p-3.5 text-xs text-[#1E4E8C]">
                   <div className="font-semibold text-[#0B3D91]">Client authorization required</div>
                   <p className="mt-1 leading-relaxed">
-                    Use the tactile vault dial in the Decryption Key Vault. The existing settlement authorization remains the only action that can move this escrow to Completed.
+                    Verify the staging preview and release checklist above, then use the existing 3-turn AES-256 key unseal dial to authorize the 98% Provider payout / 2% protocol fee settlement.
                   </p>
                 </div>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {!isPastDeadline && (
+                    <Button
+                      variant="outline"
+                      size="md"
+                      className="w-full"
+                      onClick={() => setRevisionModalOpen(true)}
+                    >
+                      <ClipboardEdit className="h-4 w-4" />
+                      Request Modifications
+                    </Button>
+                  )}
+                  <Button
+                    variant="danger"
+                    size="md"
+                    className="w-full"
+                    onClick={() => setDisputeModalOpen(true)}
+                  >
+                    <AlertTriangle className="h-4 w-4" />
+                    Raise Dispute & Freeze Vault
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {isProviderView && escrow.status === "Submitted" && (
+              <Button
+                variant="danger"
+                size="md"
+                className="w-full"
+                onClick={() => setDisputeModalOpen(true)}
+              >
+                <AlertTriangle className="h-4 w-4" />
+                Raise Dispute & Freeze Vault
+              </Button>
+            )}
+
+            {isObserverView && (
+              <div className="space-y-3">
+                <div className="rounded-lg border border-[#3BA7F2]/20 bg-white/70 p-3.5 text-xs text-[#476C9B]">
+                  Read-only observer mode. Client and Provider transaction controls are hidden until the connected wallet matches an on-chain escrow role.
+                </div>
                 <Button
-                  variant="danger"
+                  variant="secondary"
                   size="md"
                   className="w-full"
-                  onClick={() => setDisputeModalOpen(true)}
+                  onClick={() => setReceiptEscrow(escrow)}
                 >
-                  <AlertTriangle className="h-4 w-4" />
-                  Raise Dispute & Freeze Vault
+                  View Settlement Receipt
                 </Button>
               </div>
             )}
 
-            {escrow.status === "Disputed" && (
+            {(escrow.status === "Completed" || escrow.status === "Resolved" || escrow.status === "Cancelled") && (
               <div className="space-y-3">
-                <div className="rounded-lg border border-[#F59E0B]/45 bg-[#F59E0B]/15 p-3.5 text-xs text-[#92400E]">
-                  <div className="font-semibold">Vault Frozen in Dispute</div>
-                  <p className="mt-1 text-[#0B3D91]">{escrow.disputeReason}</p>
+                <div className="rounded-lg border border-[#7FE7D6] bg-[#7FE7D6]/25 p-3.5 text-xs font-semibold text-[#0B3D91]">
+                  Finality reached. State is immutable on-chain.
                 </div>
-                <Link href="/arbitrator" className="block">
-                  <Button variant="secondary" size="md" className="w-full">
-                    Open Arbitrator Console
-                  </Button>
-                </Link>
-              </div>
-            )}
-
-            {(escrow.status === "Completed" ||
-              escrow.status === "Resolved" ||
-              escrow.status === "Cancelled") && (
-              <div className="rounded-lg border border-[#7FE7D6] bg-[#7FE7D6]/25 p-3.5 text-xs font-semibold text-[#0B3D91]">
-                Finality reached. State is immutable on-chain.
+                <Button variant="secondary" size="md" className="w-full" onClick={() => setReceiptEscrow(escrow)}>
+                  View Settlement Receipt
+                </Button>
               </div>
             )}
           </Card>
@@ -473,10 +600,35 @@ export default function EscrowDetailPage() {
         open={submitModalOpen}
         onClose={() => setSubmitModalOpen(false)}
         onSubmit={async (payload) => {
-          await submitDeliverable({
+          const updated = await submitDeliverable({
             escrowPublicKey: escrow.publicKey,
-            ...payload,
+            deliverableUrlOrContent: payload.deliverableUrlOrContent,
+            secretNote: payload.secretNote,
           });
+          saveDeliverableSubmissionMetadata({
+            escrowId: updated.escrowId,
+            deliverableHash: bytesToHex(updated.deliverableHash),
+            stagingUrl: payload.stagingUrl,
+            releaseNotes: payload.releaseNotes,
+          });
+          setMetadataVersion((version) => version + 1);
+        }}
+      />
+
+      <RequestModificationsModal
+        open={revisionModalOpen}
+        onClose={() => setRevisionModalOpen(false)}
+        onSubmit={async (notes) => {
+          if (!isClientView || escrow.status !== "Submitted" || isPastDeadline) {
+            throw new Error("Only the Client can request modifications before the escrow deadline.");
+          }
+          await requestModifications(escrow.publicKey);
+          requestDeliverableModifications({
+            escrowId: escrow.escrowId,
+            deliverableHash: hashHex,
+            notes,
+          });
+          setMetadataVersion((version) => version + 1);
         }}
       />
 

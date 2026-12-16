@@ -154,7 +154,9 @@ export function VaultDial({ mode, onAuthorize, protectedContent, requiredTurns =
         lastTurnRef.current = 0;
         setDetent(0);
       }
-    }, [busy, isDisabled, onAuthorize, phase, reducedMotion, rotation, safeRequiredTurns, stopMomentum, totalRotation]);
+    },
+    [busy, isDisabled, onAuthorize, phase, reducedMotion, rotation, safeRequiredTurns, stopMomentum, totalRotation]
+  );
 
   const releaseDial = useCallback(() => {
     if (!draggingRef.current || isDisabled) return;
@@ -181,7 +183,7 @@ export function VaultDial({ mode, onAuthorize, protectedContent, requiredTurns =
     } else if (rotationRef.current >= totalRotation) {
       void authorize();
     }
-  }, [applyRotation, authorize, reducedMotion, totalRotation]);
+  }, [applyRotation, authorize, isDisabled, reducedMotion, totalRotation]);
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     if (busy || phase === "open" || phase === "opening" || isDisabled) return;
@@ -254,7 +256,7 @@ export function VaultDial({ mode, onAuthorize, protectedContent, requiredTurns =
         </div>
 
         <div className="mt-4 grid gap-4 md:grid-cols-[220px_1fr] md:items-center">
-          <div className="mx-auto w-[210px]">
+          <div className="mx-auto w-[210px] select-none">
             <div
               role="slider"
               aria-label={`${modeLabel} rotary dial`}
@@ -321,12 +323,12 @@ export function VaultDial({ mode, onAuthorize, protectedContent, requiredTurns =
               </div>
             )}
 
-            <div className="grid grid-cols-3 gap-2 text-center">
+            <div className="grid grid-cols-3 gap-2 text-center select-none">
               <div className="ss-vault-stat rounded-lg border border-[#3BA7F2]/20 bg-[#E8F6FF]/60 px-2 py-2">
                 <div className="ss-vault-stat-label font-mono text-[9px] uppercase text-[#476C9B]">Turns</div>
                 <div className="ss-vault-stat-value mt-0.5 font-mono text-sm font-bold tabular-nums text-[#0B3D91]">{completedTurns} / {safeRequiredTurns}</div>
               </div>
-              <div className="ss-vault-stat rounded-lg border border-[#3BA7F2]/20 bg-white/75 px-2 py-2">
+              <div className="ss-vault-stat rounded-lg border border-[#3BA7F2]/20 bg-[#E8F6FF]/60 px-2 py-2">
                 <div className="ss-vault-stat-label font-mono text-[9px] uppercase text-[#476C9B]">Progress</div>
                 <div className="ss-vault-stat-value mt-0.5 font-mono text-sm font-bold tabular-nums text-[#0B3D91]" data-progress={progress > 0 ? "positive" : "zero"}>{Math.round(progress)}%</div>
               </div>

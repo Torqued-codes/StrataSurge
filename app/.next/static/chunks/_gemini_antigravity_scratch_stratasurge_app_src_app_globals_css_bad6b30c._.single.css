@@ -1311,18 +1311,9 @@
     flex-grow: 1;
   }
 
-  .translate-x-\[1\.5px\] {
-    --tw-translate-x: 1.5px;
-    translate: var(--tw-translate-x) var(--tw-translate-y);
-  }
-
   .-translate-y-1\/2 {
     --tw-translate-y: calc(calc(1 / 2 * 100%) * -1);
     translate: var(--tw-translate-x) var(--tw-translate-y);
-  }
-
-  .scale-\[1\.35\] {
-    scale: 1.35;
   }
 
   .transform {
@@ -1671,6 +1662,12 @@
     border-color: lab(55.7852% 65.6164 40.7976 / .4);
   }
 
+  .border-\[\#F59E0B\]\/35 {
+    border-color: rgba(245, 158, 11, .35);
+    border-color: color(display-p3 .912161 .63495 .230453 / .35);
+    border-color: lab(72.7914% 26.933 75.434 / .35);
+  }
+
   .border-\[\#F59E0B\]\/45 {
     border-color: rgba(245, 158, 11, .45);
     border-color: color(display-p3 .912161 .63495 .230453 / .45);
@@ -1899,6 +1896,12 @@
     background-color: #f59e0b;
   }
 
+  .bg-\[\#F59E0B\]\/10 {
+    background-color: rgba(245, 158, 11, .1);
+    background-color: color(display-p3 .912161 .63495 .230453 / .1);
+    background-color: lab(72.7914% 26.933 75.434 / .1);
+  }
+
   .bg-\[\#F59E0B\]\/15 {
     background-color: rgba(245, 158, 11, .15);
     background-color: color(display-p3 .912161 .63495 .230453 / .15);
@@ -1963,16 +1966,6 @@
     }
   }
 
-  .bg-white\/75 {
-    background-color: rgba(255, 255, 255, .75);
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .bg-white\/75 {
-      background-color: color-mix(in oklab, var(--color-white) 75%, transparent);
-    }
-  }
-
   .bg-white\/80 {
     background-color: rgba(255, 255, 255, .8);
   }
@@ -1997,20 +1990,16 @@
     background-color: var(--color-zinc-500);
   }
 
-  .object-contain {
-    object-fit: contain;
-  }
-
   .object-cover {
     object-fit: cover;
   }
 
-  .object-center {
-    object-position: center;
-  }
-
   .p-1 {
     padding: var(--spacing);
+  }
+
+  .p-2\.5 {
+    padding: calc(var(--spacing) * 2.5);
   }
 
   .p-3 {
@@ -2031,6 +2020,10 @@
 
   .p-6 {
     padding: calc(var(--spacing) * 6);
+  }
+
+  .p-10 {
+    padding: calc(var(--spacing) * 10);
   }
 
   .p-12 {
@@ -2583,6 +2576,12 @@
   .outline-none {
     --tw-outline-style: none;
     outline-style: none;
+  }
+
+  .select-none {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
   }
 
   @media (hover: hover) {
