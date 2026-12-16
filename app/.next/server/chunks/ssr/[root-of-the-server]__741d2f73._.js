@@ -426,6 +426,14 @@ function useEscrows() {
         wallet
     ]);
     const submitDeliverable = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useCallback"])(async (input)=>{
+        const target = escrows.find((item)=>item.publicKey === input.escrowPublicKey);
+        if (!target) throw new Error("Escrow not found.");
+        if (!wallet?.publicKey || wallet.publicKey.toBase58() !== target.provider) {
+            throw new Error("The connected wallet must match the Provider wallet for this escrow.");
+        }
+        if (target.status !== "Funded" && target.status !== "Submitted") {
+            throw new Error("This escrow is not accepting a deliverable submission.");
+        }
         const payloadToEncrypt = input.secretNote ? `${input.deliverableUrlOrContent}\n\n--- Provider Note ---\n${input.secretNote}` : input.deliverableUrlOrContent;
         const encrypted = await (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$crypto$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["encryptDeliverable"])(payloadToEncrypt);
         const { padded, keyLen } = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$crypto$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["padEncryptedKey64"])(encrypted.rawKeyBytes);
@@ -468,12 +476,16 @@ function useEscrows() {
         return updated;
     }, [
         escrows,
-        persist
+        persist,
+        wallet
     ]);
     const approveAndUnlock = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useCallback"])(async (escrowPublicKey)=>{
         let updated = null;
         const next = escrows.map((item)=>{
             if (item.publicKey !== escrowPublicKey) return item;
+            if (!wallet?.publicKey || wallet.publicKey.toBase58() !== item.client) {
+                throw new Error("The connected wallet must match the Client wallet for this escrow.");
+            }
             updated = {
                 ...item,
                 status: "Completed",
@@ -487,12 +499,19 @@ function useEscrows() {
         return updated;
     }, [
         escrows,
-        persist
+        persist,
+        wallet
     ]);
     const cancelExpiredEscrow = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useCallback"])(async (escrowPublicKey)=>{
         let updated = null;
         const next = escrows.map((item)=>{
             if (item.publicKey !== escrowPublicKey) return item;
+            if (!wallet?.publicKey || wallet.publicKey.toBase58() !== item.client) {
+                throw new Error("The connected wallet must match the Client wallet for this escrow.");
+            }
+            if (item.status !== "Funded" || Math.floor(Date.now() / 1000) <= item.deadline) {
+                throw new Error("Cancellation is available only to the Client after the escrow deadline.");
+            }
             updated = {
                 ...item,
                 status: "Cancelled",
@@ -506,12 +525,19 @@ function useEscrows() {
         return updated;
     }, [
         escrows,
-        persist
+        persist,
+        wallet
     ]);
     const raiseDispute = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useCallback"])(async (escrowPublicKey, reason)=>{
         let updated = null;
         const next = escrows.map((item)=>{
             if (item.publicKey !== escrowPublicKey) return item;
+            if (!wallet?.publicKey || wallet.publicKey.toBase58() !== item.client && wallet.publicKey.toBase58() !== item.provider) {
+                throw new Error("The connected wallet must match the Client or Provider wallet for this escrow.");
+            }
+            if (item.status !== "Submitted") {
+                throw new Error("A dispute can only be raised after deliverable submission.");
+            }
             updated = {
                 ...item,
                 status: "Disputed",
@@ -525,7 +551,26 @@ function useEscrows() {
         return updated;
     }, [
         escrows,
-        persist
+        persist,
+        wallet
+    ]);
+    const requestModifications = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useCallback"])(async (escrowPublicKey)=>{
+        if (!wallet?.publicKey) {
+            throw new Error("Connect the Client wallet before requesting modifications.");
+        }
+        const clientWallet = wallet.publicKey.toBase58();
+        const item = escrows.find((escrow)=>escrow.publicKey === escrowPublicKey);
+        if (!item) throw new Error("Escrow not found.");
+        if (clientWallet !== item.client) {
+            throw new Error("The connected wallet must match the Client wallet for this escrow.");
+        }
+        if (item.status !== "Submitted") {
+            throw new Error("Modifications can only be requested while the deliverable is Submitted.");
+        }
+        return item;
+    }, [
+        escrows,
+        wallet
     ]);
     const resolveDispute = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useCallback"])(async (input)=>{
         let updated = null;
@@ -572,6 +617,7 @@ function useEscrows() {
         cancelExpiredEscrow,
         raiseDispute,
         resolveDispute,
+        requestModifications,
         getEscrowById,
         resetDemoData
     };

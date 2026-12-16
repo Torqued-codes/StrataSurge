@@ -82,6 +82,20 @@ export default function EscrowDetailPage() {
     return getVaultPda(pk)[0].toBase58();
   }, [escrow]);
 
+  const hashHex = escrow ? bytesToHex(escrow.deliverableHash) : "";
+  const [currentMetadata, setCurrentMetadata] = useState<ReturnType<typeof getDeliverableMetadata>>(null);
+  const [latestMetadata, setLatestMetadata] = useState<ReturnType<typeof getLatestDeliverableMetadata>>(null);
+
+  useEffect(() => {
+    if (!escrow) {
+      setCurrentMetadata(null);
+      setLatestMetadata(null);
+      return;
+    }
+    setCurrentMetadata(getDeliverableMetadata(escrow.escrowId, hashHex));
+    setLatestMetadata(getLatestDeliverableMetadata(escrow.escrowId));
+  }, [escrow?.escrowId, hashHex, metadataVersion]);
+
   if (!escrow) {
     return (
       <div className="mx-auto max-w-4xl px-4 py-16 text-center space-y-4">
@@ -108,20 +122,12 @@ export default function EscrowDetailPage() {
 
   const isSettled =
     escrow.status === "Completed" || escrow.status === "Resolved";
-  const hashHex = bytesToHex(escrow.deliverableHash);
   const keyHex = bytesToHex(escrow.encryptedKey.slice(0, escrow.keyLen || 32));
   const breakdown = calculateFeeBreakdown(escrow.amount / USDC_BASE_UNIT);
   const isClientView = Boolean(connectedWallet && connectedWallet === escrow.client);
   const isProviderView = Boolean(connectedWallet && connectedWallet === escrow.provider);
   const isObserverView = !isClientView && !isProviderView;
   const isArbitratorView = Boolean(connectedWallet && connectedWallet === config.arbitrator);
-  const [currentMetadata, setCurrentMetadata] = useState<ReturnType<typeof getDeliverableMetadata>>(null);
-  const [latestMetadata, setLatestMetadata] = useState<ReturnType<typeof getLatestDeliverableMetadata>>(null);
-
-  useEffect(() => {
-    setCurrentMetadata(getDeliverableMetadata(escrow.escrowId, hashHex));
-    setLatestMetadata(getLatestDeliverableMetadata(escrow.escrowId));
-  }, [escrow.escrowId, hashHex, metadataVersion]);
   const isRevisionRequested = Boolean(
     escrow.status === "Submitted" &&
     latestMetadata?.revisionRequests.length &&

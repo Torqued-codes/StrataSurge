@@ -454,6 +454,16 @@ function useEscrows() {
     ]);
     const submitDeliverable = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCallback"])({
         "useEscrows.useCallback[submitDeliverable]": async (input)=>{
+            const target = escrows.find({
+                "useEscrows.useCallback[submitDeliverable].target": (item)=>item.publicKey === input.escrowPublicKey
+            }["useEscrows.useCallback[submitDeliverable].target"]);
+            if (!target) throw new Error("Escrow not found.");
+            if (!(wallet === null || wallet === void 0 ? void 0 : wallet.publicKey) || wallet.publicKey.toBase58() !== target.provider) {
+                throw new Error("The connected wallet must match the Provider wallet for this escrow.");
+            }
+            if (target.status !== "Funded" && target.status !== "Submitted") {
+                throw new Error("This escrow is not accepting a deliverable submission.");
+            }
             const payloadToEncrypt = input.secretNote ? "".concat(input.deliverableUrlOrContent, "\n\n--- Provider Note ---\n").concat(input.secretNote) : input.deliverableUrlOrContent;
             const encrypted = await (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$crypto$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["encryptDeliverable"])(payloadToEncrypt);
             const { padded, keyLen } = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$crypto$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["padEncryptedKey64"])(encrypted.rawKeyBytes);
@@ -499,7 +509,8 @@ function useEscrows() {
         }
     }["useEscrows.useCallback[submitDeliverable]"], [
         escrows,
-        persist
+        persist,
+        wallet
     ]);
     const approveAndUnlock = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCallback"])({
         "useEscrows.useCallback[approveAndUnlock]": async (escrowPublicKey)=>{
@@ -507,6 +518,9 @@ function useEscrows() {
             const next = escrows.map({
                 "useEscrows.useCallback[approveAndUnlock].next": (item)=>{
                     if (item.publicKey !== escrowPublicKey) return item;
+                    if (!(wallet === null || wallet === void 0 ? void 0 : wallet.publicKey) || wallet.publicKey.toBase58() !== item.client) {
+                        throw new Error("The connected wallet must match the Client wallet for this escrow.");
+                    }
                     updated = {
                         ...item,
                         status: "Completed",
@@ -522,7 +536,8 @@ function useEscrows() {
         }
     }["useEscrows.useCallback[approveAndUnlock]"], [
         escrows,
-        persist
+        persist,
+        wallet
     ]);
     const cancelExpiredEscrow = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCallback"])({
         "useEscrows.useCallback[cancelExpiredEscrow]": async (escrowPublicKey)=>{
@@ -530,6 +545,12 @@ function useEscrows() {
             const next = escrows.map({
                 "useEscrows.useCallback[cancelExpiredEscrow].next": (item)=>{
                     if (item.publicKey !== escrowPublicKey) return item;
+                    if (!(wallet === null || wallet === void 0 ? void 0 : wallet.publicKey) || wallet.publicKey.toBase58() !== item.client) {
+                        throw new Error("The connected wallet must match the Client wallet for this escrow.");
+                    }
+                    if (item.status !== "Funded" || Math.floor(Date.now() / 1000) <= item.deadline) {
+                        throw new Error("Cancellation is available only to the Client after the escrow deadline.");
+                    }
                     updated = {
                         ...item,
                         status: "Cancelled",
@@ -545,7 +566,8 @@ function useEscrows() {
         }
     }["useEscrows.useCallback[cancelExpiredEscrow]"], [
         escrows,
-        persist
+        persist,
+        wallet
     ]);
     const raiseDispute = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCallback"])({
         "useEscrows.useCallback[raiseDispute]": async (escrowPublicKey, reason)=>{
@@ -553,6 +575,12 @@ function useEscrows() {
             const next = escrows.map({
                 "useEscrows.useCallback[raiseDispute].next": (item)=>{
                     if (item.publicKey !== escrowPublicKey) return item;
+                    if (!(wallet === null || wallet === void 0 ? void 0 : wallet.publicKey) || wallet.publicKey.toBase58() !== item.client && wallet.publicKey.toBase58() !== item.provider) {
+                        throw new Error("The connected wallet must match the Client or Provider wallet for this escrow.");
+                    }
+                    if (item.status !== "Submitted") {
+                        throw new Error("A dispute can only be raised after deliverable submission.");
+                    }
                     updated = {
                         ...item,
                         status: "Disputed",
@@ -568,7 +596,30 @@ function useEscrows() {
         }
     }["useEscrows.useCallback[raiseDispute]"], [
         escrows,
-        persist
+        persist,
+        wallet
+    ]);
+    const requestModifications = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCallback"])({
+        "useEscrows.useCallback[requestModifications]": async (escrowPublicKey)=>{
+            if (!(wallet === null || wallet === void 0 ? void 0 : wallet.publicKey)) {
+                throw new Error("Connect the Client wallet before requesting modifications.");
+            }
+            const clientWallet = wallet.publicKey.toBase58();
+            const item = escrows.find({
+                "useEscrows.useCallback[requestModifications].item": (escrow)=>escrow.publicKey === escrowPublicKey
+            }["useEscrows.useCallback[requestModifications].item"]);
+            if (!item) throw new Error("Escrow not found.");
+            if (clientWallet !== item.client) {
+                throw new Error("The connected wallet must match the Client wallet for this escrow.");
+            }
+            if (item.status !== "Submitted") {
+                throw new Error("Modifications can only be requested while the deliverable is Submitted.");
+            }
+            return item;
+        }
+    }["useEscrows.useCallback[requestModifications]"], [
+        escrows,
+        wallet
     ]);
     const resolveDispute = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCallback"])({
         "useEscrows.useCallback[resolveDispute]": async (input)=>{
@@ -625,11 +676,12 @@ function useEscrows() {
         cancelExpiredEscrow,
         raiseDispute,
         resolveDispute,
+        requestModifications,
         getEscrowById,
         resetDemoData
     };
 }
-_s(useEscrows, "Kb2yIFzq69jseMgoDBaawBQBf3g=", false, function() {
+_s(useEscrows, "LLWhhbgLK/UzqVdYZ4JZuNnSJEo=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$hooks$2f$useStratasurgeProgram$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useStratasurgeProgram"]
     ];

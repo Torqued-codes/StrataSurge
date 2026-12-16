@@ -1,11 +1,10 @@
 "use client";
 
-import React from "react";
-import Image from "next/image";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { WalletMultiButton } from "@solana/wallet-adapter-react-ui";
-import { Plus } from "lucide-react";
+import { ShieldCheck, Plus } from "lucide-react";
 
 const navLinks = [
   { href: "/dashboard", label: "Dashboard" },
@@ -16,6 +15,9 @@ const navLinks = [
 
 export function Navbar() {
   const pathname = usePathname();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => setMounted(true), []);
 
   return (
     <header
@@ -29,25 +31,20 @@ export function Navbar() {
         <div className="flex min-w-0 items-center gap-8">
           <Link
             href="/"
-            className="flex shrink-0 items-center gap-3 text-[var(--ss-text-primary)] transition-opacity hover:opacity-90"
+            className="flex shrink-0 items-center gap-2.5 text-[var(--ss-text-primary)] transition-opacity hover:opacity-90"
           >
             <div
-              className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border bg-[#0B0B0C]"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border"
               style={{
                 borderColor: "var(--ss-border)",
+                backgroundColor: "var(--ss-surface-elevated)",
+                color: "var(--ss-accent-cyan)",
               }}
             >
-              <Image
-                src="/logo.png"
-                alt="StrataSurge Logo"
-                width={44}
-                height={44}
-                className="h-full w-full object-cover"
-                priority
-              />
+              <ShieldCheck className="h-4 w-4" />
             </div>
-            <div className="flex items-center gap-2">
-              <span className="text-lg font-bold tracking-tight">StrataSurge</span>
+            <div className="flex items-baseline gap-2">
+              <span className="text-base font-bold tracking-tight">StrataSurge</span>
               <span
                 className="hidden rounded border px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider sm:inline-block"
                 style={{
@@ -110,7 +107,16 @@ export function Navbar() {
             />
             New Escrow
           </Link>
-          <WalletMultiButton />
+          {mounted ? (
+            <WalletMultiButton />
+          ) : (
+            <div
+              className="wallet-adapter-button wallet-adapter-button-trigger"
+              aria-hidden="true"
+            >
+              Select Wallet
+            </div>
+          )}
         </div>
       </div>
     </header>
