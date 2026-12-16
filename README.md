@@ -1,4 +1,18 @@
-# StrataSurge
+<div align="center">
+  <img src="./app/public/logo.png" alt="StrataSurge Logo" width="220" />
+  <h1>⚡ StrataSurge — Programmable Milestone Escrow & Atomic Access-Gate Protocol on Solana</h1>
+  <p>
+    <strong>Non-custodial USDC milestone vaults, AES-256-GCM encrypted IPFS deliverables, sub-second atomic key release, and real-time <code>USDC → INR</code> settlement receipts.</strong>
+  </p>
+  <p>
+    <img src="https://img.shields.io/badge/Solana-Devnet-090D16?style=for-the-badge&logo=solana&logoColor=14F195" alt="Solana Devnet" />
+    <img src="https://img.shields.io/badge/Anchor-v0.31.1-512DA8?style=for-the-badge&logo=rust&logoColor=white" alt="Anchor v0.31.1" />
+    <img src="https://img.shields.io/badge/Next.js-App_Router-090D16?style=for-the-badge&logo=nextdotjs" alt="Next.js" />
+    <img src="https://img.shields.io/badge/Encryption-AES--256--GCM_&_SHA--256-A3E635?style=for-the-badge" alt="AES-256-GCM" />
+  </p>
+</div>
+
+---
 
 **Programmable Milestone Escrow, Combination-Safe Vault & INR-Anchored Settlement Protocol on Solana**
 
