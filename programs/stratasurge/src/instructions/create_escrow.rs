@@ -1,10 +1,11 @@
 use anchor_lang::prelude::*;
+use anchor_lang::system_program::{self, Transfer as SystemTransfer};
 use anchor_spl::token::{self, Mint, Token, TokenAccount, TransferChecked};
 
 use crate::constants::{CONFIG_SEED, ESCROW_SEED, VAULT_SEED};
 use crate::errors::StrataSurgeError;
 use crate::events::EscrowCreated;
-use crate::state::{EscrowState, EscrowStatus, ProtocolConfig};
+use crate::state::{EscrowState, EscrowStatus, PaymentAsset, ProtocolConfig};
 
 #[derive(Accounts)]
 #[instruction(escrow_id: u64)]
@@ -30,6 +31,17 @@ pub struct CreateEscrow<'info> {
         token::authority = client
     )]
     pub client_usdc: Account<'info, TokenAccount>,
+
+    /// Optional SPL token mint when creating an escrow with an alternative asset (e.g. wETH / ETH)
+    pub payment_mint: Option<Account<'info, Mint>>,
+
+    /// Optional client SPL token account when paying with a non-USDC SPL token (e.g. wETH / ETH)
+    #[account(mut)]
+    pub client_payment_token: Option<Account<'info, TokenAccount>>,
+
+    /// Optional escrow-owned SPL token vault when paying with a non-USDC SPL token (e.g. wETH / ETH)
+    #[account(mut)]
+    pub escrow_payment_vault: Option<Account<'info, TokenAccount>>,
 
     #[account(
         init,
@@ -60,6 +72,7 @@ pub fn handler(
     escrow_id: u64,
     amount: u64,
     deadline: i64,
+    payment_asset: Option<PaymentAsset>,
 ) -> Result<()> {
     require!(!ctx.accounts.config.paused, StrataSurgeError::ProtocolPaused);
     require!(amount > 0, StrataSurgeError::ZeroDepositAmount);
@@ -71,21 +84,76 @@ pub fn handler(
     let now = Clock::get()?.unix_timestamp;
     require!(deadline > now, StrataSurgeError::InvalidDeadline);
 
-    let transfer_ctx = CpiContext::new(
-        ctx.accounts.token_program.to_account_info(),
-        TransferChecked {
-            from: ctx.accounts.client_usdc.to_account_info(),
-            mint: ctx.accounts.usdc_mint.to_account_info(),
-            to: ctx.accounts.escrow_vault.to_account_info(),
-            authority: ctx.accounts.client.to_account_info(),
-        },
-    );
-    token::transfer_checked(transfer_ctx, amount, ctx.accounts.usdc_mint.decimals)?;
+    let selected_asset = payment_asset.unwrap_or(PaymentAsset::Usdc);
+    let mut recorded_mint = ctx.accounts.usdc_mint.key();
+
+    match selected_asset {
+        PaymentAsset::Usdc => {
+            let transfer_ctx = CpiContext::new(
+                ctx.accounts.token_program.to_account_info(),
+                TransferChecked {
+                    from: ctx.accounts.client_usdc.to_account_info(),
+                    mint: ctx.accounts.usdc_mint.to_account_info(),
+                    to: ctx.accounts.escrow_vault.to_account_info(),
+                    authority: ctx.accounts.client.to_account_info(),
+                },
+            );
+            token::transfer_checked(transfer_ctx, amount, ctx.accounts.usdc_mint.decimals)?;
+            recorded_mint = ctx.accounts.usdc_mint.key();
+        }
+        PaymentAsset::Sol => {
+            let sol_transfer_ctx = CpiContext::new(
+                ctx.accounts.system_program.to_account_info(),
+                SystemTransfer {
+                    from: ctx.accounts.client.to_account_info(),
+                    to: ctx.accounts.escrow_state.to_account_info(),
+                },
+            );
+            system_program::transfer(sol_transfer_ctx, amount)?;
+            recorded_mint = Pubkey::default();
+        }
+        PaymentAsset::Eth => {
+            let mint_acc = ctx
+                .accounts
+                .payment_mint
+                .as_ref()
+                .ok_or_else(|| error!(StrataSurgeError::ZeroDepositAmount))?;
+            let from_acc = ctx
+                .accounts
+                .client_payment_token
+                .as_ref()
+                .ok_or_else(|| error!(StrataSurgeError::ZeroDepositAmount))?;
+            let to_acc = ctx
+                .accounts
+                .escrow_payment_vault
+                .as_ref()
+                .ok_or_else(|| error!(StrataSurgeError::ZeroDepositAmount))?;
+
+            require_keys_eq!(from_acc.mint, mint_acc.key());
+            require_keys_eq!(from_acc.owner, ctx.accounts.client.key());
+            require_keys_eq!(to_acc.mint, mint_acc.key());
+            require_keys_eq!(to_acc.owner, ctx.accounts.escrow_state.key());
+
+            let transfer_ctx = CpiContext::new(
+                ctx.accounts.token_program.to_account_info(),
+                TransferChecked {
+                    from: from_acc.to_account_info(),
+                    mint: mint_acc.to_account_info(),
+                    to: to_acc.to_account_info(),
+                    authority: ctx.accounts.client.to_account_info(),
+                },
+            );
+            token::transfer_checked(transfer_ctx, amount, mint_acc.decimals)?;
+            recorded_mint = mint_acc.key();
+        }
+    }
 
     let escrow = &mut ctx.accounts.escrow_state;
     escrow.escrow_id = escrow_id;
     escrow.client = ctx.accounts.client.key();
     escrow.provider = ctx.accounts.provider.key();
+    escrow.payment_asset = selected_asset;
+    escrow.payment_mint = recorded_mint;
     escrow.amount = amount;
     escrow.deadline = deadline;
     escrow.status = EscrowStatus::Funded;
@@ -105,6 +173,7 @@ pub fn handler(
 
     Ok(())
 }
+
 
 
 
