@@ -200,21 +200,24 @@ export default function VaultsPage() {
                   </div>
                 </div>
 
-                <div className="mt-2 flex items-center justify-between rounded-lg border border-white/20 bg-[#121215] px-3 py-2 text-[10px]">
-                  <Link
-                    href={`/escrow/${escrow.publicKey}`}
-                    className="inline-flex items-center gap-1 font-semibold text-[#F4F4F5] hover:text-[#C6F432]"
-                  >
-                    <ShieldCheck className="h-3 w-3" /> Vault Inspector
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => setReceiptEscrow(escrow)}
-                    className="inline-flex items-center gap-1 font-semibold text-[#F4F4F5] hover:text-[#C6F432] cursor-pointer"
-                  >
-                    <ReceiptText className="h-3 w-3" /> View Receipt
-                  </button>
-                </div>
+                <div className="mt-2 flex items-center justify-between rounded-lg border border-white/20 bg-[#121215] px-3.5 py-2.5 text-xs font-medium">
+  <Link
+    href={`/escrow/${escrow.publicKey}`}
+    className="inline-flex items-center gap-1.5 text-[#E4E4E7] transition-colors hover:text-[#C6F432]"
+  >
+    <ShieldCheck className="h-3.5 w-3.5 text-[#C6F432]" />
+    <span>Vault Inspector</span>
+  </Link>
+  <button
+    type="button"
+    onClick={() => setReceiptEscrow(escrow)}
+    className="inline-flex items-center gap-1.5 text-[#E4E4E7] transition-colors hover:text-[#C6F432] cursor-pointer"
+  >
+    <ReceiptText className="h-3.5 w-3.5 text-[#C6F432]" />
+    <span>View Receipt</span>
+  </button>
+</div>
+                
               </div>
             );
           })}

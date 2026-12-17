@@ -1995,16 +1995,6 @@
     background-color: var(--color-white);
   }
 
-  .bg-white\/60 {
-    background-color: rgba(255, 255, 255, .6);
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .bg-white\/60 {
-      background-color: color-mix(in oklab, var(--color-white) 60%, transparent);
-    }
-  }
-
   .bg-white\/70 {
     background-color: rgba(255, 255, 255, .7);
   }
@@ -2426,6 +2416,10 @@
 
   .text-\[\#DC2626\] {
     color: #dc2626;
+  }
+
+  .text-\[\#E4E4E7\] {
+    color: #e4e4e7;
   }
 
   .text-\[\#EF4444\] {
