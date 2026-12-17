@@ -42,6 +42,45 @@ function GateStatusIndicator({ escrow }: { escrow: Record<string, any> }) {
   );
 }
 
+function TiltEscrowCard({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
+
+  const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    setTilt({
+      rotateX: Number((-y * 7).toFixed(2)),
+      rotateY: Number((x * 7).toFixed(2)),
+    });
+  };
+
+  const handleMouseLeave = () => {
+    setTilt({ rotateX: 0, rotateY: 0 });
+  };
+
+  return (
+    <div
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={{
+        transform: `perspective(900px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
+        transition: "transform 160ms ease-out, border-color 150ms ease",
+        willChange: "transform",
+      }}
+      className={className}
+    >
+      {children}
+    </div>
+  );
+}
+
 export default function VaultsPage() {
   const { escrows, loading, activeWallet, isWalletConnected } = useEscrows();
   const { usdcInrRate } = useFxRate();
@@ -193,7 +232,7 @@ export default function VaultsPage() {
             const item = escrow as Record<string, any>;
             return (
               <div key={escrow.publicKey} className="relative flex flex-col">
-                <div className="flex flex-1 flex-col justify-between rounded-xl border border-white/25 bg-[#121215] p-5 space-y-4 transition-colors duration-150 hover:border-[#C6F432]">
+                <TiltEscrowCard className="flex flex-1 flex-col justify-between rounded-xl border border-white/25 bg-[#121215] p-5 space-y-4 hover:border-[#C6F432]">
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2 text-xs text-[#A1A1AA]">
                       <span className="font-mono">
@@ -241,7 +280,7 @@ export default function VaultsPage() {
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>
-                </div>
+                </TiltEscrowCard>
 
                 <div className="mt-2 flex items-center justify-between rounded-lg border border-white/20 bg-[#121215] px-3.5 py-2.5 text-xs font-medium">
                   <Link
@@ -284,6 +323,3 @@ export default function VaultsPage() {
     </div>
   );
 }
-
-
-
