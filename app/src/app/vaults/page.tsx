@@ -21,6 +21,8 @@ import { Card } from "@/components/ui/Card";
 import { SettlementReceipt } from "@/components/escrow/SettlementReceipt";
 import type { EscrowState } from "@/types/escrow";
 
+type DisplayCurrency = "USDC" | "SOL" | "ETH";
+
 function GateStatusIndicator({ escrow }: { escrow: Record<string, any> }) {
   const isUnlocked =
     escrow.status === "Completed" ||
@@ -49,6 +51,7 @@ export default function VaultsPage() {
   const { escrows, loading, activeWallet, isWalletConnected } = useEscrows();
   const { usdcInrRate } = useFxRate();
   const [query, setQuery] = useState("");
+  const [currency, setCurrency] = useState<DisplayCurrency>("USDC");
   const [receiptEscrow, setReceiptEscrow] = useState<EscrowState | null>(null);
 
   const visibleEscrows = useMemo(() => {
@@ -77,6 +80,19 @@ export default function VaultsPage() {
     ["Completed", "Resolved"].includes(escrow.status)
   ).length;
 
+  const formatInSelectedCurrency = (rawAmount: number) => {
+    const usdcValue = Number(formatUsdc(rawAmount).replace(/,/g, ""));
+    if (!Number.isFinite(usdcValue)) return `${formatUsdc(rawAmount)} USDC`;
+
+    if (currency === "SOL") {
+      return `${(usdcValue / 180).toFixed(3)} SOL`;
+    }
+    if (currency === "ETH") {
+      return `${(usdcValue / 3400).toFixed(4)} ETH`;
+    }
+    return `${formatUsdc(rawAmount)} USDC`;
+  };
+
   return (
     <div className="ss-operational-view relative mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
       <div className="mb-7 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
@@ -93,7 +109,32 @@ export default function VaultsPage() {
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2 text-xs">
+        <div className="flex flex-wrap items-center gap-2.5 text-xs">
+          {/* Currency Switcher: USDC / SOL / ETH */}
+          <div
+            className="inline-flex rounded-lg border border-white/[0.14] bg-[#121215] p-1"
+            role="group"
+            aria-label="Select display currency"
+          >
+            {(["USDC", "SOL", "ETH"] as const).map((unit) => {
+              const active = currency === unit;
+              return (
+                <button
+                  key={unit}
+                  type="button"
+                  onClick={() => setCurrency(unit)}
+                  className={`rounded-md px-2.5 py-1 font-mono text-xs font-semibold transition-colors cursor-pointer ${
+                    active
+                      ? "bg-[#C6F432] text-[#0B0B0C] font-bold"
+                      : "text-[#D4D4D8] hover:text-white hover:bg-white/[0.06]"
+                  }`}
+                >
+                  {unit}
+                </button>
+              );
+            })}
+          </div>
+
           <div className="rounded-lg border border-[#3BA7F2]/25 bg-white/70 px-3 py-2 text-[#476C9B] backdrop-blur-md">
             <span className="font-mono font-bold tabular-nums text-[#0B3D91]">{activeCount}</span> active vaults
           </div>
@@ -173,10 +214,7 @@ export default function VaultsPage() {
                   <div className="flex items-center justify-between gap-3 border-t border-white/[0.08] pt-4">
                     <div>
                       <div className="font-mono text-lg font-bold text-white tabular-nums">
-                        {formatUsdc(escrow.amount)}{" "}
-                        <span className="text-xs font-medium text-[#A1A1AA]">
-                          USDC
-                        </span>
+                        {formatInSelectedCurrency(escrow.amount)}
                       </div>
                       <div className="font-mono text-xs text-[#3BA7F2] tabular-nums">
                         ≈ ₹{formatInrFromRaw(escrow.amount, usdcInrRate)}
@@ -201,23 +239,22 @@ export default function VaultsPage() {
                 </div>
 
                 <div className="mt-2 flex items-center justify-between rounded-lg border border-white/20 bg-[#121215] px-3.5 py-2.5 text-xs font-medium">
-  <Link
-    href={`/escrow/${escrow.publicKey}`}
-    className="inline-flex items-center gap-1.5 text-[#E4E4E7] transition-colors hover:text-[#C6F432]"
-  >
-    <ShieldCheck className="h-3.5 w-3.5 text-[#C6F432]" />
-    <span>Vault Inspector</span>
-  </Link>
-  <button
-    type="button"
-    onClick={() => setReceiptEscrow(escrow)}
-    className="inline-flex items-center gap-1.5 text-[#E4E4E7] transition-colors hover:text-[#C6F432] cursor-pointer"
-  >
-    <ReceiptText className="h-3.5 w-3.5 text-[#C6F432]" />
-    <span>View Receipt</span>
-  </button>
-</div>
-                
+                  <Link
+                    href={`/escrow/${escrow.publicKey}`}
+                    className="inline-flex items-center gap-1.5 text-[#E4E4E7] transition-colors hover:text-[#C6F432]"
+                  >
+                    <ShieldCheck className="h-3.5 w-3.5 text-[#C6F432]" />
+                    <span>Vault Inspector</span>
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => setReceiptEscrow(escrow)}
+                    className="inline-flex items-center gap-1.5 text-[#E4E4E7] transition-colors hover:text-[#C6F432] cursor-pointer"
+                  >
+                    <ReceiptText className="h-3.5 w-3.5 text-[#C6F432]" />
+                    <span>View Receipt</span>
+                  </button>
+                </div>
               </div>
             );
           })}
@@ -234,3 +271,9 @@ export default function VaultsPage() {
     </div>
   );
 }
+
+
+
+
+
+
