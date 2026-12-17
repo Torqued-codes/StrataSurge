@@ -10,7 +10,6 @@ import {
   Zap,
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
 
 const STEPS = [
   {
@@ -60,27 +59,30 @@ const STEPS = [
   },
 ];
 
-const SUNSET_STAGES = [
+const PROTOCOL_PHASES = [
   {
-    stage: "Stage 01 · Daylight (0%–35%)",
+    index: "01",
+    instruction: "create_escrow()",
     title: "Deterministic Vault Initialization",
     description:
-      "Client locks USDC into an Anchor PDA vault with zero customer surcharge. Crystal-clear daylight state tracks funded principal and deadline.",
-    metric: "0.00% Customer Fee",
+      "Client locks exact USDC into an Anchor PDA vault with an on-chain deadline and zero customer surcharge. Neither party can unilaterally withdraw.",
+    metric: "0.00% customer fee",
   },
   {
-    stage: "Stage 02 · Sunset Horizon (35%–70%)",
+    index: "02",
+    instruction: "submit_deliverable()",
     title: "Client-Side AES-256-GCM Gate",
     description:
-      "As the deliverable is pinned to IPFS, its SHA-256 digest and sealed decryption key commit on-chain—bridging trust across the sunset horizon.",
-    metric: "32-Byte SHA-256 Proof",
+      "The deliverable is encrypted locally in the browser and pinned to IPFS. Its 32-byte SHA-256 digest and sealed decryption key commit directly to Solana.",
+    metric: "32-byte SHA-256 proof",
   },
   {
-    stage: "Stage 03 · Midnight Neon (70%–100%)",
+    index: "03",
+    instruction: "approve_and_unlock()",
     title: "Sub-Second Atomic Finality",
     description:
-      "In a single Solana slot, 98% settles to Provider, 2% to Treasury, and the decryption key unlocks simultaneously for the Client.",
-    metric: "< 400ms Settlement",
+      "Inside a single Solana slot, 98% settles to the provider, 2% routes to the treasury, vault rent returns, and the decryption key unlocks simultaneously.",
+    metric: "< 400 ms finality",
   },
 ];
 
@@ -90,133 +92,163 @@ export default function HomePage() {
   const StepIcon = current.icon;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 space-y-24">
-      <div className="grid gap-12 lg:grid-cols-12 lg:items-center min-h-[72vh]">
+    <div className="mx-auto max-w-7xl px-4 pt-24 pb-14 sm:px-6 lg:px-8 space-y-24">
+      <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
         {/* Left Hero */}
-        <div className="lg:col-span-6 space-y-6">
-          <div
-            className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium backdrop-blur-sm"
-            style={{
-              borderColor: "var(--ss-border)",
-              backgroundColor: "var(--ss-surface)",
-              color: "var(--ss-text-secondary)",
-            }}
-          >
-            <span
-              className="h-1.5 w-1.5 rounded-full"
-              style={{ backgroundColor: "var(--ss-accent-cyan)" }}
-            />
-            Solana Anchor Protocol · Zero Customer Fee
-          </div>
-
-          <h1
-            className="text-4xl font-bold tracking-tight sm:text-5xl leading-[1.1]"
-            style={{ color: "var(--ss-text-primary)" }}
-          >
-            Atomic Access-Gate{" "}
-            <span style={{ color: "var(--ss-accent-violet)" }}>
-              Milestone Escrow
-            </span>
-          </h1>
-
-          <p
-            className="max-w-xl text-base leading-relaxed"
-            style={{ color: "var(--ss-text-secondary)" }}
-          >
-            Eliminate counterparty risk and T+2 settlement delays. StrataSurge
-            binds encrypted IPFS deliverables to on-chain USDC vaults so payment
-            and decryption keys exchange in a single atomic Solana block.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            <Link href="/escrow/new">
-              <Button size="lg">
-                Launch Escrow
-                <ArrowRight className="h-4 w-4" />
-              </Button>
-            </Link>
-            <Link href="/dashboard">
-              <Button variant="secondary" size="lg">
-                Open Dashboard
-              </Button>
-            </Link>
-          </div>
-
-          {/* Settlement Comparison Bar */}
-          <Card className="p-4 space-y-3 ss-reveal" data-reveal style={{ "--reveal-delay": "80ms" } as React.CSSProperties}>
-            <div className="flex items-center justify-between text-xs">
+        <div className="lg:col-span-6 flex flex-col justify-between space-y-8">
+          <div className="space-y-6">
+            <div
+              className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium backdrop-blur-sm"
+              style={{
+                borderColor: "var(--ss-border)",
+                backgroundColor: "var(--ss-surface)",
+                color: "var(--ss-text-secondary)",
+              }}
+            >
               <span
-                className="font-medium"
+                className="h-1.5 w-1.5 rounded-full"
+                style={{ backgroundColor: "var(--ss-accent-cyan)" }}
+              />
+              Solana Anchor Protocol · Zero Customer Fee
+            </div>
+
+            <h1
+              className="text-4xl font-bold tracking-tight sm:text-5xl leading-[1.1]"
+              style={{ color: "var(--ss-text-primary)" }}
+            >
+              Atomic Access-Gate{" "}
+              <span style={{ color: "var(--ss-accent-violet)" }}>
+                Milestone Escrow
+              </span>
+            </h1>
+
+            <p
+              className="max-w-xl text-base leading-relaxed"
+              style={{ color: "var(--ss-text-secondary)" }}
+            >
+              Eliminate counterparty risk and T+2 settlement delays. StrataSurge
+              binds encrypted IPFS deliverables to on-chain USDC vaults so payment
+              and decryption keys exchange in a single atomic Solana block.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <Link href="/escrow/new">
+                <Button size="lg">
+                  Launch Escrow
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Link>
+              <Link href="/dashboard">
+                <Button variant="secondary" size="lg">
+                  Open Dashboard
+                </Button>
+              </Link>
+            </div>
+          </div>
+
+          {/* Settlement Finality Benchmark Card */}
+          <div
+            className="rounded-xl border overflow-hidden ss-reveal"
+            data-reveal
+            style={
+              {
+                borderColor: "var(--ss-border)",
+                backgroundColor: "var(--ss-surface)",
+                "--reveal-delay": "80ms",
+              } as React.CSSProperties
+            }
+          >
+            <div
+              className="flex items-center justify-between border-b px-5 py-3"
+              style={{
+                borderColor: "var(--ss-border)",
+                backgroundColor: "var(--ss-surface-elevated)",
+              }}
+            >
+              <span
+                className="text-xs font-medium"
                 style={{ color: "var(--ss-text-secondary)" }}
               >
                 Settlement Finality Benchmark
               </span>
               <span
-                className="font-mono font-semibold"
+                className="font-mono text-[11px] font-semibold"
                 style={{ color: "var(--ss-accent-cyan)" }}
               >
-                4,320× Faster than T+2 Wire
+                4,320× faster than T+2
               </span>
             </div>
-            <div className="space-y-2">
-              <div className="space-y-1">
-                <div className="flex justify-between font-mono text-[11px]">
-                  <span
-                    className="flex items-center gap-1.5 font-medium"
-                    style={{ color: "var(--ss-text-primary)" }}
+
+            <dl
+              className="divide-y px-5 font-mono text-xs"
+              style={{ borderColor: "var(--ss-border)" }}
+            >
+              <div
+                className="flex items-center justify-between py-3 gap-4"
+                style={{ borderColor: "var(--ss-border)" }}
+              >
+                <dt
+                  className="flex items-center gap-2 font-medium shrink-0"
+                  style={{ color: "var(--ss-text-primary)" }}
+                >
+                  <Zap
+                    className="h-3.5 w-3.5"
+                    style={{ color: "var(--ss-accent-cyan)" }}
+                  />
+                  StrataSurge (Solana)
+                </dt>
+                <div className="flex items-center gap-3 flex-1 justify-end">
+                  <div
+                    className="hidden sm:block h-1.5 w-24 rounded-full overflow-hidden"
+                    style={{ backgroundColor: "var(--ss-surface-elevated)" }}
                   >
-                    <Zap
-                      className="h-3 w-3"
-                      style={{ color: "var(--ss-accent-cyan)" }}
+                    <div
+                      className="h-full w-[8%] min-w-[8px] rounded-full"
+                      style={{ backgroundColor: "var(--ss-accent-cyan)" }}
                     />
-                    StrataSurge (Solana)
-                  </span>
-                  <span
-                    className="tabular-nums font-semibold"
+                  </div>
+                  <dd
+                    className="tabular-nums font-semibold w-24 text-right"
                     style={{ color: "var(--ss-accent-cyan)" }}
                   >
                     &lt; 400 ms
-                  </span>
-                </div>
-                <div
-                  className="h-2 w-full rounded-full overflow-hidden border"
-                  style={{
-                    backgroundColor: "var(--ss-surface-elevated)",
-                    borderColor: "var(--ss-border)",
-                  }}
-                >
-                  <div
-                    className="h-full w-[4%] min-w-[14px] rounded-full"
-                    style={{ backgroundColor: "var(--ss-accent-cyan)" }}
-                  />
+                  </dd>
                 </div>
               </div>
-              <div className="space-y-1">
-                <div
-                  className="flex justify-between font-mono text-[11px]"
+
+              <div
+                className="flex items-center justify-between py-3 gap-4"
+                style={{ borderColor: "var(--ss-border)" }}
+              >
+                <dt
+                  className="shrink-0"
                   style={{ color: "var(--ss-text-muted)" }}
                 >
-                  <span>Traditional Escrow / Cross-Border Wire</span>
-                  <span className="tabular-nums">T+2 Days (48 hrs)</span>
-                </div>
-                <div
-                  className="h-2 w-full rounded-full overflow-hidden border"
-                  style={{
-                    backgroundColor: "var(--ss-surface-elevated)",
-                    borderColor: "var(--ss-border)",
-                  }}
-                >
+                  Traditional Wire / Escrow
+                </dt>
+                <div className="flex items-center gap-3 flex-1 justify-end">
                   <div
-                    className="h-full w-full rounded-full opacity-35"
-                    style={{ backgroundColor: "var(--ss-text-muted)" }}
-                  />
+                    className="hidden sm:block h-1.5 w-24 rounded-full overflow-hidden"
+                    style={{ backgroundColor: "var(--ss-surface-elevated)" }}
+                  >
+                    <div
+                      className="h-full w-full rounded-full opacity-40"
+                      style={{ backgroundColor: "var(--ss-text-muted)" }}
+                    />
+                  </div>
+                  <dd
+                    className="tabular-nums w-24 text-right"
+                    style={{ color: "var(--ss-text-muted)" }}
+                  >
+                    T+2 (48 hrs)
+                  </dd>
                 </div>
               </div>
-            </div>
-          </Card>
+            </dl>
+          </div>
         </div>
 
-        {/* Right Interactive Atomic Access-Gate Visualizer (Updated Only) */}
+        {/* Right Interactive Atomic Access-Gate Visualizer */}
         <div className="lg:col-span-6">
           <div
             className="rounded-xl border overflow-hidden ss-reveal"
@@ -364,63 +396,88 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* Atmospheric Protocol Lifecycle (Scroll-Driven Sunset Progression) */}
-      <section aria-labelledby="sunset-lifecycle-heading" className="space-y-8 pb-16 ss-reveal" data-reveal>
+      {/* On-Chain Lifecycle Section */}
+      <section
+        aria-labelledby="protocol-lifecycle-heading"
+        className="pt-8 pb-16 space-y-8 ss-reveal"
+        data-reveal
+      >
         <div className="max-w-2xl space-y-2">
-          <div
+          <p
             className="font-mono text-xs font-medium uppercase tracking-wider"
             style={{ color: "var(--ss-accent-cyan)" }}
           >
-            Sunset-to-Midnight Settlement Cycle
-          </div>
+            On-Chain Lifecycle
+          </p>
           <h2
-            id="sunset-lifecycle-heading"
-            className="text-2xl font-bold tracking-tight sm:text-3xl"
+            id="protocol-lifecycle-heading"
+            className="text-2xl font-semibold tracking-tight sm:text-3xl"
             style={{ color: "var(--ss-text-primary)" }}
           >
-            From Daylight Deposit to Midnight Finality
+            How settlement works
           </h2>
           <p
             className="text-sm leading-relaxed"
             style={{ color: "var(--ss-text-secondary)" }}
           >
-            Scroll through the three deterministic phases of every StrataSurge
-            milestone vault—engineered for zero custody risk and instant
-            cryptographic key release.
+            Three deterministic Anchor instructions govern every milestone vault
+            from initial USDC deposit to atomic key release.
           </p>
         </div>
 
         <div className="grid gap-6 md:grid-cols-3">
-          {SUNSET_STAGES.map((item) => (
-            <Card key={item.stage} interactive className="p-6 space-y-4 ss-reveal" data-reveal style={{ "--reveal-delay": `${item.stage.startsWith("Stage 01") ? 0 : item.stage.startsWith("Stage 02") ? 70 : 140}ms` } as React.CSSProperties}>
+          {PROTOCOL_PHASES.map((item) => (
+            <div
+              key={item.index}
+              className="flex flex-col justify-between rounded-xl border overflow-hidden transition-colors"
+              style={{
+                borderColor: "var(--ss-border)",
+                backgroundColor: "var(--ss-surface)",
+              }}
+            >
+              {/* Card Header */}
               <div
-                className="font-mono text-[11px] font-medium uppercase tracking-wider"
-                style={{ color: "var(--ss-accent-cyan)" }}
-              >
-                {item.stage}
-              </div>
-              <h3
-                className="text-lg font-semibold"
-                style={{ color: "var(--ss-text-primary)" }}
-              >
-                {item.title}
-              </h3>
-              <p
-                className="text-xs leading-relaxed"
-                style={{ color: "var(--ss-text-secondary)" }}
-              >
-                {item.description}
-              </p>
-              <div
-                className="pt-3 border-t font-mono text-xs font-semibold"
+                className="flex items-center justify-between border-b px-5 py-3 font-mono text-[11px]"
                 style={{
                   borderColor: "var(--ss-border)",
-                  color: "var(--ss-accent-violet)",
+                  backgroundColor: "var(--ss-surface-elevated)",
+                }}
+              >
+                <span style={{ color: "var(--ss-text-muted)" }}>
+                  STEP {item.index}
+                </span>
+                <span style={{ color: "var(--ss-accent-cyan)" }}>
+                  {item.instruction}
+                </span>
+              </div>
+
+              {/* Card Body */}
+              <div className="flex-1 p-5 space-y-2.5">
+                <h3
+                  className="text-base font-semibold tracking-tight"
+                  style={{ color: "var(--ss-text-primary)" }}
+                >
+                  {item.title}
+                </h3>
+                <p
+                  className="text-sm leading-relaxed"
+                  style={{ color: "var(--ss-text-secondary)" }}
+                >
+                  {item.description}
+                </p>
+              </div>
+
+              {/* Card Footer */}
+              <div
+                className="border-t px-5 py-3 font-mono text-xs font-medium"
+                style={{
+                  borderColor: "var(--ss-border)",
+                  color: "var(--ss-text-primary)",
                 }}
               >
                 {item.metric}
               </div>
-            </Card>
+            </div>
           ))}
         </div>
       </section>
