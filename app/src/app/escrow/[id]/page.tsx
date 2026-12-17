@@ -9,7 +9,6 @@ import {
   CheckCircle2,
   Copy,
   KeyRound,
-  Unlock,
   UploadCloud,
   XCircle,
   ExternalLink,
@@ -45,7 +44,13 @@ import {
 } from "@/lib/deliverableMetadata";
 import { useFxRate } from "@/context/FxRateContext";
 
-const STEPPER = ["Funded", "Submitted", "Review / Dispute", "Settled"] as const;
+const STEPPER = [
+  { label: "Funded", icon: "/fun.png" },
+  { label: "Submitted", icon: "/seb.png" },
+  { label: "Review / Dispute", icon: "/rev.png" },
+  { label: "Settled", icon: "/set.png" },
+] as const;
+
 type DisplayCurrency = "USDC" | "SOL" | "ETH";
 
 export default function EscrowDetailPage() {
@@ -264,7 +269,7 @@ export default function EscrowDetailPage() {
             const current = idx === activeStepIndex && !isSettled;
             return (
               <div
-                key={step}
+                key={step.label}
                 className={`rounded-lg border px-3.5 py-3 ${
                   done
                     ? "border-[#7FE7D6] bg-[#7FE7D6]/25"
@@ -273,7 +278,7 @@ export default function EscrowDetailPage() {
                     : "border-[#3BA7F2]/20 bg-white"
                 }`}
               >
-                <div className="flex items-center justify-between font-mono text-[10px] font-semibold uppercase tracking-wider">
+                <div className="flex items-center justify-between gap-2 font-mono text-[10px] font-semibold uppercase tracking-wider">
                   <span
                     className={
                       done
@@ -285,12 +290,19 @@ export default function EscrowDetailPage() {
                   >
                     Step 0{idx + 1}
                   </span>
-                  {done && (
-                    <CheckCircle2 className="h-3.5 w-3.5 text-[#0B3D91]" />
-                  )}
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {done && (
+                      <CheckCircle2 className="h-3.5 w-3.5 text-[#0B3D91]" />
+                    )}
+                    <img
+                      src={step.icon}
+                      alt={step.label}
+                      className="h-5 w-5 object-contain"
+                    />
+                  </div>
                 </div>
-                <div className="mt-1 text-xs font-semibold text-[#0B3D91]">
-                  {step}
+                <div className="mt-1.5 text-xs font-semibold text-[#0B3D91]">
+                  {step.label}
                 </div>
               </div>
             );
@@ -302,9 +314,16 @@ export default function EscrowDetailPage() {
         {/* Left: On-Chain Metadata Inspector + Unlocked Key Vault */}
         <div className="lg:col-span-7 space-y-6">
           <Card elevated className="p-6 space-y-4">
-            <h2 className="text-sm font-semibold text-[#0B3D91] border-b border-[#3BA7F2]/20 pb-3">
-              On-Chain Account & Cryptographic Inspector
-            </h2>
+            <div className="flex items-center gap-2 border-b border-[#3BA7F2]/20 pb-3">
+              <img
+                src="/insp.png"
+                alt="On-Chain Account & Cryptographic Inspector"
+                className="h-5 w-5 shrink-0 object-contain"
+              />
+              <h2 className="text-sm font-semibold text-[#0B3D91]">
+                On-Chain Account & Cryptographic Inspector
+              </h2>
+            </div>
             <div className="space-y-3 text-xs">
               <div className="flex items-center justify-between gap-4">
                 <span className="text-[#476C9B]">Escrow State PDA</span>
@@ -336,140 +355,157 @@ export default function EscrowDetailPage() {
                   {escrow.keyLen > 0 ? `0x${hashHex}` : "Not committed yet"}
                 </span>
               </div>
-
             </div>
           </Card>
 
           {!isProviderView && (
-          <>
-          {/* Unlocked Decryption Key Vault */}
-          <Card
-            elevated
-            className={`p-6 space-y-4 ${
-              isSettled ? "border-[#7FE7D6]" : ""
-            }`}
-          >
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                {isSettled ? (
-                  <Unlock className="h-4 w-4 text-[#0B3D91]" />
-                ) : (
-                  <img
-                    src="/lock.png"
-                    alt="Locked vault"
-                    className="h-5 w-5 shrink-0 object-contain"
-                  />
-                )}
-                <h2 className="text-sm font-semibold text-[#0B3D91]">
-                  Decryption Key Vault
-                </h2>
-              </div>
-              <span className="rounded bg-[#E8F6FF] px-2 py-0.5 font-mono text-[11px] font-semibold uppercase text-[#0B3D91]">
-                {isSettled ? "ATOMICALLY UNLOCKED" : "GATE LOCKED"}
-              </span>
-            </div>
-
-            {isClientView && (
-              <VaultDial
-              mode={escrow.status === "Submitted" ? "authorize" : "unseal"}
-              disabledReason={
-                escrow.status === "Funded"
-                  ? "Awaiting Provider Deliverable — Vault dial activates once an encrypted deliverable is submitted."
-                  : escrow.status === "Disputed"
-                  ? "Vault is frozen while this escrow is disputed. Settlement or release must be resolved before the vault can be opened."
-                  : undefined
-              }
-              onAuthorize={async () => {
-                const currentStatus = escrow.status;
-
-                if (currentStatus === "Submitted") {
-                  if (!isClientView) {
-                    throw new Error("Only the connected Client wallet can authorize and unlock this vault.");
-                  }
-
-                  const updated = await approveAndUnlock(escrow.publicKey);
-                  if (updated.status !== "Completed") {
-                    throw new Error("Settlement authorization did not reach the confirmed Completed state.");
-                  }
-
-                  if (typeof window !== "undefined") {
-                    const openReceipt = () => setReceiptEscrow(updated);
-                    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-                      openReceipt();
-                    } else {
-                      window.setTimeout(openReceipt, 520);
-                    }
-                  }
-                  return;
-                }
-
-                if (currentStatus === "Completed") {
-                  if (!isClientView && !isProviderView && !isArbitratorView) {
-                    throw new Error("This completed vault is read-only for observer wallets.");
-                  }
-                  return;
-                }
-
-                throw new Error("The vault is not currently eligible for secure unseal. Protected key material remains sealed.");
-              }}
-              protectedContent={
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2 rounded-lg border border-[#7FE7D6] bg-[#7FE7D6]/20 px-3.5 py-2.5">
-                    <div className="flex items-center gap-2 overflow-hidden">
-                      <KeyRound className="h-4 w-4 shrink-0 text-[#0B3D91]" />
-                      <span className="font-mono text-xs font-semibold text-[#0B3D91] truncate">
-                        {keyHex}
-                      </span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={handleCopyKey}
-                      className="inline-flex items-center gap-1 rounded border border-[#3BA7F2]/35 bg-white px-2 py-1 text-[11px] font-semibold text-[#0B3D91] hover:border-[#3BA7F2] cursor-pointer"
-                    >
-                      <Copy className="h-3 w-3" />
-                      {copiedKey ? "Copied" : "Copy"}
-                    </button>
+            <>
+              {/* Unlocked Decryption Key Vault */}
+              <Card
+                elevated
+                className={`p-6 pb-8 space-y-4 overflow-visible ${
+                  isSettled ? "border-[#7FE7D6]" : ""
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <img
+                      src="/lock.png"
+                      alt="Locked vault"
+                      className="h-5 w-5 shrink-0 object-contain"
+                    />
+                    <h2 className="text-sm font-semibold text-[#0B3D91]">
+                      Decryption Key Vault
+                    </h2>
                   </div>
-
-                  {escrow.ipfsCid && (
-                    <a
-                      href={`https://ipfs.io/ipfs/${escrow.ipfsCid}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="block rounded-lg border border-[#3BA7F2]/25 bg-[#E8F6FF]/70 px-3.5 py-2.5 font-mono text-[11px] font-semibold text-[#0B3D91] transition hover:border-[#3BA7F2] hover:bg-white"
-                    >
-                      <span className="block text-[9px] uppercase tracking-wider text-[#476C9B]">Unlocked IPFS Deliverable</span>
-                      <span className="mt-1 block break-all">ipfs://{escrow.ipfsCid}</span>
-                    </a>
-                  )}
-
-                  {!decryptedText ? (
-                    <Button
-                      variant="secondary"
-                      size="md"
-                      loading={decrypting}
-                      onClick={handleDecrypt}
-                    >
-                      Decrypt Deliverable Payload
-                    </Button>
-                  ) : (
-                    <div className="rounded-lg border border-[#3BA7F2]/30 bg-[#E8F6FF] p-3.5 font-mono text-xs text-[#0B3D91] whitespace-pre-wrap break-all">
-                      {decryptedText}
-                    </div>
-                  )}
+                  <span className="rounded bg-[#E8F6FF] px-2 py-0.5 font-mono text-[11px] font-semibold uppercase text-[#0B3D91]">
+                    {isSettled ? "ATOMICALLY UNLOCKED" : "GATE LOCKED"}
+                  </span>
                 </div>
-              }
-              />
-            )}
-            {!isClientView && (
-              <div className="rounded-lg border border-[#3BA7F2]/20 bg-white/70 p-3.5 text-xs text-[#476C9B]">
-                Observer view: protected key material and client settlement controls remain gated.
-              </div>
-            )}
-          </Card>
-          </>
-          )}
 
+                {isClientView && (
+                  <div className="space-y-4 overflow-visible">
+                    <div className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#C6F432]">
+                      <img
+                        src="/vault.png"
+                        alt="Tactile Vault Gate"
+                        className="h-4 w-4 shrink-0 object-contain"
+                      />
+                      <span>TACTILE VAULT GATE</span>
+                    </div>
+
+                    <VaultDial
+                      mode={escrow.status === "Submitted" ? "authorize" : "unseal"}
+                      disabledReason={
+                        escrow.status === "Funded"
+                          ? "Awaiting Provider Deliverable — Vault dial activates once an encrypted deliverable is submitted."
+                          : escrow.status === "Disputed"
+                          ? "Vault is frozen while this escrow is disputed. Settlement or release must be resolved before the vault can be opened."
+                          : undefined
+                      }
+                      onAuthorize={async () => {
+                        const currentStatus = escrow.status;
+
+                        if (currentStatus === "Submitted") {
+                          if (!isClientView) {
+                            throw new Error("Only the connected Client wallet can authorize and unlock this vault.");
+                          }
+
+                          const updated = await approveAndUnlock(escrow.publicKey);
+                          if (updated.status !== "Completed") {
+                            throw new Error("Settlement authorization did not reach the confirmed Completed state.");
+                          }
+
+                          if (typeof window !== "undefined") {
+                            const openReceipt = () => setReceiptEscrow(updated);
+                            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                              openReceipt();
+                            } else {
+                              window.setTimeout(openReceipt, 520);
+                            }
+                          }
+                          return;
+                        }
+
+                        if (currentStatus === "Completed") {
+                          if (!isClientView && !isProviderView && !isArbitratorView) {
+                            throw new Error("This completed vault is read-only for observer wallets.");
+                          }
+                          return;
+                        }
+
+                        throw new Error("The vault is not currently eligible for secure unseal. Protected key material remains sealed.");
+                      }}
+                      protectedContent={
+                        <div className="space-y-4 w-full overflow-visible">
+                          <div className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#C6F432]">
+                            <img
+                              src="/se.png"
+                              alt="Secure authorization confirmed"
+                              className="h-4 w-4 shrink-0 object-contain"
+                            />
+                            <span>SECURE AUTHORIZATION CONFIRMED</span>
+                          </div>
+
+                          <div className="flex items-center justify-between gap-2 rounded-lg border border-[#7FE7D6] bg-[#7FE7D6]/20 px-3.5 py-2.5 w-full">
+                            <div className="flex items-center gap-2 overflow-hidden min-w-0 flex-1">
+                              <KeyRound className="h-4 w-4 shrink-0 text-[#0B3D91]" />
+                              <span className="font-mono text-xs font-semibold text-[#0B3D91] truncate">
+                                {keyHex}
+                              </span>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={handleCopyKey}
+                              className="inline-flex items-center gap-1 rounded border border-[#3BA7F2]/35 bg-white px-2 py-1 text-[11px] font-semibold text-[#0B3D91] hover:border-[#3BA7F2] cursor-pointer shrink-0"
+                            >
+                              <Copy className="h-3 w-3" />
+                              {copiedKey ? "Copied" : "Copy"}
+                            </button>
+                          </div>
+
+                          {escrow.ipfsCid && (
+                            <a
+                              href={`https://ipfs.io/ipfs/${escrow.ipfsCid}`}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="block rounded-lg border border-[#3BA7F2]/25 bg-[#E8F6FF]/70 px-3.5 py-2.5 font-mono text-[11px] font-semibold text-[#0B3D91] transition hover:border-[#3BA7F2] hover:bg-white w-full"
+                            >
+                              <span className="block text-[9px] uppercase tracking-wider text-[#476C9B]">Unlocked IPFS Deliverable</span>
+                              <span className="mt-1 block break-all">ipfs://{escrow.ipfsCid}</span>
+                            </a>
+                          )}
+
+                          <div className="rounded-xl border border-white/20 bg-[#121215] p-4 pb-5 mb-2 w-full overflow-visible">
+                            {!decryptedText ? (
+                              <Button
+                                variant="secondary"
+                                size="md"
+                                loading={decrypting}
+                                onClick={handleDecrypt}
+                                className="w-full"
+                              >
+                                Decrypt Deliverable Payload
+                              </Button>
+                            ) : (
+                              <div className="rounded-lg border border-[#3BA7F2]/30 bg-[#E8F6FF] p-4 font-mono text-xs text-[#0B3D91] whitespace-pre-wrap break-all w-full">
+                                {decryptedText}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      }
+                    />
+                  </div>
+                )}
+                {!isClientView && (
+                  <div className="rounded-lg border border-[#3BA7F2]/20 bg-white/70 p-3.5 text-xs text-[#476C9B]">
+                    Observer view: protected key material and client settlement controls remain gated.
+                  </div>
+                )}
+              </Card>
+            </>
+          )}
         </div>
 
         {/* Right: Role-Aware Action Panels */}
@@ -543,9 +579,16 @@ export default function EscrowDetailPage() {
           )}
 
           <Card elevated className="p-6 space-y-4">
-            <h2 className="text-sm font-semibold text-[#0B3D91] border-b border-[#3BA7F2]/20 pb-3">
-              Settlement & Action Controls
-            </h2>
+            <div className="flex items-center gap-2 border-b border-[#3BA7F2]/20 pb-3">
+              <img
+                src="/lo.png"
+                alt="Settlement & Action Controls"
+                className="h-5 w-5 shrink-0 object-contain"
+              />
+              <h2 className="text-sm font-semibold text-[#0B3D91]">
+                Settlement & Action Controls
+              </h2>
+            </div>
 
             <div className="rounded-lg border border-[#3BA7F2]/25 bg-[#E8F6FF]/75 p-3.5 space-y-2 text-xs">
               <div className="flex justify-between">
@@ -721,3 +764,36 @@ export default function EscrowDetailPage() {
     </div>
   );
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
