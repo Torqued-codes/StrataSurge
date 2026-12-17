@@ -4,7 +4,7 @@ use anchor_spl::token::{self, CloseAccount, Mint, Token, TokenAccount, TransferC
 use crate::constants::{CONFIG_SEED, ESCROW_SEED, VAULT_SEED};
 use crate::errors::StrataSurgeError;
 use crate::events::EscrowCancelled;
-use crate::state::{EscrowState, EscrowStatus, ProtocolConfig};
+use crate::state::{EscrowState, EscrowStatus, PaymentAsset, ProtocolConfig};
 
 #[derive(Accounts)]
 pub struct CancelExpiredEscrow<'info> {
@@ -44,6 +44,17 @@ pub struct CancelExpiredEscrow<'info> {
     #[account(address = config.usdc_mint)]
     pub usdc_mint: Account<'info, Mint>,
 
+    /// Optional SPL token mint when cancelling an escrow funded with an alternative SPL asset (e.g. wETH / ETH)
+    pub payment_mint: Option<Account<'info, Mint>>,
+
+    /// Optional client SPL token account receiving the refund for a non-USDC SPL asset (e.g. wETH / ETH)
+    #[account(mut)]
+    pub client_payment_token: Option<Account<'info, TokenAccount>>,
+
+    /// Optional escrow-owned SPL token vault holding a non-USDC SPL asset (e.g. wETH / ETH)
+    #[account(mut)]
+    pub escrow_payment_vault: Option<Account<'info, TokenAccount>>,
+
     pub token_program: Program<'info, Token>,
 }
 
@@ -66,17 +77,70 @@ pub fn handler(ctx: Context<CancelExpiredEscrow>) -> Result<()> {
         &[escrow.bump],
     ]];
 
-    let refund_ctx = CpiContext::new_with_signer(
-        ctx.accounts.token_program.to_account_info(),
-        TransferChecked {
-            from: ctx.accounts.escrow_vault.to_account_info(),
-            mint: ctx.accounts.usdc_mint.to_account_info(),
-            to: ctx.accounts.client_usdc.to_account_info(),
-            authority: ctx.accounts.escrow_state.to_account_info(),
-        },
-        signer_seeds,
-    );
-    token::transfer_checked(refund_ctx, refund_amount, ctx.accounts.usdc_mint.decimals)?;
+    match escrow.payment_asset {
+        PaymentAsset::Usdc => {
+            let refund_ctx = CpiContext::new_with_signer(
+                ctx.accounts.token_program.to_account_info(),
+                TransferChecked {
+                    from: ctx.accounts.escrow_vault.to_account_info(),
+                    mint: ctx.accounts.usdc_mint.to_account_info(),
+                    to: ctx.accounts.client_usdc.to_account_info(),
+                    authority: ctx.accounts.escrow_state.to_account_info(),
+                },
+                signer_seeds,
+            );
+            token::transfer_checked(refund_ctx, refund_amount, ctx.accounts.usdc_mint.decimals)?;
+        }
+        PaymentAsset::Sol => {
+            let escrow_info = ctx.accounts.escrow_state.to_account_info();
+            let client_info = ctx.accounts.client.to_account_info();
+
+            if refund_amount > 0 {
+                **escrow_info.try_borrow_mut_lamports()? = escrow_info
+                    .lamports()
+                    .checked_sub(refund_amount)
+                    .ok_or(StrataSurgeError::MathOverflow)?;
+                **client_info.try_borrow_mut_lamports()? = client_info
+                    .lamports()
+                    .checked_add(refund_amount)
+                    .ok_or(StrataSurgeError::MathOverflow)?;
+            }
+        }
+        PaymentAsset::Eth => {
+            let mint_acc = ctx
+                .accounts
+                .payment_mint
+                .as_ref()
+                .ok_or_else(|| error!(StrataSurgeError::DeadlineNotReachedOrInvalidStatus))?;
+            let from_acc = ctx
+                .accounts
+                .escrow_payment_vault
+                .as_ref()
+                .ok_or_else(|| error!(StrataSurgeError::DeadlineNotReachedOrInvalidStatus))?;
+            let to_acc = ctx
+                .accounts
+                .client_payment_token
+                .as_ref()
+                .ok_or_else(|| error!(StrataSurgeError::DeadlineNotReachedOrInvalidStatus))?;
+
+            require_keys_eq!(from_acc.mint, mint_acc.key());
+            require_keys_eq!(from_acc.owner, ctx.accounts.escrow_state.key());
+            require_keys_eq!(to_acc.mint, mint_acc.key());
+            require_keys_eq!(to_acc.owner, ctx.accounts.client.key());
+
+            let refund_ctx = CpiContext::new_with_signer(
+                ctx.accounts.token_program.to_account_info(),
+                TransferChecked {
+                    from: from_acc.to_account_info(),
+                    mint: mint_acc.to_account_info(),
+                    to: to_acc.to_account_info(),
+                    authority: ctx.accounts.escrow_state.to_account_info(),
+                },
+                signer_seeds,
+            );
+            token::transfer_checked(refund_ctx, refund_amount, mint_acc.decimals)?;
+        }
+    }
 
     let close_ctx = CpiContext::new_with_signer(
         ctx.accounts.token_program.to_account_info(),
