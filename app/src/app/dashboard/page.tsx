@@ -29,14 +29,12 @@ function GateStatusIndicator({ escrow }: { escrow: Record<string, any> }) {
   const iconSrc = isUnlocked ? "/key.png" : "/lock.png";
 
   return (
-    <span className="inline-flex items-center gap-2.5 text-xs font-semibold text-[#F4F4F5]">
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#C6F432] bg-[#121215] p-0.5 shadow-[0_0_10px_rgba(198,244,50,0.25)]">
-        <img
-          src={iconSrc}
-          alt={label}
-          className="h-full w-full object-contain"
-        />
-      </span>
+    <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#F4F4F5]">
+      <img
+        src={iconSrc}
+        alt={label}
+        className="h-6 w-6 shrink-0 object-contain"
+      />
       <span>{label}</span>
     </span>
   );
@@ -239,14 +237,12 @@ export default function DashboardPage() {
           })}
         </div>
 
-        <div className="flex items-center gap-2.5 text-xs text-[#1E4E8C]">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#C6F432] bg-[#121215] p-0.5 shadow-[0_0_10px_rgba(198,244,50,0.25)]">
-            <img
-              src="/wallet.png"
-              alt="Wallet status"
-              className="h-full w-full object-contain"
-            />
-          </span>
+        <div className="flex items-center gap-2 text-xs text-[#1E4E8C]">
+          <img
+            src="/wallet.png"
+            alt="Wallet status"
+            className="h-6 w-6 shrink-0 object-contain"
+          />
           <span>
             {isWalletConnected
               ? "Wallet connected · Live + Local State"

@@ -6,7 +6,6 @@ import {
   ArrowUpRight,
   FileText,
   Search,
-  WalletCards,
 } from "lucide-react";
 import { useEscrows } from "@/hooks/useEscrows";
 import {
@@ -32,14 +31,12 @@ function GateStatusIndicator({ escrow }: { escrow: Record<string, any> }) {
   const iconSrc = isUnlocked ? "/key.png" : "/lock.png";
 
   return (
-    <span className="inline-flex items-center gap-2.5 text-xs font-semibold text-[#F4F4F5]">
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#C6F432] bg-[#121215] p-0.5 shadow-[0_0_10px_rgba(198,244,50,0.25)]">
-        <img
-          src={iconSrc}
-          alt={label}
-          className="h-full w-full object-contain"
-        />
-      </span>
+    <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#F4F4F5]">
+      <img
+        src={iconSrc}
+        alt={label}
+        className="h-6 w-6 shrink-0 object-contain"
+      />
       <span>{label}</span>
     </span>
   );
@@ -149,10 +146,16 @@ export default function VaultsPage() {
       <Card elevated className="mb-6 p-4 sm:p-5">
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-2 text-xs text-[#476C9B]">
-            <WalletCards className="h-4 w-4 text-[#3BA7F2]" />
-            {isWalletConnected
-              ? `Connected wallet · ${activeWallet.slice(0, 8)}…${activeWallet.slice(-6)}`
-              : "Demo Mode · local escrow state"}
+            <img
+              src="/wallet.png"
+              alt="Wallet status"
+              className="h-5 w-5 shrink-0 object-contain"
+            />
+            <span>
+              {isWalletConnected
+                ? `Connected wallet · ${activeWallet.slice(0, 8)}…${activeWallet.slice(-6)}`
+                : "Demo Mode · local escrow state"}
+            </span>
           </div>
           <label className="relative block w-full md:max-w-sm">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#3BA7F2]" />
@@ -281,4 +284,6 @@ export default function VaultsPage() {
     </div>
   );
 }
+
+
 
