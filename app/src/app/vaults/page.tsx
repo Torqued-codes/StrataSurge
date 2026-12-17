@@ -5,9 +5,7 @@ import Link from "next/link";
 import {
   ArrowUpRight,
   FileText,
-  ReceiptText,
   Search,
-  ShieldCheck,
   WalletCards,
 } from "lucide-react";
 import { useEscrows } from "@/hooks/useEscrows";
@@ -98,8 +96,12 @@ export default function VaultsPage() {
       <div className="mb-7 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <div className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#3BA7F2]">
-            <ShieldCheck className="h-3.5 w-3.5" />
-            Vault Operations Hub
+            <img
+              src="/vault.png"
+              alt="Vault Operations Hub"
+              className="h-4 w-4 shrink-0 object-contain"
+            />
+            <span>Vault Operations Hub</span>
           </div>
           <h1 className="mt-2 text-2xl font-bold tracking-tight text-[#0B3D91] sm:text-3xl">
             Vaults & Receipts
@@ -243,7 +245,11 @@ export default function VaultsPage() {
                     href={`/escrow/${escrow.publicKey}`}
                     className="inline-flex items-center gap-1.5 text-[#E4E4E7] transition-colors hover:text-[#C6F432]"
                   >
-                    <ShieldCheck className="h-3.5 w-3.5 text-[#C6F432]" />
+                    <img
+                      src="/ins.png"
+                      alt="Vault Inspector"
+                      className="h-4 w-4 shrink-0 object-contain"
+                    />
                     <span>Vault Inspector</span>
                   </Link>
                   <button
@@ -251,7 +257,11 @@ export default function VaultsPage() {
                     onClick={() => setReceiptEscrow(escrow)}
                     className="inline-flex items-center gap-1.5 text-[#E4E4E7] transition-colors hover:text-[#C6F432] cursor-pointer"
                   >
-                    <ReceiptText className="h-3.5 w-3.5 text-[#C6F432]" />
+                    <img
+                      src="/rec.png"
+                      alt="View Receipt"
+                      className="h-4 w-4 shrink-0 object-contain"
+                    />
                     <span>View Receipt</span>
                   </button>
                 </div>
@@ -271,9 +281,4 @@ export default function VaultsPage() {
     </div>
   );
 }
-
-
-
-
-
 
