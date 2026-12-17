@@ -4,7 +4,6 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowUpRight,
-  CheckCircle2,
   FileText,
   ReceiptText,
   Search,
@@ -12,13 +11,43 @@ import {
   WalletCards,
 } from "lucide-react";
 import { useEscrows } from "@/hooks/useEscrows";
+import {
+  formatInrFromRaw,
+  formatUsdc,
+  shortenAddress,
+} from "@/lib/constants";
+import { useFxRate } from "@/context/FxRateContext";
 import { Card } from "@/components/ui/Card";
-import { EscrowCard } from "@/components/escrow/EscrowCard";
 import { SettlementReceipt } from "@/components/escrow/SettlementReceipt";
 import type { EscrowState } from "@/types/escrow";
 
+function GateStatusIndicator({ escrow }: { escrow: Record<string, any> }) {
+  const isUnlocked =
+    escrow.status === "Completed" ||
+    escrow.status === "Resolved" ||
+    Boolean(escrow.keyUnlocked) ||
+    Boolean(escrow.unlocked);
+
+  const label = isUnlocked ? "Key Unlocked" : "Gate Locked";
+  const iconSrc = isUnlocked ? "/key.png" : "/lock.png";
+
+  return (
+    <span className="inline-flex items-center gap-2.5 text-xs font-semibold text-[#F4F4F5]">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#C6F432] bg-[#121215] p-0.5 shadow-[0_0_10px_rgba(198,244,50,0.25)]">
+        <img
+          src={iconSrc}
+          alt={label}
+          className="h-full w-full object-contain"
+        />
+      </span>
+      <span>{label}</span>
+    </span>
+  );
+}
+
 export default function VaultsPage() {
   const { escrows, loading, activeWallet, isWalletConnected } = useEscrows();
+  const { usdcInrRate } = useFxRate();
   const [query, setQuery] = useState("");
   const [receiptEscrow, setReceiptEscrow] = useState<EscrowState | null>(null);
 
@@ -96,43 +125,100 @@ export default function VaultsPage() {
 
       {loading ? (
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {[1, 2, 3].map((item) => <Card key={item} className="h-72 animate-pulse p-5" />)}
+          {[1, 2, 3].map((item) => (
+            <Card key={item} className="h-72 animate-pulse p-5" />
+          ))}
         </div>
       ) : visibleEscrows.length === 0 ? (
         <Card elevated className="p-12 text-center">
           <FileText className="mx-auto h-7 w-7 text-[#3BA7F2]" />
           <p className="mt-3 text-sm font-semibold text-[#0B3D91]">No vaults match this search.</p>
           <p className="mt-1 text-xs text-[#476C9B]">Create an escrow or adjust the search term.</p>
-          <Link href="/escrow/new" className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-[#0B3D91] px-4 py-2 text-xs font-semibold text-white">
+          <Link
+            href="/escrow/new"
+            className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-[#0B3D91] px-4 py-2 text-xs font-semibold text-white"
+          >
             Create Escrow <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
         </Card>
       ) : (
-        <>
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {visibleEscrows.map((escrow) => (
-              <div key={escrow.publicKey} className="relative">
-                <EscrowCard escrow={escrow} activeWallet={activeWallet} />
-                <div className="mt-2 flex items-center justify-between rounded-lg border border-[#3BA7F2]/20 bg-white/60 px-3 py-2 text-[10px] backdrop-blur-md">
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {visibleEscrows.map((escrow) => {
+            const item = escrow as Record<string, any>;
+            return (
+              <div key={escrow.publicKey} className="relative flex flex-col">
+                <div className="flex flex-1 flex-col justify-between rounded-xl border border-white/25 bg-[#121215] p-5 space-y-4 transition-colors duration-150 hover:border-[#C6F432]">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2 text-xs text-[#A1A1AA]">
+                      <span className="font-mono">
+                        #
+                        {item.escrowId ??
+                          item.id ??
+                          shortenAddress(escrow.publicKey, 4)}
+                      </span>
+                      <span className="rounded border border-white/[0.12] bg-[#18181D] px-2 py-0.5 font-mono text-[11px] font-semibold uppercase text-[#C6F432]">
+                        {escrow.status}
+                      </span>
+                    </div>
+                    <h3 className="text-base font-bold text-white truncate">
+                      {item.title ?? item.deliverableTitle ?? "Milestone Escrow"}
+                    </h3>
+                    {item.description && (
+                      <p className="text-xs text-[#A1A1AA] line-clamp-2">
+                        {item.description}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3 border-t border-white/[0.08] pt-4">
+                    <div>
+                      <div className="font-mono text-lg font-bold text-white tabular-nums">
+                        {formatUsdc(escrow.amount)}{" "}
+                        <span className="text-xs font-medium text-[#A1A1AA]">
+                          USDC
+                        </span>
+                      </div>
+                      <div className="font-mono text-xs text-[#3BA7F2] tabular-nums">
+                        ≈ ₹{formatInrFromRaw(escrow.amount, usdcInrRate)}
+                      </div>
+                    </div>
+
+                    <GateStatusIndicator escrow={item} />
+                  </div>
+
+                  <div className="flex items-center justify-between border-t border-white/[0.08] pt-3 text-xs text-[#A1A1AA]">
+                    <span className="font-mono">
+                      Provider: {shortenAddress(escrow.provider, 4)}
+                    </span>
+                    <Link
+                      href={`/escrow/${escrow.publicKey}`}
+                      className="inline-flex items-center gap-1 font-semibold text-[#C6F432] hover:underline"
+                    >
+                      Inspect Vault
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                </div>
+
+                <div className="mt-2 flex items-center justify-between rounded-lg border border-white/20 bg-[#121215] px-3 py-2 text-[10px]">
                   <Link
                     href={`/escrow/${escrow.publicKey}`}
-                    className="inline-flex items-center gap-1 font-semibold text-[#0B3D91] hover:text-[#3BA7F2]"
+                    className="inline-flex items-center gap-1 font-semibold text-[#F4F4F5] hover:text-[#C6F432]"
                   >
                     <ShieldCheck className="h-3 w-3" /> Vault Inspector
                   </Link>
                   <button
                     type="button"
                     onClick={() => setReceiptEscrow(escrow)}
-                    className="inline-flex items-center gap-1 font-semibold text-[#0B3D91] hover:text-[#3BA7F2]"
+                    className="inline-flex items-center gap-1 font-semibold text-[#F4F4F5] hover:text-[#C6F432] cursor-pointer"
                   >
                     <ReceiptText className="h-3 w-3" /> View Receipt
                   </button>
                 </div>
               </div>
-            ))}
-          </div>
-
-        </>
+            );
+          })}
+        </div>
       )}
 
       {receiptEscrow && (
