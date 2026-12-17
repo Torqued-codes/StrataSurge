@@ -25,7 +25,7 @@ function GateStatusIndicator({ escrow }: { escrow: Record<string, any> }) {
     Boolean(escrow.unlocked);
 
   const label = isUnlocked ? "Key Unlocked" : "Gate Locked";
-  const iconSrc = isUnlocked ? "/unlock.png" : "/lock.png";
+  const iconSrc = isUnlocked ? "/key.png" : "/lock.png";
 
   return (
     <span className="inline-flex items-center gap-2.5 text-xs font-semibold text-[#F4F4F5]">
@@ -85,22 +85,6 @@ export default function DashboardPage() {
     ).length;
 
     return { lockedRaw, activeCount, completedCount };
-  }, [escrows]);
-
-  const gateSummary = useMemo(() => {
-    const unlockedCount = escrows.filter(
-      (e) =>
-        e.status === "Completed" ||
-        e.status === "Resolved" ||
-        Boolean((e as Record<string, any>).keyUnlocked) ||
-        Boolean((e as Record<string, any>).unlocked)
-    ).length;
-    const allUnlocked = escrows.length > 0 && unlockedCount === escrows.length;
-    return {
-      isUnlocked: allUnlocked,
-      label: allUnlocked ? "Key Unlocked" : "Gate Locked",
-      iconSrc: allUnlocked ? "/unlock.png" : "/lock.png",
-    };
   }, [escrows]);
 
   return (
@@ -218,32 +202,19 @@ export default function DashboardPage() {
           })}
         </div>
 
-        <div className="flex flex-wrap items-center gap-4 text-xs text-[#1E4E8C]">
-          <span className="inline-flex items-center gap-2.5 font-medium text-[#F4F4F5]">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#C6F432] bg-[#121215] p-0.5 shadow-[0_0_10px_rgba(198,244,50,0.25)]">
-              <img
-                src={gateSummary.iconSrc}
-                alt={gateSummary.label}
-                className="h-full w-full object-contain"
-              />
-            </span>
-            <span>{gateSummary.label}</span>
+        <div className="flex items-center gap-2.5 text-xs text-[#1E4E8C]">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#C6F432] bg-[#121215] p-0.5 shadow-[0_0_10px_rgba(198,244,50,0.25)]">
+            <img
+              src="/wallet.png"
+              alt="Wallet status"
+              className="h-full w-full object-contain"
+            />
           </span>
-
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#C6F432] bg-[#121215] p-0.5 shadow-[0_0_10px_rgba(198,244,50,0.25)]">
-              <img
-                src="/wallet.png"
-                alt="Wallet status"
-                className="h-full w-full object-contain"
-              />
-            </span>
-            <span>
-              {isWalletConnected
-                ? "Wallet connected · Live + Local State"
-                : "Demo Mode active · Connect Phantom for wallet signing"}
-            </span>
-          </div>
+          <span>
+            {isWalletConnected
+              ? "Wallet connected · Live + Local State"
+              : "Demo Mode active · Connect Phantom for wallet signing"}
+          </span>
         </div>
       </div>
 

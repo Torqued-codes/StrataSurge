@@ -1129,10 +1129,6 @@
     height: calc(var(--spacing) * 5);
   }
 
-  .h-6 {
-    height: calc(var(--spacing) * 6);
-  }
-
   .h-7 {
     height: calc(var(--spacing) * 7);
   }
@@ -1219,10 +1215,6 @@
 
   .w-5 {
     width: calc(var(--spacing) * 5);
-  }
-
-  .w-6 {
-    width: calc(var(--spacing) * 6);
   }
 
   .w-7 {
@@ -1897,10 +1889,6 @@
 
   .bg-\[\#121215\] {
     background-color: #121215;
-  }
-
-  .bg-\[\#141518\] {
-    background-color: #141518;
   }
 
   .bg-\[\#C6F432\] {
