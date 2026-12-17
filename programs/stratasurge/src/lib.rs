@@ -7,6 +7,7 @@ pub mod instructions;
 pub mod state;
 
 use instructions::*;
+use state::PaymentAsset;
 
 declare_id!("Evu3uSTM4ho7AFG7qXZGgJUsXNzg4NrVbvmiUmzLbRSm");
 
@@ -32,8 +33,9 @@ pub mod stratasurge {
         escrow_id: u64,
         amount: u64,
         deadline: i64,
+        payment_asset: Option<PaymentAsset>,
     ) -> Result<()> {
-        instructions::create_escrow::handler(ctx, escrow_id, amount, deadline)
+        instructions::create_escrow::handler(ctx, escrow_id, amount, deadline, payment_asset)
     }
 
     pub fn submit_deliverable(
@@ -56,7 +58,6 @@ pub mod stratasurge {
     pub fn raise_dispute(ctx: Context<RaiseDispute>) -> Result<()> {
         instructions::raise_dispute::handler(ctx)
     }
-
     pub fn resolve_dispute(
         ctx: Context<ResolveDispute>,
         provider_award: u64,
