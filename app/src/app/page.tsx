@@ -4,10 +4,8 @@ import React, { useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
-  CheckCircle2,
   KeyRound,
   Lock,
-  ShieldCheck,
   Unlock,
   Zap,
 } from "lucide-react";
@@ -17,32 +15,47 @@ import { Card } from "@/components/ui/Card";
 const STEPS = [
   {
     id: 0,
-    label: "01. Client Lock",
-    badge: "Funded PDA",
-    title: "Client Locks USDC into Program Vault",
+    num: "01",
+    label: "Deposit",
+    instruction: "create_escrow()",
+    title: "Client locks USDC into program vault",
     detail:
       "Customer deposits exact USDC (₹0 extra fee). Funds are held by a deterministic Vault PDA derived from [\"vault\", escrow_state]—neither party can unilaterally drain.",
-    hash: "Vault PDA: 7vK9...4mQp  |  Status: Funded  |  Key: Locked",
+    fields: [
+      { key: "Vault PDA", value: "7vK9...4mQp" },
+      { key: "Status", value: "Funded" },
+      { key: "Key", value: "Locked" },
+    ],
     icon: Lock,
   },
   {
     id: 1,
-    label: "02. Encrypted Hash Submit",
-    badge: "Submitted",
-    title: "Provider Commits AES-256-GCM Payload & SHA-256 Digest",
+    num: "02",
+    label: "Commit",
+    instruction: "submit_deliverable()",
+    title: "Provider commits AES-256-GCM payload & SHA-256 digest",
     detail:
       "Deliverable is encrypted client-side before IPFS pinning. The 32-byte SHA-256 digest and encrypted decryption key are committed on-chain while funds remain safely vaulted.",
-    hash: "SHA-256: 8f4a2c...91d0e4  |  IPFS: bafybei...fbzdi  |  Gate: Armed",
+    fields: [
+      { key: "SHA-256", value: "8f4a2c...91d0e4" },
+      { key: "IPFS", value: "bafybei...fbzdi" },
+      { key: "Gate", value: "Armed" },
+    ],
     icon: KeyRound,
   },
   {
     id: 2,
-    label: "03. Single-Block Atomic Unlock",
-    badge: "Completed (<400ms)",
-    title: "One Transaction: Payout Settled + Key Released",
+    num: "03",
+    label: "Settle",
+    instruction: "approve_and_unlock()",
+    title: "One transaction: payout settled + key released",
     detail:
       "Client invokes approve_and_unlock. In a single Solana block (<400ms), 98% settles to Provider, 2% to Treasury, and the decryption key unlocks in the Client's Vault.",
-    hash: "Payout: 98.0% Provider / 2.0% Fee  |  Key: Decrypted  |  Finality: 380ms",
+    fields: [
+      { key: "Payout", value: "98.0% / 2.0%" },
+      { key: "Key", value: "Decrypted" },
+      { key: "Finality", value: "380ms" },
+    ],
     icon: Unlock,
   },
 ];
@@ -203,34 +216,24 @@ export default function HomePage() {
           </Card>
         </div>
 
-        {/* Right Interactive Atomic Access-Gate Visualizer */}
+        {/* Right Interactive Atomic Access-Gate Visualizer (Updated Only) */}
         <div className="lg:col-span-6">
-          <Card className="p-6 space-y-5 ss-reveal" data-reveal style={{ "--reveal-delay": "140ms" } as React.CSSProperties}>
+          <div
+            className="rounded-xl border overflow-hidden ss-reveal"
+            data-reveal
+            style={
+              {
+                borderColor: "var(--ss-border)",
+                backgroundColor: "var(--ss-surface)",
+                "--reveal-delay": "140ms",
+              } as React.CSSProperties
+            }
+          >
+            {/* Segmented Step Bar */}
             <div
-              className="flex items-center justify-between border-b pb-4"
+              className="grid grid-cols-3 border-b"
               style={{ borderColor: "var(--ss-border)" }}
             >
-              <div className="flex items-center gap-2">
-                <ShieldCheck
-                  className="h-4 w-4"
-                  style={{ color: "var(--ss-accent-cyan)" }}
-                />
-                <span
-                  className="text-sm font-semibold"
-                  style={{ color: "var(--ss-text-primary)" }}
-                >
-                  Atomic Access-Gate Visualizer
-                </span>
-              </div>
-              <span
-                className="font-mono text-[11px] font-medium"
-                style={{ color: "var(--ss-accent-cyan)" }}
-              >
-                Interactive State Machine
-              </span>
-            </div>
-
-            <div className="grid grid-cols-3 gap-2">
               {STEPS.map((s) => {
                 const selected = activeStep === s.id;
                 return (
@@ -241,142 +244,123 @@ export default function HomePage() {
                     style={{
                       backgroundColor: selected
                         ? "var(--ss-surface-elevated)"
-                        : "var(--ss-surface)",
+                        : "transparent",
                       borderColor: selected
                         ? "var(--ss-accent-cyan)"
-                        : "var(--ss-border)",
+                        : "transparent",
                       color: selected
                         ? "var(--ss-text-primary)"
-                        : "var(--ss-text-secondary)",
+                        : "var(--ss-text-muted)",
                     }}
-                    className="ss-tactile rounded-lg border px-3 py-2.5 text-left transition-all cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ss-accent-cyan)]"
+                    className="flex items-center justify-center gap-2 border-b-2 px-4 py-3.5 text-xs font-medium transition-colors cursor-pointer hover:text-[var(--ss-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ss-accent-cyan)]"
                   >
-                    <div
-                      className="font-mono text-[10px] uppercase tracking-wider"
-                      style={{ color: "var(--ss-text-muted)" }}
-                    >
-                      {s.badge}
-                    </div>
-                    <div className="mt-1 text-xs font-semibold truncate">
-                      {s.label}
-                    </div>
+                    <span className="font-mono text-[11px] opacity-70">
+                      {s.num}
+                    </span>
+                    <span>{s.label}</span>
                   </button>
                 );
               })}
             </div>
 
-            <div
-              className="rounded-xl border p-5 space-y-4"
-              style={{
-                borderColor: "var(--ss-border)",
-                backgroundColor: "var(--ss-surface-elevated)",
-              }}
-            >
-              <div className="flex items-start gap-3">
-                <div
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border"
-                  style={{
-                    borderColor: "var(--ss-border)",
-                    backgroundColor: "var(--ss-surface)",
-                  }}
-                >
+            {/* Active Step Body */}
+            <div className="p-6 space-y-6">
+              <div className="space-y-2.5">
+                <div className="flex items-center gap-2 font-mono text-[11px]">
                   <StepIcon
-                    className="h-5 w-5"
+                    className="h-3.5 w-3.5"
                     style={{ color: "var(--ss-accent-cyan)" }}
                   />
+                  <span style={{ color: "var(--ss-accent-cyan)" }}>
+                    {current.instruction}
+                  </span>
                 </div>
-                <div>
-                  <h2
-                    className="text-base font-semibold"
-                    style={{ color: "var(--ss-text-primary)" }}
-                  >
-                    {current.title}
-                  </h2>
-                  <p
-                    className="mt-1.5 text-xs leading-relaxed"
-                    style={{ color: "var(--ss-text-secondary)" }}
-                  >
-                    {current.detail}
-                  </p>
-                </div>
-              </div>
 
-              <div
-                className="rounded-lg border px-3.5 py-2.5 font-mono text-[11px] tabular-nums"
-                style={{
-                  borderColor: "var(--ss-border)",
-                  backgroundColor: "var(--ss-surface)",
-                  color: "var(--ss-accent-cyan)",
-                }}
-              >
-                {current.hash}
-              </div>
-            </div>
-
-            <div className="grid grid-cols-3 gap-3 pt-1 text-center">
-              <div
-                className="rounded-lg border p-3"
-                style={{
-                  borderColor: "var(--ss-border)",
-                  backgroundColor: "var(--ss-surface-elevated)",
-                }}
-              >
-                <div
-                  className="font-mono text-sm font-bold tabular-nums"
-                  style={{ color: "var(--ss-accent-cyan)" }}
-                >
-                  ₹0 Fee
-                </div>
-                <div
-                  className="mt-0.5 text-[11px]"
-                  style={{ color: "var(--ss-text-muted)" }}
-                >
-                  Customer Extra Cost
-                </div>
-              </div>
-              <div
-                className="rounded-lg border p-3"
-                style={{
-                  borderColor: "var(--ss-border)",
-                  backgroundColor: "var(--ss-surface-elevated)",
-                }}
-              >
-                <div
-                  className="font-mono text-sm font-bold tabular-nums"
+                <h2
+                  className="text-lg font-semibold tracking-tight"
                   style={{ color: "var(--ss-text-primary)" }}
                 >
-                  2.00%
-                </div>
-                <div
-                  className="mt-0.5 text-[11px]"
-                  style={{ color: "var(--ss-text-muted)" }}
+                  {current.title}
+                </h2>
+                <p
+                  className="text-sm leading-relaxed"
+                  style={{ color: "var(--ss-text-secondary)" }}
                 >
-                  Provider Settlement Fee
-                </div>
+                  {current.detail}
+                </p>
               </div>
-              <div
-                className="rounded-lg border p-3"
-                style={{
-                  borderColor: "var(--ss-border)",
-                  backgroundColor: "var(--ss-surface-elevated)",
-                }}
+
+              {/* Clean Key-Value On-Chain Preview */}
+              <dl
+                className="divide-y border-t border-b font-mono text-xs"
+                style={{ borderColor: "var(--ss-border)" }}
               >
-                <div
-                  className="font-mono text-sm font-bold tabular-nums flex items-center justify-center gap-1"
-                  style={{ color: "var(--ss-accent-cyan)" }}
-                >
-                  <CheckCircle2 className="h-3.5 w-3.5" />
-                  AES-256
+                {current.fields.map((field) => (
+                  <div
+                    key={field.key}
+                    className="flex items-center justify-between py-2.5"
+                    style={{ borderColor: "var(--ss-border)" }}
+                  >
+                    <dt style={{ color: "var(--ss-text-muted)" }}>
+                      {field.key}
+                    </dt>
+                    <dd
+                      className="tabular-nums font-medium"
+                      style={{ color: "var(--ss-text-primary)" }}
+                    >
+                      {field.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+
+              {/* Inline Protocol Terms */}
+              <div className="grid grid-cols-3 gap-4 pt-1 text-left">
+                <div>
+                  <div
+                    className="font-mono text-sm font-semibold tabular-nums"
+                    style={{ color: "var(--ss-text-primary)" }}
+                  >
+                    ₹0
+                  </div>
+                  <div
+                    className="text-[11px]"
+                    style={{ color: "var(--ss-text-muted)" }}
+                  >
+                    Customer fee
+                  </div>
                 </div>
-                <div
-                  className="mt-0.5 text-[11px]"
-                  style={{ color: "var(--ss-text-muted)" }}
-                >
-                  Client-Side Gate
+                <div>
+                  <div
+                    className="font-mono text-sm font-semibold tabular-nums"
+                    style={{ color: "var(--ss-text-primary)" }}
+                  >
+                    2.00%
+                  </div>
+                  <div
+                    className="text-[11px]"
+                    style={{ color: "var(--ss-text-muted)" }}
+                  >
+                    Provider fee
+                  </div>
+                </div>
+                <div>
+                  <div
+                    className="font-mono text-sm font-semibold tabular-nums"
+                    style={{ color: "var(--ss-text-primary)" }}
+                  >
+                    AES-256
+                  </div>
+                  <div
+                    className="text-[11px]"
+                    style={{ color: "var(--ss-text-muted)" }}
+                  >
+                    Client-side gate
+                  </div>
                 </div>
               </div>
             </div>
-          </Card>
+          </div>
         </div>
       </div>
 
