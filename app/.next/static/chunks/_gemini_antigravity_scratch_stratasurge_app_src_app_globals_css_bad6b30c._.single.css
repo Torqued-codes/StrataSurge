@@ -63,7 +63,6 @@
       --tw-scale-x: 1;
       --tw-scale-y: 1;
       --tw-scale-z: 1;
-      --tw-divide-x-reverse: 0;
     }
 
     ::backdrop {
@@ -128,7 +127,6 @@
       --tw-scale-x: 1;
       --tw-scale-y: 1;
       --tw-scale-z: 1;
-      --tw-divide-x-reverse: 0;
     }
   }
 }
@@ -1163,6 +1161,10 @@
     height: calc(var(--spacing) * 72);
   }
 
+  .h-\[1px\] {
+    height: 1px;
+  }
+
   .h-\[36vh\] {
     height: 36vh;
   }
@@ -1185,10 +1187,6 @@
 
   .min-h-10 {
     min-height: calc(var(--spacing) * 10);
-  }
-
-  .min-h-\[72vh\] {
-    min-height: 72vh;
   }
 
   .min-h-screen {
@@ -1231,8 +1229,8 @@
     width: calc(var(--spacing) * 9);
   }
 
-  .w-11 {
-    width: calc(var(--spacing) * 11);
+  .w-10 {
+    width: calc(var(--spacing) * 10);
   }
 
   .w-24 {
@@ -1277,6 +1275,10 @@
 
   .max-w-md {
     max-width: var(--container-md);
+  }
+
+  .max-w-sm {
+    max-width: var(--container-sm);
   }
 
   .max-w-xl {
@@ -1480,12 +1482,6 @@
     --tw-space-y-reverse: 0;
     margin-top: calc(calc(var(--spacing) * 8) * var(--tw-space-y-reverse));
     margin-bottom: calc(calc(var(--spacing) * 8) * calc(1 - var(--tw-space-y-reverse)));
-  }
-
-  :where(.space-y-10 > :not(:last-child)) {
-    --tw-space-y-reverse: 0;
-    margin-top: calc(calc(var(--spacing) * 10) * var(--tw-space-y-reverse));
-    margin-bottom: calc(calc(var(--spacing) * 10) * calc(1 - var(--tw-space-y-reverse)));
   }
 
   :where(.space-y-24 > :not(:last-child)) {
@@ -2131,10 +2127,6 @@
     padding-block: calc(var(--spacing) * 10);
   }
 
-  .py-14 {
-    padding-block: calc(var(--spacing) * 14);
-  }
-
   .py-16 {
     padding-block: calc(var(--spacing) * 16);
   }
@@ -2155,16 +2147,12 @@
     padding-top: calc(var(--spacing) * 4);
   }
 
-  .pt-6 {
-    padding-top: calc(var(--spacing) * 6);
+  .pt-5 {
+    padding-top: calc(var(--spacing) * 5);
   }
 
   .pt-8 {
     padding-top: calc(var(--spacing) * 8);
-  }
-
-  .pt-12 {
-    padding-top: calc(var(--spacing) * 12);
   }
 
   .pt-24 {
@@ -2486,6 +2474,10 @@
     opacity: .4;
   }
 
+  .opacity-60 {
+    opacity: .6;
+  }
+
   .opacity-70 {
     opacity: .7;
   }
@@ -2552,6 +2544,12 @@
 
   .backdrop-blur-sm {
     --tw-backdrop-blur: blur(var(--blur-sm));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+    backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+  }
+
+  .backdrop-blur-xl {
+    --tw-backdrop-blur: blur(var(--blur-xl));
     -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
     backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
   }
@@ -2728,6 +2726,10 @@
 
     .hover\:text-\[\#3BA7F2\]:hover {
       color: #3ba7f2;
+    }
+
+    .hover\:text-\[var\(--ss-accent-cyan\)\]:hover {
+      color: var(--ss-accent-cyan);
     }
 
     .hover\:text-\[var\(--ss-text-primary\)\]:hover {
@@ -2925,10 +2927,6 @@
       display: none;
     }
 
-    .sm\:inline-block {
-      display: inline-block;
-    }
-
     .sm\:inline-flex {
       display: inline-flex;
     }
@@ -2951,10 +2949,6 @@
 
     .sm\:items-center {
       align-items: center;
-    }
-
-    .sm\:items-end {
-      align-items: flex-end;
     }
 
     .sm\:items-start {
@@ -3036,61 +3030,6 @@
 
     .md\:justify-between {
       justify-content: space-between;
-    }
-
-    :where(.md\:divide-x > :not(:last-child)) {
-      --tw-divide-x-reverse: 0;
-      border-inline-style: var(--tw-border-style);
-    }
-
-    :where(.md\:divide-x > :not(:last-child)):not(:-webkit-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
-      border-left-width: calc(1px * var(--tw-divide-x-reverse));
-      border-right-width: calc(1px * calc(1 - var(--tw-divide-x-reverse)));
-    }
-
-    :where(.md\:divide-x > :not(:last-child)):not(:-moz-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
-      border-left-width: calc(1px * var(--tw-divide-x-reverse));
-      border-right-width: calc(1px * calc(1 - var(--tw-divide-x-reverse)));
-    }
-
-    :where(.md\:divide-x > :not(:last-child)):not(:is(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
-      border-left-width: calc(1px * var(--tw-divide-x-reverse));
-      border-right-width: calc(1px * calc(1 - var(--tw-divide-x-reverse)));
-    }
-
-    :where(.md\:divide-x > :not(:last-child)):-webkit-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
-      border-right-width: calc(1px * var(--tw-divide-x-reverse));
-      border-left-width: calc(1px * calc(1 - var(--tw-divide-x-reverse)));
-    }
-
-    :where(.md\:divide-x > :not(:last-child)):-moz-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
-      border-right-width: calc(1px * var(--tw-divide-x-reverse));
-      border-left-width: calc(1px * calc(1 - var(--tw-divide-x-reverse)));
-    }
-
-    :where(.md\:divide-x > :not(:last-child)):is(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
-      border-right-width: calc(1px * var(--tw-divide-x-reverse));
-      border-left-width: calc(1px * calc(1 - var(--tw-divide-x-reverse)));
-    }
-
-    :where(.md\:divide-y-0 > :not(:last-child)) {
-      --tw-divide-y-reverse: 0;
-      border-bottom-style: var(--tw-border-style);
-      border-top-style: var(--tw-border-style);
-      border-top-width: calc(0px * var(--tw-divide-y-reverse));
-      border-bottom-width: calc(0px * calc(1 - var(--tw-divide-y-reverse)));
-    }
-
-    .md\:px-7 {
-      padding-inline: calc(var(--spacing) * 7);
-    }
-
-    .md\:first\:pl-0:first-child {
-      padding-left: 0;
-    }
-
-    .md\:last\:pr-0:last-child {
-      padding-right: 0;
     }
   }
 
@@ -4635,12 +4574,6 @@ body:has(.ss-operational-canvas) .ss-receipt-action-bar .ss-receipt-action-prima
   syntax: "*";
   inherits: false;
   initial-value: 1;
-}
-
-@property --tw-divide-x-reverse {
-  syntax: "*";
-  inherits: false;
-  initial-value: 0;
 }
 
 @keyframes spin {
