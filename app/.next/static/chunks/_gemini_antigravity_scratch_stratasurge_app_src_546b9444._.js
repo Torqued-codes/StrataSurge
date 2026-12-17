@@ -466,13 +466,29 @@ function writeMetadata(items) {
     // LocalStorage is only a metadata/cache layer; chain state remains authoritative.
     }
 }
+function extractAnchorErrorMessage(error) {
+    if (error && typeof error === "object") {
+        var _errObj_error;
+        const errObj = error;
+        if ((_errObj_error = errObj.error) === null || _errObj_error === void 0 ? void 0 : _errObj_error.errorMessage) {
+            var _errObj_error_errorCode;
+            const code = ((_errObj_error_errorCode = errObj.error.errorCode) === null || _errObj_error_errorCode === void 0 ? void 0 : _errObj_error_errorCode.code) ? " (".concat(errObj.error.errorCode.code, ")") : "";
+            return "".concat(errObj.error.errorMessage).concat(code);
+        }
+        if (Array.isArray(errObj.logs)) {
+            const anchorLine = errObj.logs.find((l)=>l.includes("Error Message:") || l.includes("AnchorError") || l.includes("failed:"));
+            if (anchorLine) return anchorLine;
+        }
+        if (errObj.message) return errObj.message;
+    }
+    return String(error);
+}
 function useEscrows() {
     var _wallet_publicKey;
     _s();
     const { program, connection, wallet, isConnected } = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$hooks$2f$useStratasurgeProgram$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useStratasurgeProgram"])();
     const [escrows, setEscrows] = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])([]);
     const [loading, setLoading] = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(true);
-    // Stabilize references so public Devnet RPC is not hammered on every render
     const programRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(program);
     programRef.current = program;
     const inFlightRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(false);
@@ -515,9 +531,11 @@ function useEscrows() {
                         usdcMint: __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["USDC_MINT"],
                         config: configPda,
                         systemProgram: __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f40$solana$2f$web3$2e$js$2f$lib$2f$index$2e$browser$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SystemProgram"].programId
-                    }).rpc();
+                    }).rpc({
+                        commitment: "confirmed"
+                    });
                 } catch (error) {
-                    throw new Error("ProtocolConfig is not initialized on Devnet and automatic initialization failed. " + "Connect the intended admin wallet and retry. ".concat(error instanceof Error ? error.message : String(error)));
+                    throw new Error("ProtocolConfig is not initialized on Devnet and automatic initialization failed. " + "Connect the intended admin wallet and retry. ".concat(extractAnchorErrorMessage(error)));
                 }
                 const initialized = await ((_accountNamespace_protocolConfig1 = accountNamespace.protocolConfig) === null || _accountNamespace_protocolConfig1 === void 0 ? void 0 : _accountNamespace_protocolConfig1.fetchNullable(configPda));
                 if (!initialized) {
@@ -548,7 +566,6 @@ function useEscrows() {
             const baseline = createSeedEscrows();
             const trackedPdas = readTrackedPdas();
             const currentProgram = programRef.current;
-            // Do not call getProgramAccounts when no wallet is connected and no PDAs are tracked
             if (!currentProgram || !activeWallet && trackedPdas.size === 0) {
                 const local = readMetadata();
                 const byPda = new Map();
@@ -566,7 +583,6 @@ function useEscrows() {
                 setLoading(false);
                 return merged;
             }
-            // Prevent concurrent duplicate RPC bursts on public Devnet
             if (inFlightRef.current) {
                 return escrows;
             }
@@ -582,8 +598,6 @@ function useEscrows() {
                 }["useEscrows.useCallback[refreshFromChain]"]));
                 const escrowAccountNs = currentProgram.account.escrowState;
                 const rowMap = new Map();
-                // 1. Use targeted memcmp filters (offset 8 = client/buyer, offset 40 = provider/seller)
-                // instead of unfiltered getProgramAccounts to avoid public Devnet 429 throttling.
                 if (activeWallet) {
                     const [clientRows, providerRows] = await Promise.all([
                         escrowAccountNs.all([
@@ -614,7 +628,6 @@ function useEscrows() {
                         rowMap.set(row.publicKey.toBase58(), row);
                     }
                 }
-                // 2. Fetch any session-tracked PDAs via single batched getMultipleAccounts RPC call
                 const missingTrackedKeys = Array.from(trackedPdas).filter({
                     "useEscrows.useCallback[refreshFromChain].missingTrackedKeys": (pda)=>!rowMap.has(pda)
                 }["useEscrows.useCallback[refreshFromChain].missingTrackedKeys"]).map({
@@ -694,7 +707,6 @@ function useEscrows() {
                 writeMetadata(merged);
                 return merged;
             } catch (e) {
-                // Fall back gracefully to cached/baseline state on transient RPC 429 errors
                 const local = readMetadata();
                 const byPda = new Map();
                 baseline.forEach({
@@ -758,7 +770,9 @@ function useEscrows() {
             }
             let txSignature;
             try {
-                txSignature = await program.methods.createEscrow(new __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$bn$2e$js$2f$lib$2f$bn$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__BN$3e$__["BN"](escrowIdNum), new __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$bn$2e$js$2f$lib$2f$bn$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__BN$3e$__["BN"](amountRaw), new __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$bn$2e$js$2f$lib$2f$bn$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__BN$3e$__["BN"](Math.floor(input.deadlineTimestamp))).accountsPartial({
+                // Build transaction and simulate against our configured Devnet RPC first
+                // so any Anchor program error is surfaced directly instead of Phantom's generic warning.
+                const tx = await program.methods.createEscrow(new __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$bn$2e$js$2f$lib$2f$bn$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__BN$3e$__["BN"](escrowIdNum), new __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$bn$2e$js$2f$lib$2f$bn$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__BN$3e$__["BN"](amountRaw), new __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f$bn$2e$js$2f$lib$2f$bn$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__BN$3e$__["BN"](Math.floor(input.deadlineTimestamp))).accountsPartial({
                     client,
                     provider: providerPk,
                     config: configPda,
@@ -769,9 +783,29 @@ function useEscrows() {
                     tokenProgram: __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$node_modules$2f40$solana$2f$spl$2d$token$2f$lib$2f$esm$2f$constants$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TOKEN_PROGRAM_ID"],
                     systemProgram: __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f40$solana$2f$web3$2e$js$2f$lib$2f$index$2e$browser$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SystemProgram"].programId,
                     rent: __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f40$solana$2f$web3$2e$js$2f$lib$2f$index$2e$browser$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SYSVAR_RENT_PUBKEY"]
-                }).preInstructions(preInstructions).rpc();
+                }).preInstructions(preInstructions).transaction();
+                tx.feePayer = client;
+                const { blockhash } = await connection.getLatestBlockhash("confirmed");
+                tx.recentBlockhash = blockhash;
+                const sim = await connection.simulateTransaction(tx);
+                if (sim.value.err) {
+                    var _sim_value_logs;
+                    console.error("Devnet createEscrow simulation logs:", sim.value.logs);
+                    var _sim_value_logs_find;
+                    const logDetail = (_sim_value_logs_find = (_sim_value_logs = sim.value.logs) === null || _sim_value_logs === void 0 ? void 0 : _sim_value_logs.find({
+                        "useEscrows.useCallback[createEscrow]": (l)=>l.includes("Error Message:") || l.includes("AnchorError") || l.includes("failed:")
+                    }["useEscrows.useCallback[createEscrow]"])) !== null && _sim_value_logs_find !== void 0 ? _sim_value_logs_find : JSON.stringify(sim.value.err);
+                    throw new Error(logDetail);
+                }
+                if (!program.provider.sendAndConfirm) {
+                    throw new Error("Wallet provider does not support sendAndConfirm.");
+                }
+                txSignature = await program.provider.sendAndConfirm(tx, [], {
+                    commitment: "confirmed",
+                    skipPreflight: true
+                });
             } catch (error) {
-                throw new Error("Create escrow transaction failed on Devnet: ".concat(error instanceof Error ? error.message : String(error)));
+                throw new Error("Create escrow transaction failed on Devnet: ".concat(extractAnchorErrorMessage(error)));
             }
             const metadata = {
                 publicKey: escrowPda.toBase58(),
@@ -863,9 +897,12 @@ function useEscrows() {
                     provider: client,
                     config: configPda,
                     escrowState: new __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f40$solana$2f$web3$2e$js$2f$lib$2f$index$2e$browser$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PublicKey"](target.publicKey)
-                }).rpc();
+                }).rpc({
+                    commitment: "confirmed",
+                    skipPreflight: true
+                });
             } catch (error) {
-                throw new Error("Submit deliverable transaction failed on Devnet: ".concat(error instanceof Error ? error.message : String(error)));
+                throw new Error("Submit deliverable transaction failed on Devnet: ".concat(extractAnchorErrorMessage(error)));
             }
             const metadata = {
                 ...target,
@@ -937,9 +974,12 @@ function useEscrows() {
                     treasuryUsdc,
                     usdcMint: __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["USDC_MINT"],
                     tokenProgram: __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$node_modules$2f40$solana$2f$spl$2d$token$2f$lib$2f$esm$2f$constants$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TOKEN_PROGRAM_ID"]
-                }).preInstructions(preInstructions).rpc();
+                }).preInstructions(preInstructions).rpc({
+                    commitment: "confirmed",
+                    skipPreflight: true
+                });
             } catch (error) {
-                throw new Error("Unlock transaction failed on Devnet: ".concat(error instanceof Error ? error.message : String(error)));
+                throw new Error("Unlock transaction failed on Devnet: ".concat(extractAnchorErrorMessage(error)));
             }
             const metadata = {
                 ...target,
@@ -1003,9 +1043,12 @@ function useEscrows() {
                     clientUsdc,
                     usdcMint: __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["USDC_MINT"],
                     tokenProgram: __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$node_modules$2f40$solana$2f$spl$2d$token$2f$lib$2f$esm$2f$constants$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TOKEN_PROGRAM_ID"]
-                }).preInstructions(preInstructions).rpc();
+                }).preInstructions(preInstructions).rpc({
+                    commitment: "confirmed",
+                    skipPreflight: true
+                });
             } catch (error) {
-                throw new Error("Cancel transaction failed on Devnet: ".concat(error instanceof Error ? error.message : String(error)));
+                throw new Error("Cancel transaction failed on Devnet: ".concat(extractAnchorErrorMessage(error)));
             }
             const metadata = {
                 ...target,
@@ -1056,9 +1099,12 @@ function useEscrows() {
                 txSignature = await program.methods.raiseDispute().accountsPartial({
                     caller,
                     escrowState: new __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$node_modules$2f40$solana$2f$web3$2e$js$2f$lib$2f$index$2e$browser$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PublicKey"](target.publicKey)
-                }).rpc();
+                }).rpc({
+                    commitment: "confirmed",
+                    skipPreflight: true
+                });
             } catch (error) {
-                throw new Error("Dispute transaction failed on Devnet: ".concat(error instanceof Error ? error.message : String(error)));
+                throw new Error("Dispute transaction failed on Devnet: ".concat(extractAnchorErrorMessage(error)));
             }
             const metadata = {
                 ...target,
@@ -1154,9 +1200,12 @@ function useEscrows() {
                     treasuryUsdc,
                     usdcMint: __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["USDC_MINT"],
                     tokenProgram: __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$node_modules$2f40$solana$2f$spl$2d$token$2f$lib$2f$esm$2f$constants$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TOKEN_PROGRAM_ID"]
-                }).preInstructions(preInstructions).rpc();
+                }).preInstructions(preInstructions).rpc({
+                    commitment: "confirmed",
+                    skipPreflight: true
+                });
             } catch (error) {
-                throw new Error("Resolve dispute transaction failed on Devnet: ".concat(error instanceof Error ? error.message : String(error)));
+                throw new Error("Resolve dispute transaction failed on Devnet: ".concat(extractAnchorErrorMessage(error)));
             }
             const fee = Math.floor(rawProviderAward * __TURBOPACK__imported__module__$5b$project$5d2f2e$gemini$2f$antigravity$2f$scratch$2f$stratasurge$2f$app$2f$src$2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PROTOCOL_FEE_BPS"] / 10_000);
             const metadata = {

@@ -34,7 +34,7 @@ export function Navbar() {
             className="flex shrink-0 items-center gap-3 text-[var(--ss-text-primary)] transition-opacity hover:opacity-90"
           >
             <div
-              className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl border p-1"
+              className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl border"
               style={{
                 borderColor: "var(--ss-border)",
                 backgroundColor: "var(--ss-surface-elevated)",
@@ -43,7 +43,7 @@ export function Navbar() {
               <img
                 src="/logo.png"
                 alt="StrataSurge"
-                className="h-full w-full object-contain"
+                className="h-full w-full object-cover"
               />
             </div>
             <div className="flex items-baseline gap-2">

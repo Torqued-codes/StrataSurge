@@ -257,12 +257,36 @@ function writeMetadata(items: EscrowState[]) {
   }
 }
 
+function extractAnchorErrorMessage(error: unknown): string {
+  if (error && typeof error === "object") {
+    const errObj = error as {
+      logs?: string[];
+      error?: { errorMessage?: string; errorCode?: { code?: string; number?: number } };
+      message?: string;
+    };
+
+    if (errObj.error?.errorMessage) {
+      const code = errObj.error.errorCode?.code ? ` (${errObj.error.errorCode.code})` : "";
+      return `${errObj.error.errorMessage}${code}`;
+    }
+
+    if (Array.isArray(errObj.logs)) {
+      const anchorLine = errObj.logs.find(
+        (l) => l.includes("Error Message:") || l.includes("AnchorError") || l.includes("failed:")
+      );
+      if (anchorLine) return anchorLine;
+    }
+
+    if (errObj.message) return errObj.message;
+  }
+  return String(error);
+}
+
 export function useEscrows() {
   const { program, connection, wallet, isConnected } = useStratasurgeProgram();
   const [escrows, setEscrows] = useState<EscrowState[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // Stabilize references so public Devnet RPC is not hammered on every render
   const programRef = useRef(program);
   programRef.current = program;
   const inFlightRef = useRef(false);
@@ -306,11 +330,11 @@ export function useEscrows() {
             config: configPda,
             systemProgram: SystemProgram.programId,
           })
-          .rpc();
+          .rpc({ commitment: "confirmed" });
       } catch (error) {
         throw new Error(
           `ProtocolConfig is not initialized on Devnet and automatic initialization failed. ` +
-            `Connect the intended admin wallet and retry. ${error instanceof Error ? error.message : String(error)}`
+            `Connect the intended admin wallet and retry. ${extractAnchorErrorMessage(error)}`
         );
       }
 
@@ -337,7 +361,6 @@ export function useEscrows() {
     const trackedPdas = readTrackedPdas();
     const currentProgram = programRef.current;
 
-    // Do not call getProgramAccounts when no wallet is connected and no PDAs are tracked
     if (!currentProgram || (!activeWallet && trackedPdas.size === 0)) {
       const local = readMetadata();
       const byPda = new Map<string, EscrowState>();
@@ -352,7 +375,6 @@ export function useEscrows() {
       return merged;
     }
 
-    // Prevent concurrent duplicate RPC bursts on public Devnet
     if (inFlightRef.current) {
       return escrows;
     }
@@ -373,8 +395,6 @@ export function useEscrows() {
 
       const rowMap = new Map<string, { publicKey: PublicKey; account: AnchorEscrowAccount }>();
 
-      // 1. Use targeted memcmp filters (offset 8 = client/buyer, offset 40 = provider/seller)
-      // instead of unfiltered getProgramAccounts to avoid public Devnet 429 throttling.
       if (activeWallet) {
         const [clientRows, providerRows] = await Promise.all([
           escrowAccountNs
@@ -390,7 +410,6 @@ export function useEscrows() {
         }
       }
 
-      // 2. Fetch any session-tracked PDAs via single batched getMultipleAccounts RPC call
       const missingTrackedKeys = Array.from(trackedPdas)
         .filter((pda) => !rowMap.has(pda))
         .map((pda) => safePublicKey(pda))
@@ -459,7 +478,6 @@ export function useEscrows() {
       writeMetadata(merged);
       return merged;
     } catch {
-      // Fall back gracefully to cached/baseline state on transient RPC 429 errors
       const local = readMetadata();
       const byPda = new Map<string, EscrowState>();
       baseline.forEach((item) => byPda.set(item.publicKey, item));
@@ -514,7 +532,9 @@ export function useEscrows() {
 
       let txSignature: string;
       try {
-        txSignature = await program.methods
+        // Build transaction and simulate against our configured Devnet RPC first
+        // so any Anchor program error is surfaced directly instead of Phantom's generic warning.
+        const tx = await program.methods
           .createEscrow(
             new BN(escrowIdNum),
             new BN(amountRaw),
@@ -533,10 +553,33 @@ export function useEscrows() {
             rent: SYSVAR_RENT_PUBKEY,
           })
           .preInstructions(preInstructions)
-          .rpc();
+          .transaction();
+
+        tx.feePayer = client;
+        const { blockhash } = await connection.getLatestBlockhash("confirmed");
+        tx.recentBlockhash = blockhash;
+
+        const sim = await connection.simulateTransaction(tx);
+        if (sim.value.err) {
+          console.error("Devnet createEscrow simulation logs:", sim.value.logs);
+          const logDetail =
+            sim.value.logs?.find(
+              (l) => l.includes("Error Message:") || l.includes("AnchorError") || l.includes("failed:")
+            ) ?? JSON.stringify(sim.value.err);
+          throw new Error(logDetail);
+        }
+
+        if (!program.provider.sendAndConfirm) {
+          throw new Error("Wallet provider does not support sendAndConfirm.");
+        }
+
+        txSignature = await program.provider.sendAndConfirm(tx, [], {
+          commitment: "confirmed",
+          skipPreflight: true,
+        });
       } catch (error) {
         throw new Error(
-          `Create escrow transaction failed on Devnet: ${error instanceof Error ? error.message : String(error)}`
+          `Create escrow transaction failed on Devnet: ${extractAnchorErrorMessage(error)}`
         );
       }
 
@@ -629,10 +672,10 @@ export function useEscrows() {
             config: configPda,
             escrowState: new PublicKey(target.publicKey),
           })
-          .rpc();
+          .rpc({ commitment: "confirmed", skipPreflight: true });
       } catch (error) {
         throw new Error(
-          `Submit deliverable transaction failed on Devnet: ${error instanceof Error ? error.message : String(error)}`
+          `Submit deliverable transaction failed on Devnet: ${extractAnchorErrorMessage(error)}`
         );
       }
 
@@ -712,10 +755,10 @@ export function useEscrows() {
             tokenProgram: TOKEN_PROGRAM_ID,
           })
           .preInstructions(preInstructions)
-          .rpc();
+          .rpc({ commitment: "confirmed", skipPreflight: true });
       } catch (error) {
         throw new Error(
-          `Unlock transaction failed on Devnet: ${error instanceof Error ? error.message : String(error)}`
+          `Unlock transaction failed on Devnet: ${extractAnchorErrorMessage(error)}`
         );
       }
 
@@ -784,10 +827,10 @@ export function useEscrows() {
             tokenProgram: TOKEN_PROGRAM_ID,
           })
           .preInstructions(preInstructions)
-          .rpc();
+          .rpc({ commitment: "confirmed", skipPreflight: true });
       } catch (error) {
         throw new Error(
-          `Cancel transaction failed on Devnet: ${error instanceof Error ? error.message : String(error)}`
+          `Cancel transaction failed on Devnet: ${extractAnchorErrorMessage(error)}`
         );
       }
 
@@ -839,10 +882,10 @@ export function useEscrows() {
             caller,
             escrowState: new PublicKey(target.publicKey),
           })
-          .rpc();
+          .rpc({ commitment: "confirmed", skipPreflight: true });
       } catch (error) {
         throw new Error(
-          `Dispute transaction failed on Devnet: ${error instanceof Error ? error.message : String(error)}`
+          `Dispute transaction failed on Devnet: ${extractAnchorErrorMessage(error)}`
         );
       }
 
@@ -943,10 +986,10 @@ export function useEscrows() {
             tokenProgram: TOKEN_PROGRAM_ID,
           })
           .preInstructions(preInstructions)
-          .rpc();
+          .rpc({ commitment: "confirmed", skipPreflight: true });
       } catch (error) {
         throw new Error(
-          `Resolve dispute transaction failed on Devnet: ${error instanceof Error ? error.message : String(error)}`
+          `Resolve dispute transaction failed on Devnet: ${extractAnchorErrorMessage(error)}`
         );
       }
 
