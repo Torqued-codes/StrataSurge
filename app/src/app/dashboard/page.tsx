@@ -2,20 +2,44 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { Plus, RotateCcw, Zap } from "lucide-react";
+import { ArrowUpRight, Clock, Plus, RotateCcw, Zap } from "lucide-react";
 import { useEscrows } from "@/hooks/useEscrows";
 import {
   DEMO_CLIENT_PUBKEY,
   DEMO_PROVIDER_PUBKEY,
   formatInrFromRaw,
   formatUsdc,
+  shortenAddress,
 } from "@/lib/constants";
 import { Button } from "@/components/ui/Button";
 import { useFxRate } from "@/context/FxRateContext";
 import { Card } from "@/components/ui/Card";
-import { EscrowCard } from "@/components/escrow/EscrowCard";
 
 type RoleTab = "all" | "client" | "provider";
+
+function GateStatusIndicator({ escrow }: { escrow: Record<string, any> }) {
+  const isUnlocked =
+    escrow.status === "Completed" ||
+    escrow.status === "Resolved" ||
+    Boolean(escrow.keyUnlocked) ||
+    Boolean(escrow.unlocked);
+
+  const label = isUnlocked ? "Key Unlocked" : "Gate Locked";
+  const iconSrc = isUnlocked ? "/unlock.png" : "/lock.png";
+
+  return (
+    <span className="inline-flex items-center gap-2.5 text-xs font-semibold text-[#F4F4F5]">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#C6F432] bg-[#121215] p-0.5 shadow-[0_0_10px_rgba(198,244,50,0.25)]">
+        <img
+          src={iconSrc}
+          alt={label}
+          className="h-full w-full object-contain"
+        />
+      </span>
+      <span>{label}</span>
+    </span>
+  );
+}
 
 export default function DashboardPage() {
   const { escrows, loading, activeWallet, isWalletConnected, resetDemoData } =
@@ -61,6 +85,22 @@ export default function DashboardPage() {
     ).length;
 
     return { lockedRaw, activeCount, completedCount };
+  }, [escrows]);
+
+  const gateSummary = useMemo(() => {
+    const unlockedCount = escrows.filter(
+      (e) =>
+        e.status === "Completed" ||
+        e.status === "Resolved" ||
+        Boolean((e as Record<string, any>).keyUnlocked) ||
+        Boolean((e as Record<string, any>).unlocked)
+    ).length;
+    const allUnlocked = escrows.length > 0 && unlockedCount === escrows.length;
+    return {
+      isUnlocked: allUnlocked,
+      label: allUnlocked ? "Key Unlocked" : "Gate Locked",
+      iconSrc: allUnlocked ? "/unlock.png" : "/lock.png",
+    };
   }, [escrows]);
 
   return (
@@ -178,19 +218,32 @@ export default function DashboardPage() {
           })}
         </div>
 
-        <div className="flex items-center gap-2.5 text-xs text-[#1E4E8C]">
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[#C6F432] bg-[#121215] p-0.5 shadow-[0_0_10px_rgba(198,244,50,0.25)]">
-            <img
-              src="/wallet.png"
-              alt="Wallet status"
-              className="h-full w-full object-contain"
-            />
+        <div className="flex flex-wrap items-center gap-4 text-xs text-[#1E4E8C]">
+          <span className="inline-flex items-center gap-2.5 font-medium text-[#F4F4F5]">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#C6F432] bg-[#121215] p-0.5 shadow-[0_0_10px_rgba(198,244,50,0.25)]">
+              <img
+                src={gateSummary.iconSrc}
+                alt={gateSummary.label}
+                className="h-full w-full object-contain"
+              />
+            </span>
+            <span>{gateSummary.label}</span>
           </span>
-          <span>
-            {isWalletConnected
-              ? "Wallet connected · Live + Local State"
-              : "Demo Mode active · Connect Phantom for wallet signing"}
-          </span>
+
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#C6F432] bg-[#121215] p-0.5 shadow-[0_0_10px_rgba(198,244,50,0.25)]">
+              <img
+                src="/wallet.png"
+                alt="Wallet status"
+                className="h-full w-full object-contain"
+              />
+            </span>
+            <span>
+              {isWalletConnected
+                ? "Wallet connected · Live + Local State"
+                : "Demo Mode active · Connect Phantom for wallet signing"}
+            </span>
+          </div>
         </div>
       </div>
 
@@ -217,13 +270,74 @@ export default function DashboardPage() {
         </Card>
       ) : (
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {filteredEscrows.map((escrow) => (
-            <EscrowCard
-              key={escrow.publicKey}
-              escrow={escrow}
-              activeWallet={activeWallet}
-            />
-          ))}
+          {filteredEscrows.map((escrow) => {
+            const item = escrow as Record<string, any>;
+            return (
+              <div
+                key={escrow.publicKey}
+                className="flex flex-col justify-between rounded-xl border border-white/[0.12] bg-[#121215] p-5 space-y-4"
+              >
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2 text-xs text-[#A1A1AA]">
+                    <span className="font-mono">
+                      #
+                      {item.escrowId ??
+                        item.id ??
+                        shortenAddress(escrow.publicKey, 4)}
+                    </span>
+                    <span className="rounded border border-white/[0.12] bg-[#18181D] px-2 py-0.5 font-mono text-[11px] font-semibold uppercase text-[#C6F432]">
+                      {escrow.status}
+                    </span>
+                  </div>
+                  <h3 className="text-base font-bold text-white truncate">
+                    {item.title ?? item.deliverableTitle ?? "Milestone Escrow"}
+                  </h3>
+                  {item.description && (
+                    <p className="text-xs text-[#A1A1AA] line-clamp-2">
+                      {item.description}
+                    </p>
+                  )}
+                </div>
+
+                <div className="flex items-center justify-between gap-3 border-t border-white/[0.08] pt-4">
+                  <div>
+                    <div className="font-mono text-lg font-bold text-white tabular-nums">
+                      {formatUsdc(escrow.amount)}{" "}
+                      <span className="text-xs font-medium text-[#A1A1AA]">
+                        USDC
+                      </span>
+                    </div>
+                    <div className="font-mono text-xs text-[#3BA7F2] tabular-nums">
+                      ≈ ₹{formatInrFromRaw(escrow.amount, usdcInrRate)}
+                    </div>
+                  </div>
+
+                  <GateStatusIndicator escrow={item} />
+                </div>
+
+                <div className="flex items-center justify-between border-t border-white/[0.08] pt-3 text-xs text-[#A1A1AA]">
+                  <span className="font-mono">
+                    Provider: {shortenAddress(escrow.provider, 4)}
+                  </span>
+                  <div className="flex items-center gap-3">
+                    {item.deadline && (
+                      <span className="inline-flex items-center gap-1 font-mono text-[11px]">
+                        <Clock className="h-3 w-3" />
+                        {String(item.deadline)}
+                      </span>
+                    )}
+                    <Link
+                      href={`/escrow/${escrow.publicKey}`}
+                      className="inline-flex items-center gap-1 font-semibold text-[#C6F432] hover:underline"
+                    >
+                      Inspect Vault
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       )}
     </div>
