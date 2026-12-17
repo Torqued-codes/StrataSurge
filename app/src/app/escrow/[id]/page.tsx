@@ -9,7 +9,6 @@ import {
   CheckCircle2,
   Copy,
   KeyRound,
-  Lock,
   Unlock,
   UploadCloud,
   XCircle,
@@ -47,6 +46,7 @@ import {
 import { useFxRate } from "@/context/FxRateContext";
 
 const STEPPER = ["Funded", "Submitted", "Review / Dispute", "Settled"] as const;
+type DisplayCurrency = "USDC" | "SOL" | "ETH";
 
 export default function EscrowDetailPage() {
   const params = useParams<{ id: string }>();
@@ -67,6 +67,7 @@ export default function EscrowDetailPage() {
 
   const escrow = getEscrowById(escrowIdParam);
 
+  const [currency, setCurrency] = useState<DisplayCurrency>("USDC");
   const [submitModalOpen, setSubmitModalOpen] = useState(false);
   const [disputeModalOpen, setDisputeModalOpen] = useState(false);
   const [revisionModalOpen, setRevisionModalOpen] = useState(false);
@@ -137,6 +138,22 @@ export default function EscrowDetailPage() {
   );
   const isPastDeadline = Math.floor(Date.now() / 1000) > escrow.deadline;
 
+  const formatInSelectedCurrency = (rawAmount: number) => {
+    const usdcValue = Number(formatUsdc(rawAmount).replace(/,/g, ""));
+    if (!Number.isFinite(usdcValue)) {
+      return { value: formatUsdc(rawAmount), unit: "USDC" };
+    }
+    if (currency === "SOL") {
+      return { value: (usdcValue / 180).toFixed(3), unit: "SOL" };
+    }
+    if (currency === "ETH") {
+      return { value: (usdcValue / 3400).toFixed(4), unit: "ETH" };
+    }
+    return { value: formatUsdc(rawAmount), unit: "USDC" };
+  };
+
+  const principalDisplay = formatInSelectedCurrency(escrow.amount);
+
   const handleDecrypt = async () => {
     setDecrypting(true);
     try {
@@ -199,18 +216,44 @@ export default function EscrowDetailPage() {
           </p>
         </div>
 
-        <Card elevated className="px-5 py-3.5 shrink-0 text-right">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#476C9B]">
-            Vaulted Principal
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <div
+            className="inline-flex rounded-lg border border-white/[0.14] bg-[#121215] p-1"
+            role="group"
+            aria-label="Select display currency"
+          >
+            {(["USDC", "SOL", "ETH"] as const).map((unit) => {
+              const active = currency === unit;
+              return (
+                <button
+                  key={unit}
+                  type="button"
+                  onClick={() => setCurrency(unit)}
+                  className={`rounded-md px-2.5 py-1 font-mono text-xs font-semibold transition-colors cursor-pointer ${
+                    active
+                      ? "bg-[#C6F432] text-[#0B0B0C] font-bold"
+                      : "text-[#D4D4D8] hover:text-white hover:bg-white/[0.06]"
+                  }`}
+                >
+                  {unit}
+                </button>
+              );
+            })}
           </div>
-          <div className="mt-1 font-mono text-2xl font-bold text-[#0B3D91] tabular-nums">
-            {formatUsdc(escrow.amount)}{" "}
-            <span className="text-xs text-[#476C9B]">USDC</span>
-          </div>
-          <div className="font-mono text-xs font-semibold text-[#3BA7F2] tabular-nums">
-            ≈ ₹{formatInrFromRaw(escrow.amount, usdcInrRate)} INR
-          </div>
-        </Card>
+
+          <Card elevated className="px-5 py-3.5 shrink-0 text-right">
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#476C9B]">
+              Vaulted Principal
+            </div>
+            <div className="mt-1 font-mono text-2xl font-bold text-[#0B3D91] tabular-nums">
+              {principalDisplay.value}{" "}
+              <span className="text-xs text-[#476C9B]">{principalDisplay.unit}</span>
+            </div>
+            <div className="font-mono text-xs font-semibold text-[#3BA7F2] tabular-nums">
+              ≈ ₹{formatInrFromRaw(escrow.amount, usdcInrRate)} INR
+            </div>
+          </Card>
+        </div>
       </div>
 
       {/* 4-Step Visual State Stepper */}
@@ -311,7 +354,11 @@ export default function EscrowDetailPage() {
                 {isSettled ? (
                   <Unlock className="h-4 w-4 text-[#0B3D91]" />
                 ) : (
-                  <Lock className="h-4 w-4 text-[#476C9B]" />
+                  <img
+                    src="/lock.png"
+                    alt="Locked vault"
+                    className="h-5 w-5 shrink-0 object-contain"
+                  />
                 )}
                 <h2 className="text-sm font-semibold text-[#0B3D91]">
                   Decryption Key Vault
