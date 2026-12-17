@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { Plus, RotateCcw, Shield, Zap } from "lucide-react";
+import { Plus, RotateCcw, Zap } from "lucide-react";
 import { useEscrows } from "@/hooks/useEscrows";
 import {
   DEMO_CLIENT_PUBKEY,
@@ -178,8 +178,14 @@ export default function DashboardPage() {
           })}
         </div>
 
-        <div className="flex items-center gap-2 text-xs text-[#1E4E8C]">
-          <Shield className="h-3.5 w-3.5 text-[#3BA7F2]" />
+        <div className="flex items-center gap-2.5 text-xs text-[#1E4E8C]">
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[#C6F432] bg-[#121215] p-0.5 shadow-[0_0_10px_rgba(198,244,50,0.25)]">
+            <img
+              src="/wallet.png"
+              alt="Wallet status"
+              className="h-full w-full object-contain"
+            />
+          </span>
           <span>
             {isWalletConnected
               ? "Wallet connected · Live + Local State"
