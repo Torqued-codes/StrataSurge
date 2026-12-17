@@ -49,4 +49,11 @@ pub enum StrataSurgeError {
 
     #[msg("Arithmetic overflow occurred during fee calculation.")]
     MathOverflow,
+
+    #[msg("Unsupported payment asset or missing token mint/vault account.")]
+    UnsupportedPaymentAsset,
+
+    #[msg("Payment mint or token account does not match the escrow asset.")]
+    InvalidPaymentMintOrAccount,
 }
+
