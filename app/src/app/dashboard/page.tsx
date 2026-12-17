@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Clock, Plus, RotateCcw, Zap } from "lucide-react";
+import { ArrowUpRight, Plus, Zap } from "lucide-react";
 import { useEscrows } from "@/hooks/useEscrows";
 import {
   DEMO_CLIENT_PUBKEY,
@@ -16,6 +16,7 @@ import { useFxRate } from "@/context/FxRateContext";
 import { Card } from "@/components/ui/Card";
 
 type RoleTab = "all" | "client" | "provider";
+type DisplayCurrency = "USDC" | "SOL" | "ETH";
 
 function GateStatusIndicator({ escrow }: { escrow: Record<string, any> }) {
   const isUnlocked =
@@ -42,10 +43,10 @@ function GateStatusIndicator({ escrow }: { escrow: Record<string, any> }) {
 }
 
 export default function DashboardPage() {
-  const { escrows, loading, activeWallet, isWalletConnected, resetDemoData } =
-    useEscrows();
+  const { escrows, loading, activeWallet, isWalletConnected } = useEscrows();
   const { usdcInrRate } = useFxRate();
   const [roleTab, setRoleTab] = useState<RoleTab>("all");
+  const [currency, setCurrency] = useState<DisplayCurrency>("USDC");
 
   const filteredEscrows = useMemo(() => {
     if (roleTab === "client") {
@@ -87,6 +88,22 @@ export default function DashboardPage() {
     return { lockedRaw, activeCount, completedCount };
   }, [escrows]);
 
+  const formatInSelectedCurrency = (rawAmount: number) => {
+    const usdcValue = Number(formatUsdc(rawAmount).replace(/,/g, ""));
+    if (!Number.isFinite(usdcValue)) return formatUsdc(rawAmount);
+
+    // Reference conversion rates per 1 USDC; wire live SOL/ETH price feeds when connected
+    if (currency === "SOL") {
+      const solValue = usdcValue / 180;
+      return `${solValue.toFixed(3)} SOL`;
+    }
+    if (currency === "ETH") {
+      const ethValue = usdcValue / 3400;
+      return `${ethValue.toFixed(4)} ETH`;
+    }
+    return `${formatUsdc(rawAmount)} USDC`;
+  };
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-8">
       {/* Header */}
@@ -101,11 +118,32 @@ export default function DashboardPage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
-          <Button variant="ghost" size="sm" onClick={resetDemoData}>
-            <RotateCcw className="h-3.5 w-3.5" />
-            Reset Demo State
-          </Button>
+        <div className="flex flex-wrap items-center gap-3">
+          {/* Currency Switcher: USDC / SOL / ETH */}
+          <div
+            className="inline-flex rounded-lg border border-white/[0.14] bg-[#121215] p-1"
+            role="group"
+            aria-label="Select display currency"
+          >
+            {(["USDC", "SOL", "ETH"] as const).map((unit) => {
+              const active = currency === unit;
+              return (
+                <button
+                  key={unit}
+                  type="button"
+                  onClick={() => setCurrency(unit)}
+                  className={`rounded-md px-2.5 py-1 font-mono text-xs font-semibold transition-colors cursor-pointer ${
+                    active
+                      ? "bg-[#C6F432] text-[#0B0B0C] font-bold"
+                      : "text-[#D4D4D8] hover:text-white hover:bg-white/[0.06]"
+                  }`}
+                >
+                  {unit}
+                </button>
+              );
+            })}
+          </div>
+
           <Link href="/escrow/new">
             <Button size="md">
               <Plus className="h-4 w-4" />
@@ -122,8 +160,7 @@ export default function DashboardPage() {
             Total Locked Liquidity
           </div>
           <div className="mt-2 font-mono text-2xl font-bold text-[#0B3D91] tabular-nums">
-            {formatUsdc(metrics.lockedRaw)}{" "}
-            <span className="text-xs font-medium text-[#476C9B]">USDC</span>
+            {formatInSelectedCurrency(metrics.lockedRaw)}
           </div>
           <div className="mt-1 font-mono text-xs font-semibold text-[#3BA7F2] tabular-nums">
             ≈ ₹{formatInrFromRaw(metrics.lockedRaw, usdcInrRate)} INR
@@ -246,7 +283,7 @@ export default function DashboardPage() {
             return (
               <div
                 key={escrow.publicKey}
-                className="flex flex-col justify-between rounded-xl border border-white/[0.12] bg-[#121215] p-5 space-y-4"
+                className="flex flex-col justify-between rounded-xl border border-white/25 bg-[#121215] p-5 space-y-4 transition-colors duration-150 hover:border-[#C6F432]"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2 text-xs text-[#A1A1AA]">
@@ -273,10 +310,7 @@ export default function DashboardPage() {
                 <div className="flex items-center justify-between gap-3 border-t border-white/[0.08] pt-4">
                   <div>
                     <div className="font-mono text-lg font-bold text-white tabular-nums">
-                      {formatUsdc(escrow.amount)}{" "}
-                      <span className="text-xs font-medium text-[#A1A1AA]">
-                        USDC
-                      </span>
+                      {formatInSelectedCurrency(escrow.amount)}
                     </div>
                     <div className="font-mono text-xs text-[#3BA7F2] tabular-nums">
                       ≈ ₹{formatInrFromRaw(escrow.amount, usdcInrRate)}
@@ -290,21 +324,13 @@ export default function DashboardPage() {
                   <span className="font-mono">
                     Provider: {shortenAddress(escrow.provider, 4)}
                   </span>
-                  <div className="flex items-center gap-3">
-                    {item.deadline && (
-                      <span className="inline-flex items-center gap-1 font-mono text-[11px]">
-                        <Clock className="h-3 w-3" />
-                        {String(item.deadline)}
-                      </span>
-                    )}
-                    <Link
-                      href={`/escrow/${escrow.publicKey}`}
-                      className="inline-flex items-center gap-1 font-semibold text-[#C6F432] hover:underline"
-                    >
-                      Inspect Vault
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </Link>
-                  </div>
+                  <Link
+                    href={`/escrow/${escrow.publicKey}`}
+                    className="inline-flex items-center gap-1 font-semibold text-[#C6F432] hover:underline"
+                  >
+                    Inspect Vault
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </Link>
                 </div>
               </div>
             );

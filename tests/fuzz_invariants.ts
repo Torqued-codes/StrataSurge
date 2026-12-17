@@ -18,7 +18,18 @@ import * as crypto from "crypto";
 import { Stratasurge } from "../target/types/stratasurge";
 
 describe("stratasurge - property & conservation fuzz invariants", () => {
-  const provider = anchor.AnchorProvider.env();
+  const envProvider = anchor.AnchorProvider.env();
+  const wsConnection = new anchor.web3.Connection(
+    envProvider.connection.rpcEndpoint,
+    {
+      commitment: "confirmed",
+      wsEndpoint: envProvider.connection.rpcEndpoint.replace("https://", "wss://"),
+    }
+  );
+  const provider = new anchor.AnchorProvider(wsConnection, envProvider.wallet, {
+    commitment: "confirmed",
+    preflightCommitment: "confirmed",
+  });
   anchor.setProvider(provider);
 
   const program = anchor.workspace.Stratasurge as Program<Stratasurge>;
@@ -37,13 +48,15 @@ describe("stratasurge - property & conservation fuzz invariants", () => {
   let configPda: PublicKey;
 
   before(async () => {
+    const tx = new anchor.web3.Transaction();
     for (const kp of [client, serviceProvider, treasury, arbitrator]) {
-      const sig = await connection.requestAirdrop(
-        kp.publicKey,
-        5 * anchor.web3.LAMPORTS_PER_SOL
-      );
-      await connection.confirmTransaction(sig, "confirmed");
+      tx.add(SystemProgram.transfer({
+        fromPubkey: admin.publicKey,
+        toPubkey: kp.publicKey,
+        lamports: Math.floor((kp === client ? 0.035 : 0.003) * anchor.web3.LAMPORTS_PER_SOL),
+      }));
     }
+    await provider.sendAndConfirm(tx);
 
     configPda = PublicKey.findProgramAddressSync(
       [Buffer.from("config")],
@@ -166,8 +179,8 @@ describe("stratasurge - property & conservation fuzz invariants", () => {
         .signers([client])
         .rpc();
 
-      await program.methods
-        .submitDeliverable(
+      await new Promise((r) => setTimeout(r, 1200));
+      await program.methods.submitDeliverable(
           Array.from(crypto.randomBytes(32)),
           Array.from(crypto.randomBytes(64)),
           32

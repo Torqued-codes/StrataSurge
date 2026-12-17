@@ -34,8 +34,7 @@ describe("stratasurge - protocol & atomic escrow suite", () => {
   let usdcMint: PublicKey;
   let clientUsdc: PublicKey;
   let providerUsdc: PublicKey;
-  let treasuryUsdc: PublicKey;
-  let configPda: PublicKey;
+  let treasuryUsdc: PublicKey;
 
   const FEE_BPS = 200; // 2.00%
 
@@ -45,6 +44,10 @@ describe("stratasurge - protocol & atomic escrow suite", () => {
       program.programId
     )[0];
   }
+
+  const configPda = deriveConfigPda();
+  let treasuryOwner: PublicKey;
+
 
   function deriveEscrowPda(clientKey: PublicKey, escrowId: BN): PublicKey {
     return PublicKey.findProgramAddressSync(
@@ -64,50 +67,49 @@ describe("stratasurge - protocol & atomic escrow suite", () => {
     )[0];
   }
 
-  async function airdropSol(pubkey: PublicKey, sol = 5) {
-    const sig = await connection.requestAirdrop(
-      pubkey,
-      sol * anchor.web3.LAMPORTS_PER_SOL
+  async function airdropSol(pubkey: PublicKey, _sol = 0.15) {
+    const tx = new anchor.web3.Transaction().add(
+      SystemProgram.transfer({
+        fromPubkey: admin.publicKey,
+        toPubkey: pubkey,
+        lamports: Math.floor(0.008 * anchor.web3.LAMPORTS_PER_SOL),
+      })
     );
-    await connection.confirmTransaction(sig, "confirmed");
+    await provider.sendAndConfirm(tx);
   }
 
   before(async () => {
-    await Promise.all([
-      airdropSol(arbitrator.publicKey),
-      airdropSol(treasury.publicKey),
-      airdropSol(client.publicKey),
-      airdropSol(serviceProvider.publicKey),
-      airdropSol(attacker.publicKey),
-    ]);
+    const fundTx = new anchor.web3.Transaction();
+    for (const dest of [arbitrator.publicKey, treasury.publicKey, client.publicKey, serviceProvider.publicKey, attacker.publicKey]) {
+      fundTx.add(SystemProgram.transfer({
+        fromPubkey: admin.publicKey,
+        toPubkey: dest,
+        lamports: Math.floor((dest.equals(client.publicKey) ? 0.025 : 0.003) * anchor.web3.LAMPORTS_PER_SOL),
+      }));
+    }
 
-    usdcMint = await createMint(
-      connection,
-      admin,
-      admin.publicKey,
-      null,
-      6 // 6 decimals like USDC
-    );
+    await provider.sendAndConfirm(fundTx, [admin], { commitment: "confirmed" });
+
+    treasuryOwner = treasury.publicKey;
+    const existingCfgAcc = await connection.getAccountInfo(configPda);
+    if (existingCfgAcc) {
+      const existingCfg = await program.account.protocolConfig.fetch(configPda);
+      usdcMint = existingCfg.usdcMint;
+      treasuryOwner = existingCfg.treasury;
+    } else {
+      usdcMint = await createMint(
+        connection,
+        admin,
+        admin.publicKey,
+        null,
+        6 // 6 decimals like USDC
+      );
+    }
 
     const [clientAta, providerAta, treasuryAta] = await Promise.all([
-      getOrCreateAssociatedTokenAccount(
-        connection,
-        admin,
-        usdcMint,
-        client.publicKey
-      ),
-      getOrCreateAssociatedTokenAccount(
-        connection,
-        admin,
-        usdcMint,
-        serviceProvider.publicKey
-      ),
-      getOrCreateAssociatedTokenAccount(
-        connection,
-        admin,
-        usdcMint,
-        treasury.publicKey
-      ),
+      getOrCreateAssociatedTokenAccount(connection, admin, usdcMint, client.publicKey, false, "confirmed", { commitment: "confirmed" }),
+      getOrCreateAssociatedTokenAccount(connection, admin, usdcMint, serviceProvider.publicKey, false, "confirmed", { commitment: "confirmed" }),
+      getOrCreateAssociatedTokenAccount(connection, admin, usdcMint, treasuryOwner, false, "confirmed", { commitment: "confirmed" }),
     ]);
 
     clientUsdc = clientAta.address;
@@ -122,14 +124,51 @@ describe("stratasurge - protocol & atomic escrow suite", () => {
       admin,
       10_000_000_000 // 10,000 USDC
     );
-
-    configPda = deriveConfigPda();
   });
 
-  it("1. Rejects initialize_config when fee_bps exceeds 1000 (10%)", async () => {
+  it("1. Rejects config fee_bps when it exceeds 1000 (10%)", async () => {
+    const existing = await connection.getAccountInfo(configPda);
     try {
+      if (existing) {
+        await program.methods
+          .updateConfig(1001, null, null)
+          .accounts({
+            admin: admin.publicKey,
+            config: configPda,
+          })
+          .rpc();
+      } else {
+        await program.methods
+          .initializeConfig(1001)
+          .accounts({
+            admin: admin.publicKey,
+            arbitrator: arbitrator.publicKey,
+            treasury: treasury.publicKey,
+            usdcMint,
+            config: configPda,
+            systemProgram: SystemProgram.programId,
+          })
+          .rpc();
+      }
+      expect.fail("Should have rejected fee_bps > 1000");
+    } catch (err: any) {
+      expect(err.toString()).to.include("FeeExceedsMaximum");
+    }
+  });
+
+  it("2. Initializes or updates global ProtocolConfig with 200 bps (2%) fee", async () => {
+    const existing = await connection.getAccountInfo(configPda);
+    if (existing) {
       await program.methods
-        .initializeConfig(1001)
+        .updateConfig(FEE_BPS, arbitrator.publicKey, false)
+        .accounts({
+          admin: admin.publicKey,
+          config: configPda,
+        })
+        .rpc();
+    } else {
+      await program.methods
+        .initializeConfig(FEE_BPS)
         .accounts({
           admin: admin.publicKey,
           arbitrator: arbitrator.publicKey,
@@ -139,36 +178,19 @@ describe("stratasurge - protocol & atomic escrow suite", () => {
           systemProgram: SystemProgram.programId,
         })
         .rpc();
-      expect.fail("Should have rejected fee_bps > 1000");
-    } catch (err: any) {
-      expect(err.toString()).to.include("FeeExceedsMaximum");
     }
-  });
-
-  it("2. Initializes global ProtocolConfig with 200 bps (2%) fee", async () => {
-    await program.methods
-      .initializeConfig(FEE_BPS)
-      .accounts({
-        admin: admin.publicKey,
-        arbitrator: arbitrator.publicKey,
-        treasury: treasury.publicKey,
-        usdcMint,
-        config: configPda,
-        systemProgram: SystemProgram.programId,
-      })
-      .rpc();
 
     const cfg = await program.account.protocolConfig.fetch(configPda);
     expect(cfg.admin.toBase58()).to.equal(admin.publicKey.toBase58());
     expect(cfg.arbitrator.toBase58()).to.equal(arbitrator.publicKey.toBase58());
-    expect(cfg.treasury.toBase58()).to.equal(treasury.publicKey.toBase58());
+    expect(cfg.treasury.toBase58()).to.equal(treasuryOwner.toBase58());
     expect(cfg.feeBps).to.equal(FEE_BPS);
     expect(cfg.paused).to.equal(false);
   });
 
   it("3. Enforces creation guardrails (zero amount, past deadline, self-escrow)", async () => {
     const now = Math.floor(Date.now() / 1000);
-    const escrowId = new BN(999);
+    const escrowId = new BN(Date.now() * 10 + 1);
     const escrowPda = deriveEscrowPda(client.publicKey, escrowId);
     const vaultPda = deriveVaultPda(escrowPda);
 
@@ -220,7 +242,7 @@ describe("stratasurge - protocol & atomic escrow suite", () => {
   });
 
   it("4. Executes full atomic happy path: Create -> Submit -> Approve & Unlock", async () => {
-    const escrowId = new BN(1);
+    const escrowId = new BN(Date.now() * 10 + 2);
     const depositAmount = new BN(500_000_000); // 500 USDC
     const deadline = new BN(Math.floor(Date.now() / 1000) + 3600);
 
@@ -303,7 +325,7 @@ describe("stratasurge - protocol & atomic escrow suite", () => {
   });
 
   it("5. Cancels expired unsubmitted escrow and refunds 100% to client", async () => {
-    const escrowId = new BN(2);
+    const escrowId = new BN(Date.now() * 10 + 3);
     const depositAmount = new BN(200_000_000); // 200 USDC
     const shortDeadline = new BN(Math.floor(Date.now() / 1000) + 2);
 
@@ -332,8 +354,8 @@ describe("stratasurge - protocol & atomic escrow suite", () => {
     // Wait 3.5s for Solana clock to pass deadline
     await new Promise((resolve) => setTimeout(resolve, 3500));
 
-    await program.methods
-      .cancelExpiredEscrow()
+    await new Promise((r) => setTimeout(r, 1500));
+    await program.methods.cancelExpiredEscrow()
       .accounts({
         client: client.publicKey,
         config: configPda,
@@ -354,7 +376,7 @@ describe("stratasurge - protocol & atomic escrow suite", () => {
   });
 
   it("6. Handles dispute escalation and arbitrator split settlement", async () => {
-    const escrowId = new BN(3);
+    const escrowId = new BN(Date.now() * 10 + 4);
     const depositAmount = new BN(100_000_000); // 100 USDC
     const deadline = new BN(Math.floor(Date.now() / 1000) + 3600);
 

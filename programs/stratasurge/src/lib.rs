@@ -8,7 +8,7 @@ pub mod state;
 
 use instructions::*;
 
-declare_id!("StRaTa1111111111111111111111111111111111111");
+declare_id!("Evu3uSTM4ho7AFG7qXZGgJUsXNzg4NrVbvmiUmzLbRSm");
 
 #[program]
 pub mod stratasurge {

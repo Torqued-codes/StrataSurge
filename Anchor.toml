@@ -4,10 +4,10 @@
 resolution = true
 skip-lint = false
 
-[programs.localnet]
-stratasurge = "StRaTa1111111111111111111111111111111111111"
-
 [programs.devnet]
+stratasurge = "Evu3uSTM4ho7AFG7qXZGgJUsXNzg4NrVbvmiUmzLbRSm"
+
+[programs.localnet]
 stratasurge = "StRaTa1111111111111111111111111111111111111"
 
 [registry]
