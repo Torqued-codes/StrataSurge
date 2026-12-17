@@ -4,9 +4,25 @@ import React from "react";
 import Link from "next/link";
 import { PROGRAM_ID, SOLANA_NETWORK, shortenAddress } from "@/lib/constants";
 import { useFxRate } from "@/context/FxRateContext";
+import { useLiveCryptoInrRates } from "@/hooks/useLiveCryptoInrRates";
+
+function formatInr(amount: number | null, maximumFractionDigits = 2): string {
+  if (amount === null || !Number.isFinite(amount)) return "—";
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits,
+  }).format(amount);
+}
 
 export function Footer() {
-  const { formattedRate, isLive } = useFxRate();
+  const { formattedRate, usdcInrRate, isLive } = useFxRate();
+  const { solInr, ethInr, isWsConnected } = useLiveCryptoInrRates(usdcInrRate);
+
+  const streamActive = Boolean(isLive || isWsConnected);
+  const usdcDisplay = formattedRate || "₹92.21";
+  const solDisplay = solInr !== null ? formatInr(solInr, 2) : "₹5,257.10";
+  const ethDisplay = ethInr !== null ? formatInr(ethInr, 0) : "₹1,34,299";
 
   return (
     <footer
@@ -139,10 +155,32 @@ export function Footer() {
               <span
                 aria-hidden="true"
                 className={`h-1.5 w-1.5 rounded-full ${
-                  isLive ? "bg-emerald-500 animate-pulse" : "bg-slate-400"
+                  streamActive ? "bg-emerald-500 animate-pulse" : "bg-slate-400"
                 }`}
               />
-              FX Ref: 1 USDC ≈ {formattedRate}
+              1 USDC ≈ {usdcDisplay}
+            </span>
+
+            <span
+              className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1"
+              style={{
+                borderColor: "var(--ss-border)",
+                backgroundColor: "var(--ss-surface)",
+                color: "var(--ss-text-secondary)",
+              }}
+            >
+              1 SOL ≈ {solDisplay}
+            </span>
+
+            <span
+              className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1"
+              style={{
+                borderColor: "var(--ss-border)",
+                backgroundColor: "var(--ss-surface)",
+                color: "var(--ss-text-secondary)",
+              }}
+            >
+              1 ETH ≈ {ethDisplay}
             </span>
           </div>
 

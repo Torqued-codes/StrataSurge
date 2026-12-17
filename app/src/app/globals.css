@@ -20,9 +20,9 @@
   --color-ocean-secondary: #3ba7f2;
   --color-ocean-tertiary: #7fe7d6;
 
-  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
@@ -77,16 +77,27 @@ html {
 body {
   background-color: transparent;
   color: var(--ss-text-primary);
-  font-family: var(--font-sans);
+  font-family: var(--font-ibm-plex-mono), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 h1,
 h2,
 h3,
-h4 {
-  font-family: var(--font-display);
+h4,
+.font-display {
+  font-family: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   letter-spacing: -0.025em;
+}
+
+.font-mono,
+code,
+pre {
+  font-family: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 .bg-architectural-grid {
@@ -120,7 +131,7 @@ h4 {
   background-color: var(--ss-surface-elevated) !important;
   border: 1px solid var(--ss-border) !important;
   color: var(--ss-text-primary) !important;
-  font-family: var(--font-mono) !important;
+  font-family: var(--font-ibm-plex-mono), monospace !important;
   font-size: 12px !important;
   font-weight: 600 !important;
   height: 36px !important;
@@ -160,7 +171,7 @@ h4 {
   border-radius: 0 0 10px 10px;
   background: #121215;
   color: #c6f432;
-  font: 700 9px/1 var(--font-jetbrains-mono), monospace;
+  font: 700 9px/1 var(--font-ibm-plex-mono), monospace;
   letter-spacing: 0.16em;
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
 }
@@ -191,7 +202,7 @@ h4 {
   background: #18181c;
   padding: 0.35rem 0.55rem;
   color: #ffffff;
-  font: 700 8px/1 var(--font-jetbrains-mono), monospace;
+  font: 700 8px/1 var(--font-ibm-plex-mono), monospace;
   letter-spacing: 0.08em;
   white-space: nowrap;
 }
@@ -227,6 +238,7 @@ h4 {
   border-radius: 0.5rem;
   background: #18181b;
   color: #ffffff;
+  font-family: var(--font-inter), sans-serif;
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
@@ -517,7 +529,7 @@ h4 {
   border-radius: 0.5rem;
   background: linear-gradient(135deg, rgba(232, 246, 255, 0.97), rgba(255, 255, 255, 0.98));
   color: #476c9b;
-  font: 700 9px/1 var(--font-jetbrains-mono), monospace;
+  font: 700 9px/1 var(--font-ibm-plex-mono), monospace;
   letter-spacing: 0.14em;
   transition: transform 430ms cubic-bezier(0.2, 0.82, 0.25, 1), opacity 280ms ease;
   transform-origin: left center;

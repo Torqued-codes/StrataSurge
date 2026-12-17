@@ -421,8 +421,8 @@
 
 @layer theme {
   :root, :host {
-    --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
-    --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+    --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
     --color-red-900: #82181a;
     --color-emerald-500: #00bb7f;
     --color-slate-400: #90a1b9;
@@ -481,7 +481,7 @@
     --default-transition-timing-function: cubic-bezier(.4, 0, .2, 1);
     --default-font-family: var(--font-sans);
     --default-mono-font-family: var(--font-mono);
-    --font-display: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+    --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   }
 
   @supports (color: color(display-p3 0 0 0)) {
@@ -1498,8 +1498,16 @@
     margin-bottom: calc(calc(var(--spacing) * 24) * calc(1 - var(--tw-space-y-reverse)));
   }
 
+  .gap-x-2\.5 {
+    column-gap: calc(var(--spacing) * 2.5);
+  }
+
   .gap-x-6 {
     column-gap: calc(var(--spacing) * 6);
+  }
+
+  .gap-y-1 {
+    row-gap: var(--spacing);
   }
 
   .gap-y-2 {
@@ -2243,6 +2251,10 @@
 
   .font-mono {
     font-family: var(--font-mono);
+  }
+
+  .font-sans {
+    font-family: var(--font-sans);
   }
 
   .text-2xl {
@@ -3204,14 +3216,19 @@ html {
 
 body {
   color: var(--ss-text-primary);
-  font-family: var(--font-sans);
+  font-family: var(--font-ibm-plex-mono), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   background-color: rgba(0, 0, 0, 0);
 }
 
-h1, h2, h3, h4 {
-  font-family: var(--font-display);
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   letter-spacing: -.025em;
+}
+
+.font-mono, code, pre {
+  font-family: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 .bg-architectural-grid {
@@ -3236,7 +3253,7 @@ h1, h2, h3, h4 {
   background-color: var(--ss-surface-elevated) !important;
   border: 1px solid var(--ss-border) !important;
   color: var(--ss-text-primary) !important;
-  font-family: var(--font-mono) !important;
+  font-family: var(--font-ibm-plex-mono), monospace !important;
   border-radius: 8px !important;
   height: 36px !important;
   padding: 0 14px !important;
@@ -3268,7 +3285,7 @@ h1, h2, h3, h4 {
 .ss-receipt-printer-top {
   color: #c6f432;
   height: 30px;
-  font: 700 9px / 1 var(--font-jetbrains-mono), monospace;
+  font: 700 9px / 1 var(--font-ibm-plex-mono), monospace;
   letter-spacing: .16em;
   background: #121215;
   border: 1px solid rgba(255, 255, 255, .2);
@@ -3300,7 +3317,7 @@ h1, h2, h3, h4 {
 
 .ss-receipt-stamp {
   color: #fff;
-  font: 700 8px / 1 var(--font-jetbrains-mono), monospace;
+  font: 700 8px / 1 var(--font-ibm-plex-mono), monospace;
   letter-spacing: .08em;
   white-space: nowrap;
   background: #18181c;
@@ -3334,13 +3351,14 @@ h1, h2, h3, h4 {
 
 .ss-receipt-action {
   color: #fff;
+  min-height: 34px;
+  font-family: var(--font-inter), sans-serif;
   cursor: pointer;
   background: #18181b;
   border: 1px solid rgba(255, 255, 255, .2);
   border-radius: .5rem;
   align-items: center;
   gap: .4rem;
-  min-height: 34px;
   padding: 0 .75rem;
   font-size: 11px;
   font-weight: 600;
@@ -3634,7 +3652,7 @@ h1, h2, h3, h4 {
   content: "SEALED · AUTHORIZATION REQUIRED";
   z-index: 2;
   color: #476c9b;
-  font: 700 9px / 1 var(--font-jetbrains-mono), monospace;
+  font: 700 9px / 1 var(--font-ibm-plex-mono), monospace;
   letter-spacing: .14em;
   transform-origin: 0;
   -webkit-backface-visibility: hidden;
