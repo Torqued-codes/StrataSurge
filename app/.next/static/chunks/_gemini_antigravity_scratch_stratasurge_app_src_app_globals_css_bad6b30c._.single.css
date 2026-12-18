@@ -1241,6 +1241,10 @@
     width: calc(var(--spacing) * 10);
   }
 
+  .w-11 {
+    width: calc(var(--spacing) * 11);
+  }
+
   .w-24 {
     width: calc(var(--spacing) * 24);
   }
@@ -1498,16 +1502,8 @@
     margin-bottom: calc(calc(var(--spacing) * 24) * calc(1 - var(--tw-space-y-reverse)));
   }
 
-  .gap-x-2\.5 {
-    column-gap: calc(var(--spacing) * 2.5);
-  }
-
   .gap-x-6 {
     column-gap: calc(var(--spacing) * 6);
-  }
-
-  .gap-y-1 {
-    row-gap: var(--spacing);
   }
 
   .gap-y-2 {

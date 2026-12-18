@@ -8,12 +8,8 @@ import {
   Clipboard,
   Copy,
   Download,
-  FileCheck2,
-  FileText,
   Printer,
-  ReceiptText,
   Share2,
-  ShieldCheck,
   X,
 } from "lucide-react";
 import type { EscrowState } from "@/types/escrow";
@@ -248,12 +244,14 @@ export function SettlementReceipt({
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
             <div
-              className="ss-receipt-ledger-heading flex items-center gap-2 font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-[#C6F432]"
+              className="ss-receipt-ledger-heading flex items-center gap-2.5 font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-[#C6F432]"
               style={{ color: "#C6F432" }}
             >
-              <span className="inline-flex h-5 w-5 items-center justify-center rounded border border-[#C6F432]/30 bg-[#18181C] text-[#C6F432]">
-                <ReceiptText className="h-3.5 w-3.5" style={{ color: "#C6F432" }} />
-              </span>
+              <img
+                src="/logo.png"
+                alt="StrataSurge"
+                className="h-7 w-7 shrink-0 rounded border border-[#C6F432]/30 object-cover"
+              />
               StrataSurge / Settlement Ledger
             </div>
             <h2
@@ -288,7 +286,11 @@ export function SettlementReceipt({
                 color: "#FFFFFF",
               }}
             >
-              <ShieldCheck className="h-3.5 w-3.5" style={{ color: "#C6F432" }} />
+              <img
+                src="/se.png"
+                alt="Verified on-chain ledger"
+                className="h-5 w-5 shrink-0 object-contain"
+              />
               VERIFIED ON-CHAIN LEDGER
             </div>
             <span
@@ -310,7 +312,11 @@ export function SettlementReceipt({
           className="mb-4 flex items-center gap-2 rounded-lg border border-white/15 bg-[#18181C] px-3 py-2 text-[10px] font-semibold text-white sm:hidden"
           style={{ backgroundColor: "#18181C", color: "#FFFFFF" }}
         >
-          <ShieldCheck className="h-3.5 w-3.5" style={{ color: "#C6F432" }} />
+          <img
+            src="/se.png"
+            alt="Verified on-chain ledger"
+            className="h-5 w-5 shrink-0 object-contain"
+          />
           VERIFIED ON-CHAIN LEDGER
         </div>
 
@@ -362,12 +368,11 @@ export function SettlementReceipt({
           style={{ backgroundColor: "#18181C" }}
         >
           <div className="flex items-start gap-3">
-            <div
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-[#121215] text-[#C6F432]"
-              style={{ backgroundColor: "#121215", color: "#C6F432" }}
-            >
-              <FileCheck2 className="h-4 w-4" />
-            </div>
+            <img
+              src="/de.png"
+              alt="Deliverable"
+              className="h-11 w-11 shrink-0 rounded-lg border border-white/15 bg-[#121215] object-contain p-1"
+            />
             <div className="min-w-0 flex-1">
               <div
                 className="text-[9px] font-bold uppercase tracking-wider text-zinc-400"
@@ -644,19 +649,6 @@ export function SettlementReceipt({
             </span>
           </div>
         </div>
-
-        <div
-          className="mt-4 flex items-center gap-2 text-[10px] text-zinc-400"
-          style={{ color: "#A1A1AA" }}
-        >
-          <CheckCircle2
-            className="h-3.5 w-3.5 shrink-0 text-[#C6F432]"
-            style={{ color: "#C6F432" }}
-          />
-          FX reference is captured from the shared{" "}
-          {receipt.fxStatus === "live" ? "live WebSocket" : "WebSocket reconnecting"}{" "}
-          feed at render time. No additional settlement transaction or backend call is made.
-        </div>
       </div>
 
       <div
@@ -695,9 +687,10 @@ export function SettlementReceipt({
               className="ss-receipt-invoice-pill flex items-center gap-2 rounded-full border border-white/20 bg-[#121215] px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm"
               style={{ backgroundColor: "#121215", color: "#FFFFFF" }}
             >
-              <FileText
-                className="h-3.5 w-3.5 text-[#C6F432]"
-                style={{ color: "#C6F432" }}
+              <img
+                src="/bi.png"
+                alt="Invoice / Bill"
+                className="h-5 w-5 shrink-0 object-contain"
               />
               {animated ? "Confirmed settlement receipt" : "Invoice / Bill"}
             </div>
@@ -776,3 +769,11 @@ export function SettlementReceipt({
 
   return createPortal(overlay, document.body);
 }
+
+
+
+
+
+
+
+
