@@ -241,11 +241,7 @@ export function VaultDial({ mode, onAuthorize, protectedContent, requiredTurns =
       <div className="ss-vault-dial-shell rounded-xl border border-[#3BA7F2]/25 bg-white/70 p-4 backdrop-blur-md">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[#3BA7F2]">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              Tactile Vault Gate
-            </div>
-            <h3 className="mt-1 text-sm font-semibold text-[#0B3D91]">{modeLabel}</h3>
+            <h3 className="text-sm font-semibold text-[#0B3D91]">{modeLabel}</h3>
             <p className="mt-1 max-w-xl text-[11px] leading-relaxed text-[#476C9B]">
               Complete {safeRequiredTurns} full clockwise turns as a tactile confirmation gate. Wallet authorization and the escrow&apos;s confirmed state remain authoritative; rotation alone never reveals protected data.
             </p>
@@ -370,10 +366,6 @@ export function VaultDial({ mode, onAuthorize, protectedContent, requiredTurns =
       <div className={`ss-vault-gate ${isOpen ? "ss-vault-gate-open" : ""}`} aria-live="polite">
         {isOpen ? (
           <div className="ss-vault-gate-content">
-            <div className="mb-2 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[#0B3D91]">
-              <CheckCircle2 className="h-3.5 w-3.5 text-[#3BA7F2]" />
-              Secure authorization confirmed
-            </div>
             {protectedContent}
           </div>
         ) : (
