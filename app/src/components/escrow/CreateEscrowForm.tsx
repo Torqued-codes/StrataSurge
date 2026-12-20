@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useWallet } from "@solana/wallet-adapter-react";
-import { Shield, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import {
   DEMO_PROVIDER_PUBKEY,
   formatInrFromUsdc,
@@ -14,6 +14,11 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Card } from "@/components/ui/Card";
 import { useFxRate } from "@/context/FxRateContext";
+import { useCryptoSpotPrices } from "@/hooks/useCryptoSpotPrices";
+
+export type CurrencyMode = "USDC" | "SOL" | "ETH" | "INR";
+
+const CURRENCY_ORDER: CurrencyMode[] = ["USDC", "SOL", "ETH", "INR"];
 
 interface CreateEscrowFormProps {
   onCreate: (input: CreateEscrowInput) => Promise<{ publicKey: string }>;
@@ -22,51 +27,94 @@ interface CreateEscrowFormProps {
     title: string;
     amountUsdc: number;
     deadlineDays: number;
+    currency?: CurrencyMode;
+    inputAmount?: number;
   }) => void;
+  headerIcon?: React.ReactNode;
 }
 
 export function CreateEscrowForm({
   onCreate,
   onChangePreview,
+  headerIcon,
 }: CreateEscrowFormProps) {
   const router = useRouter();
   const { publicKey } = useWallet();
   const { usdcInrRate } = useFxRate();
+  const spot = useCryptoSpotPrices();
   const [provider, setProvider] = useState(DEMO_PROVIDER_PUBKEY);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
-  const [currencyMode, setCurrencyMode] = useState<"USDC" | "INR">("USDC");
+  const [currencyMode, setCurrencyMode] = useState<CurrencyMode>("USDC");
   const [rawInputAmount, setRawInputAmount] = useState("1500");
   const [deadlineDays, setDeadlineDays] = useState("7");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
+  const toUsdc = (val: number, mode: CurrencyMode) => {
+    if (!Number.isFinite(val) || val <= 0) return 0;
+    switch (mode) {
+      case "SOL":
+        return val * spot.solUsd;
+      case "ETH":
+        return val * spot.ethUsd;
+      case "INR":
+        return val / usdcInrRate;
+      case "USDC":
+      default:
+        return val * spot.usdcUsd;
+    }
+  };
+
+  const fromUsdc = (usdcVal: number, mode: CurrencyMode) => {
+    switch (mode) {
+      case "SOL":
+        return (usdcVal / spot.solUsd).toFixed(4);
+      case "ETH":
+        return (usdcVal / spot.ethUsd).toFixed(5);
+      case "INR":
+        return (usdcVal * usdcInrRate).toFixed(2);
+      case "USDC":
+      default:
+        return (usdcVal / spot.usdcUsd).toFixed(2);
+    }
+  };
+
   const numericAmount = Number(rawInputAmount) || 0;
-  const amountUsdc =
-    currencyMode === "USDC" ? numericAmount : numericAmount / usdcInrRate;
+  const amountUsdc = toUsdc(numericAmount, currencyMode);
 
   const notifyPreview = (
     nextProvider: string,
     nextTitle: string,
     nextUsdc: number,
-    nextDays: number
+    nextDays: number,
+    nextCurrency: CurrencyMode = currencyMode,
+    nextInputAmount: number = numericAmount
   ) => {
     onChangePreview?.({
       provider: nextProvider,
       title: nextTitle,
       amountUsdc: nextUsdc,
       deadlineDays: nextDays,
+      currency: nextCurrency,
+      inputAmount: nextInputAmount,
     });
   };
 
-  const handleToggleCurrency = () => {
-    if (currencyMode === "USDC") {
-      setCurrencyMode("INR");
-      setRawInputAmount((amountUsdc * usdcInrRate).toFixed(2));
-    } else {
-      setCurrencyMode("USDC");
-      setRawInputAmount(amountUsdc.toFixed(2));
-    }
+  const handleCycleCurrency = () => {
+    const nextIdx = (CURRENCY_ORDER.indexOf(currencyMode) + 1) % CURRENCY_ORDER.length;
+    const nextMode = CURRENCY_ORDER[nextIdx];
+    const formatted = fromUsdc(amountUsdc, nextMode);
+    setCurrencyMode(nextMode);
+    setRawInputAmount(formatted);
+    notifyPreview(
+      provider,
+      title,
+      amountUsdc,
+      Number(deadlineDays) || 7,
+      nextMode,
+      Number(formatted) || 0
+    );
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -113,13 +161,40 @@ export function CreateEscrowForm({
     }
   };
 
+  const nextCurrency =
+    CURRENCY_ORDER[(CURRENCY_ORDER.indexOf(currencyMode) + 1) % CURRENCY_ORDER.length];
+
+  const amountHint = (() => {
+    switch (currencyMode) {
+      case "SOL": {
+        const solInr = formatInrFromUsdc(spot.solUsd, usdcInrRate);
+        return `1 SOL = ${spot.solUsd.toFixed(2)} USDC · 1 SOL = ₹${solInr}`;
+      }
+      case "ETH": {
+        const ethInr = formatInrFromUsdc(spot.ethUsd, usdcInrRate);
+        return `1 ETH = ${spot.ethUsd.toFixed(2)} USDC · 1 ETH = ₹${ethInr}`;
+      }
+      case "INR":
+        return `≈ ${amountUsdc.toFixed(2)} USDC (Customer pays ₹0 extra fee)`;
+      case "USDC":
+      default:
+        return `≈ ₹${formatInrFromUsdc(amountUsdc, usdcInrRate)} INR (Customer pays ₹0 extra fee)`;
+    }
+  })();
+
   return (
     <Card elevated className="p-6">
       <form onSubmit={handleSubmit} className="space-y-5">
         <div className="flex items-center justify-between border-b border-[#3BA7F2]/20 pb-4">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7FE7D6]/45 text-[#0B3D91]">
-              <Shield className="h-4 w-4" />
+          <div className="flex items-center gap-3.5">
+            <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-xl bg-[#7FE7D6]/45 text-[#0B3D91]">
+              {headerIcon ?? (
+                <img
+                  src="/mil.png"
+                  alt="Milestone Parameters"
+                  className="h-10 w-10 object-contain"
+                />
+              )}
             </div>
             <div>
               <h2 className="text-base font-semibold text-[#0B3D91]">
@@ -185,36 +260,33 @@ export function CreateEscrowForm({
           <Input
             label={`Escrow Amount (${currencyMode})`}
             type="number"
-            step="0.01"
-            min="0.01"
+            step={currencyMode === "ETH" ? "0.00001" : currencyMode === "SOL" ? "0.0001" : "0.01"}
+            min="0.00001"
             mono
             value={rawInputAmount}
             onChange={(e) => {
               setRawInputAmount(e.target.value);
               const val = Number(e.target.value) || 0;
-              const nextUsdc =
-                currencyMode === "USDC" ? val : val / usdcInrRate;
+              const nextUsdc = toUsdc(val, currencyMode);
               notifyPreview(
                 provider,
                 title,
                 nextUsdc,
-                Number(deadlineDays) || 7
+                Number(deadlineDays) || 7,
+                currencyMode,
+                val
               );
             }}
             rightAddon={
               <button
                 type="button"
-                onClick={handleToggleCurrency}
+                onClick={handleCycleCurrency}
                 className="ss-tactile rounded border border-[#3BA7F2]/40 bg-[#E8F6FF] px-2 py-1 font-mono text-[11px] font-semibold text-[#0B3D91] hover:border-[#3BA7F2] cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3BA7F2]/35"
               >
-                {currencyMode === "USDC" ? "Switch INR" : "Switch USDC"}
+                Switch {nextCurrency}
               </button>
             }
-            hint={
-              currencyMode === "USDC"
-                ? `≈ ₹${formatInrFromUsdc(amountUsdc, usdcInrRate)} INR (Customer pays ₹0 extra fee)`
-                : `≈ ${amountUsdc.toFixed(2)} USDC (Customer pays ₹0 extra fee)`
-            }
+            hint={amountHint}
           />
 
           <Input

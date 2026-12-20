@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, Receipt } from "lucide-react";
 import { useEscrows } from "@/hooks/useEscrows";
 import { useProtocolConfig } from "@/hooks/useProtocolConfig";
+import { useCryptoSpotPrices } from "@/hooks/useCryptoSpotPrices";
 import {
   DEMO_PROVIDER_PUBKEY,
   calculateFeeBreakdown,
@@ -16,22 +17,50 @@ import { Card } from "@/components/ui/Card";
 import { useFxRate } from "@/context/FxRateContext";
 import { CreateEscrowForm } from "@/components/escrow/CreateEscrowForm";
 
+export type EscrowCurrency = "USDC" | "SOL" | "ETH" | "INR";
+
 export default function NewEscrowPage() {
   const { activeWallet, createEscrow } = useEscrows();
   const { usdcInrRate } = useFxRate();
   const { config } = useProtocolConfig();
+  const spot = useCryptoSpotPrices();
 
-  const [preview, setPreview] = useState({
+  const [preview, setPreview] = useState<{
+    provider: string;
+    title: string;
+    amountUsdc: number;
+    deadlineDays: number;
+    currency?: EscrowCurrency;
+    inputAmount?: number;
+  }>({
     provider: DEMO_PROVIDER_PUBKEY,
     title: "New Milestone Vault",
     amountUsdc: 1500,
     deadlineDays: 7,
+    currency: "USDC",
+    inputAmount: 1500,
   });
+
+  const activeCurrency: EscrowCurrency = preview.currency ?? "USDC";
 
   const breakdown = useMemo(
     () => calculateFeeBreakdown(preview.amountUsdc, config.feeBps),
     [preview.amountUsdc, config.feeBps]
   );
+
+  const formatInSelectedCurrency = (usdcValue: number) => {
+    switch (activeCurrency) {
+      case "SOL":
+        return `${(usdcValue / spot.solUsd).toFixed(4)} SOL`;
+      case "ETH":
+        return `${(usdcValue / spot.ethUsd).toFixed(5)} ETH`;
+      case "INR":
+        return `₹${formatInrFromUsdc(usdcValue, usdcInrRate)} INR`;
+      case "USDC":
+      default:
+        return `${(usdcValue / spot.usdcUsd).toFixed(2)} USDC`;
+    }
+  };
 
   const derivedPda = useMemo(() => {
     const clientPk = safePublicKey(activeWallet);
@@ -67,11 +96,12 @@ export default function NewEscrowPage() {
           <CreateEscrowForm
             onCreate={createEscrow}
             onChangePreview={setPreview}
+            spotPrices={spot}
             headerIcon={
               <img
                 src="/mil.png"
                 alt="Milestone Parameters"
-                className="h-5 w-5 shrink-0 object-contain"
+                className="h-10 w-10 shrink-0 object-contain"
               />
             }
           />
@@ -88,7 +118,7 @@ export default function NewEscrowPage() {
                 </h2>
               </div>
               <span className="rounded bg-[#7FE7D6]/45 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#0B3D91]">
-                LIVE PREVIEW
+                {spot.isLive ? "WS LIVE" : "WS SYNC"} · {activeCurrency}
               </span>
             </div>
 
@@ -97,10 +127,15 @@ export default function NewEscrowPage() {
                 <span className="text-[#1E4E8C]">Customer Locks</span>
                 <div className="text-right font-mono tabular-nums">
                   <div className="font-semibold text-[#0B3D91]">
-                    {breakdown.customerPaysUsdc.toFixed(2)} USDC
+                    {formatInSelectedCurrency(breakdown.customerPaysUsdc)}
                   </div>
                   <div className="text-xs text-[#476C9B]">
-                    ≈ ₹{formatInrFromUsdc(breakdown.customerPaysUsdc, usdcInrRate)} INR
+                    {activeCurrency === "INR"
+                      ? `≈ ${breakdown.customerPaysUsdc.toFixed(2)} USDC`
+                      : `≈ ₹${formatInrFromUsdc(
+                          breakdown.customerPaysUsdc,
+                          usdcInrRate
+                        )} INR`}
                   </div>
                 </div>
               </div>
@@ -108,7 +143,14 @@ export default function NewEscrowPage() {
               <div className="flex items-center justify-between">
                 <span className="text-[#1E4E8C]">Customer Extra Fee</span>
                 <span className="font-mono text-xs font-semibold text-[#0B3D91] bg-[#7FE7D6]/40 px-2 py-0.5 rounded tabular-nums">
-                  ₹0.00 (0.00%)
+                  {activeCurrency === "USDC"
+                    ? "0.00 USDC"
+                    : activeCurrency === "SOL"
+                    ? "0.0000 SOL"
+                    : activeCurrency === "ETH"
+                    ? "0.00000 ETH"
+                    : "₹0.00"}{" "}
+                  (0.00%)
                 </span>
               </div>
 
@@ -120,7 +162,7 @@ export default function NewEscrowPage() {
                 </span>
                 <div className="text-right font-mono tabular-nums">
                   <div className="text-xs font-semibold text-[#B45309]">
-                    -{breakdown.protocolFeeUsdc.toFixed(2)} USDC
+                    -{formatInSelectedCurrency(breakdown.protocolFeeUsdc)}
                   </div>
                   <div className="text-[11px] text-[#476C9B]">
                     Deducted from Provider
@@ -134,10 +176,15 @@ export default function NewEscrowPage() {
                 </span>
                 <div className="text-right font-mono tabular-nums">
                   <div className="text-base font-bold text-[#0B3D91]">
-                    {breakdown.providerReceivesUsdc.toFixed(2)} USDC
+                    {formatInSelectedCurrency(breakdown.providerReceivesUsdc)}
                   </div>
                   <div className="text-xs font-medium text-[#1E4E8C]">
-                    ≈ ₹{formatInrFromUsdc(breakdown.providerReceivesUsdc, usdcInrRate)} INR
+                    {activeCurrency === "INR"
+                      ? `≈ ${breakdown.providerReceivesUsdc.toFixed(2)} USDC`
+                      : `≈ ₹${formatInrFromUsdc(
+                          breakdown.providerReceivesUsdc,
+                          usdcInrRate
+                        )} INR`}
                   </div>
                 </div>
               </div>
