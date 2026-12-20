@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, CheckCircle2, Receipt, Shield } from "lucide-react";
+import { ArrowLeft, Receipt } from "lucide-react";
 import { useEscrows } from "@/hooks/useEscrows";
 import { useProtocolConfig } from "@/hooks/useProtocolConfig";
 import {
@@ -67,6 +67,13 @@ export default function NewEscrowPage() {
           <CreateEscrowForm
             onCreate={createEscrow}
             onChangePreview={setPreview}
+            headerIcon={
+              <img
+                src="/mil.png"
+                alt="Milestone Parameters"
+                className="h-5 w-5 shrink-0 object-contain"
+              />
+            }
           />
         </div>
 
@@ -164,7 +171,11 @@ export default function NewEscrowPage() {
             </div>
 
             <div className="flex items-start gap-2 text-xs text-[#476C9B]">
-              <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#3BA7F2]" />
+              <img
+                src="/set.png"
+                alt="Zero custody risk"
+                className="mt-0.5 h-4 w-4 shrink-0 object-contain"
+              />
               <span>
                 Zero custody risk: Vault PDA only releases funds upon Client
                 approval, Arbitrator resolution, or deadline expiry refund.
@@ -173,7 +184,11 @@ export default function NewEscrowPage() {
           </Card>
 
           <Card elevated className="p-4 flex items-center gap-3">
-            <Shield className="h-5 w-5 shrink-0 text-[#3BA7F2]" />
+            <img
+              src="/fun.png"
+              alt="Share Escrow URL"
+              className="h-5 w-5 shrink-0 object-contain"
+            />
             <p className="text-xs text-[#1E4E8C]">
               Once funded, share the Escrow URL with your Provider so they can
               encrypt and commit the deliverable hash.
