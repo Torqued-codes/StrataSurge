@@ -1933,12 +1933,6 @@
     background-color: #e8f6ff;
   }
 
-  .bg-\[\#E8F6FF\]\/50 {
-    background-color: rgba(232, 246, 255, .5);
-    background-color: color(display-p3 .919869 .962949 .996044 / .5);
-    background-color: lab(96.0312% -3.50085 -6.00693 / .5);
-  }
-
   .bg-\[\#E8F6FF\]\/55 {
     background-color: rgba(232, 246, 255, .55);
     background-color: color(display-p3 .919869 .962949 .996044 / .55);
