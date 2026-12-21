@@ -41,7 +41,10 @@ export function formatUsdc(rawAmount: number): string {
   });
 }
 
-export function formatInrFromRaw(rawAmount: number, rate = USDC_INR_FALLBACK_RATE): string {
+export function formatInrFromRaw(
+  rawAmount: number,
+  rate = USDC_INR_FALLBACK_RATE
+): string {
   const usdc = rawAmount / USDC_BASE_UNIT;
   const inr = usdc * rate;
   return inr.toLocaleString("en-IN", {
@@ -50,8 +53,12 @@ export function formatInrFromRaw(rawAmount: number, rate = USDC_INR_FALLBACK_RAT
   });
 }
 
-export function formatInrFromUsdc(usdc: number, rate = USDC_INR_FALLBACK_RATE): string {
-  const inr = usdc * rate;
+export function formatInrFromUsdc(
+  usdc: number | null | undefined,
+  rate = USDC_INR_FALLBACK_RATE
+): string {
+  const safeUsdc = typeof usdc === "number" && Number.isFinite(usdc) ? usdc : 0;
+  const inr = safeUsdc * rate;
   return inr.toLocaleString("en-IN", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
@@ -63,7 +70,10 @@ export function shortenAddress(address: string, chars = 4): string {
   return `${address.slice(0, chars)}...${address.slice(-chars)}`;
 }
 
-export function calculateFeeBreakdown(usdcAmount: number, feeBps = PROTOCOL_FEE_BPS) {
+export function calculateFeeBreakdown(
+  usdcAmount: number,
+  feeBps = PROTOCOL_FEE_BPS
+) {
   const customerPaysUsdc = usdcAmount;
   const protocolFeeUsdc = (usdcAmount * feeBps) / BPS_DENOMINATOR;
   const providerReceivesUsdc = Math.max(0, usdcAmount - protocolFeeUsdc);
@@ -75,3 +85,5 @@ export function calculateFeeBreakdown(usdcAmount: number, feeBps = PROTOCOL_FEE_
     feePercent: (feeBps / 100).toFixed(2),
   };
 }
+
+

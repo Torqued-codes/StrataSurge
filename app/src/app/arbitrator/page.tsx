@@ -52,7 +52,9 @@ export default function ArbitratorPage() {
   const handleResolve = async () => {
     if (!activeEscrow) return;
     if (!isAuthorizedArbitrator) {
-      throw new Error("Only the connected on-chain arbitrator wallet can resolve a dispute.");
+      throw new Error(
+        "Only the connected on-chain arbitrator wallet can resolve a dispute."
+      );
     }
     setResolving(true);
     try {
@@ -71,15 +73,20 @@ export default function ArbitratorPage() {
       <div className="ss-operational-view mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
         <Card elevated className="p-10 text-center space-y-4">
           <Gavel className="mx-auto h-8 w-8 text-[#3BA7F2]" />
-          <h1 className="text-xl font-bold text-[#0B3D91]">Arbitrator Console — Read Only</h1>
+          <h1 className="text-xl font-bold text-[#0B3D91]">
+            Arbitrator Console — Read Only
+          </h1>
           <p className="text-sm text-[#476C9B]">
-            This console is restricted to the connected wallet configured as the on-chain arbitrator.
+            This console is restricted to the connected wallet configured as the
+            on-chain arbitrator.
           </p>
           <p className="font-mono text-xs text-[#1E4E8C]">
             Required: {shortenAddress(config.arbitrator, 8)}
           </p>
           <Link href="/vaults">
-            <Button variant="secondary" size="sm">Return to Vaults</Button>
+            <Button variant="secondary" size="sm">
+              Return to Vaults
+            </Button>
           </Link>
         </Card>
       </div>
@@ -190,14 +197,18 @@ export default function ArbitratorPage() {
                 </div>
 
                 {(() => {
-                  const metadata = getLatestDeliverableMetadata(activeEscrow.escrowId);
+                  const metadata = getLatestDeliverableMetadata(
+                    activeEscrow.escrowId
+                  );
                   return (
                     <div className="space-y-3 rounded-lg border border-[#3BA7F2]/25 bg-[#E8F6FF]/60 p-4">
                       <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#476C9B]">
                         Dispute Context · Deliverable Metadata
                       </div>
                       <div>
-                        <div className="text-[10px] font-semibold uppercase tracking-wider text-[#476C9B]">Staging / Preview URL</div>
+                        <div className="text-[10px] font-semibold uppercase tracking-wider text-[#476C9B]">
+                          Staging / Preview URL
+                        </div>
                         {metadata?.stagingUrl ? (
                           <a
                             href={metadata.stagingUrl}
@@ -209,24 +220,38 @@ export default function ArbitratorPage() {
                             <ArrowUpRight className="h-3 w-3 shrink-0" />
                           </a>
                         ) : (
-                          <p className="mt-1 text-xs text-[#476C9B]">No staging URL logged.</p>
+                          <p className="mt-1 text-xs text-[#476C9B]">
+                            No staging URL logged.
+                          </p>
                         )}
                       </div>
                       <div>
-                        <div className="text-[10px] font-semibold uppercase tracking-wider text-[#476C9B]">Revision Request History</div>
+                        <div className="text-[10px] font-semibold uppercase tracking-wider text-[#476C9B]">
+                          Revision Request History
+                        </div>
                         {metadata?.revisionRequests.length ? (
                           <div className="mt-2 space-y-2">
                             {metadata.revisionRequests.map((request, index) => (
-                              <div key={`${request.requestedAt}-${index}`} className="rounded-md border border-[#3BA7F2]/20 bg-white/80 p-2.5">
+                              <div
+                                key={`${request.requestedAt}-${index}`}
+                                className="rounded-md border border-[#3BA7F2]/20 bg-white/80 p-2.5"
+                              >
                                 <div className="font-mono text-[9px] uppercase tracking-wider text-[#476C9B]">
-                                  Request {index + 1} · {new Date(request.requestedAt * 1000).toLocaleString()}
+                                  Request {index + 1} ·{" "}
+                                  {new Date(
+                                    request.requestedAt * 1000
+                                  ).toLocaleString()}
                                 </div>
-                                <p className="mt-1 whitespace-pre-wrap text-xs leading-relaxed text-[#1E4E8C]">{request.notes}</p>
+                                <p className="mt-1 whitespace-pre-wrap text-xs leading-relaxed text-[#1E4E8C]">
+                                  {request.notes}
+                                </p>
                               </div>
                             ))}
                           </div>
                         ) : (
-                          <p className="mt-1 text-xs text-[#476C9B]">No revision requests logged.</p>
+                          <p className="mt-1 text-xs text-[#476C9B]">
+                            No revision requests logged.
+                          </p>
                         )}
                       </div>
                     </div>
@@ -252,7 +277,9 @@ export default function ArbitratorPage() {
                     onChange={(e) => setSplitPercent(Number(e.target.value))}
                     aria-label="Provider award percentage"
                     className="ss-split-range w-full cursor-pointer"
-                    style={{ "--split": `${splitPercent}%` } as React.CSSProperties}
+                    style={
+                      { "--split": `${splitPercent}%` } as React.CSSProperties
+                    }
                   />
                 </div>
 
