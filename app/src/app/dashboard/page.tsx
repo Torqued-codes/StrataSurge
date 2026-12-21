@@ -29,11 +29,11 @@ function GateStatusIndicator({ escrow }: { escrow: Record<string, any> }) {
   const iconSrc = isUnlocked ? "/key.png" : "/lock.png";
 
   return (
-    <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#F4F4F5]">
+    <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-[#F4F4F5]">
       <img
         src={iconSrc}
         alt={label}
-        className="h-6 w-6 shrink-0 object-contain"
+        className="h-5 w-5 shrink-0 object-contain"
       />
       <span>{label}</span>
     </span>
@@ -50,6 +50,9 @@ function TiltEscrowCard({
   const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
 
   const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (typeof window !== "undefined" && window.matchMedia("(hover: none)").matches) {
+      return;
+    }
     const rect = event.currentTarget.getBoundingClientRect();
     const x = (event.clientX - rect.left) / rect.width - 0.5;
     const y = (event.clientY - rect.top) / rect.height - 0.5;
@@ -129,7 +132,6 @@ export default function DashboardPage() {
     const usdcValue = Number(formatUsdc(rawAmount).replace(/,/g, ""));
     if (!Number.isFinite(usdcValue)) return formatUsdc(rawAmount);
 
-    // Reference conversion rates per 1 USDC; wire live SOL/ETH price feeds when connected
     if (currency === "SOL") {
       const solValue = usdcValue / 180;
       return `${solValue.toFixed(3)} SOL`;
@@ -142,20 +144,20 @@ export default function DashboardPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-8">
+    <div className="mx-auto max-w-7xl overflow-x-clip px-4 py-6 sm:py-10 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#0B3D91]">
+        <div className="min-w-0">
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0B3D91]">
             Escrow Command Dashboard
           </h1>
-          <p className="mt-1 text-sm text-[#1E4E8C]">
+          <p className="mt-1 text-xs sm:text-sm text-[#1E4E8C]">
             Monitor locked USDC vaults, encrypted deliverables, and atomic
             settlements.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
           {/* Currency Switcher: USDC / SOL / ETH */}
           <div
             className="inline-flex rounded-lg border border-white/[0.14] bg-[#121215] p-1"
@@ -181,7 +183,7 @@ export default function DashboardPage() {
             })}
           </div>
 
-          <Link href="/escrow/new">
+          <Link href="/escrow/new" className="shrink-0">
             <Button size="md">
               <Plus className="h-4 w-4" />
               New Escrow
@@ -191,69 +193,69 @@ export default function DashboardPage() {
       </div>
 
       {/* KPI Summary Strip */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Card elevated className="p-5 border-t-2 border-t-[#0B3D91]">
-          <div className="text-xs font-semibold uppercase tracking-wider text-[#476C9B]">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <Card elevated className="min-w-0 p-4 sm:p-5 border-t-2 border-t-[#0B3D91]">
+          <div className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[#476C9B]">
             Total Locked Liquidity
           </div>
-          <div className="mt-2 font-mono text-2xl font-bold text-[#0B3D91] tabular-nums">
+          <div className="mt-2 font-mono text-lg sm:text-2xl font-bold text-[#0B3D91] tabular-nums break-words">
             {formatInSelectedCurrency(metrics.lockedRaw)}
           </div>
-          <div className="mt-1 font-mono text-xs font-semibold text-[#3BA7F2] tabular-nums">
+          <div className="mt-1 font-mono text-[11px] sm:text-xs font-semibold text-[#3BA7F2] tabular-nums">
             ≈ ₹{formatInrFromRaw(metrics.lockedRaw, usdcInrRate)} INR
           </div>
         </Card>
 
-        <Card elevated className="p-5 border-t-2 border-t-[#3BA7F2]">
-          <div className="text-xs font-semibold uppercase tracking-wider text-[#476C9B]">
+        <Card elevated className="min-w-0 p-4 sm:p-5 border-t-2 border-t-[#3BA7F2]">
+          <div className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[#476C9B]">
             Active Escrows
           </div>
-          <div className="mt-2 font-mono text-2xl font-bold text-[#3BA7F2] tabular-nums">
+          <div className="mt-2 font-mono text-lg sm:text-2xl font-bold text-[#3BA7F2] tabular-nums">
             {metrics.activeCount}
           </div>
-          <div className="mt-1 text-xs text-[#1E4E8C]">
+          <div className="mt-1 text-[11px] sm:text-xs text-[#1E4E8C]">
             Protected by Vault PDAs
           </div>
         </Card>
 
-        <Card elevated className="p-5 border-t-2 border-t-[#7FE7D6]">
-          <div className="text-xs font-semibold uppercase tracking-wider text-[#476C9B]">
+        <Card elevated className="min-w-0 p-4 sm:p-5 border-t-2 border-t-[#7FE7D6]">
+          <div className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[#476C9B]">
             Completed Settlements
           </div>
-          <div className="mt-2 font-mono text-2xl font-bold text-[#0B3D91] tabular-nums">
+          <div className="mt-2 font-mono text-lg sm:text-2xl font-bold text-[#0B3D91] tabular-nums">
             {metrics.completedCount}
           </div>
-          <div className="mt-1 text-xs text-[#1E4E8C]">
+          <div className="mt-1 text-[11px] sm:text-xs text-[#1E4E8C]">
             Atomic key + payout verified
           </div>
         </Card>
 
-        <Card elevated className="p-5 border-t-2 border-t-[#3BA7F2]">
-          <div className="text-xs font-semibold uppercase tracking-wider text-[#476C9B]">
+        <Card elevated className="min-w-0 p-4 sm:p-5 border-t-2 border-t-[#3BA7F2]">
+          <div className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[#476C9B]">
             Avg Settlement Finality
           </div>
-          <div className="mt-2 flex items-center gap-2 font-mono text-2xl font-bold text-[#0B3D91] tabular-nums">
-            <Zap className="h-5 w-5 text-[#3BA7F2]" />
+          <div className="mt-2 flex items-center gap-1.5 sm:gap-2 font-mono text-lg sm:text-2xl font-bold text-[#0B3D91] tabular-nums">
+            <Zap className="h-4 w-4 sm:h-5 sm:w-5 shrink-0 text-[#3BA7F2]" />
             &lt;400ms
           </div>
-          <div className="mt-1 text-xs text-[#1E4E8C]">
+          <div className="mt-1 text-[11px] sm:text-xs text-[#1E4E8C]">
             Single-block Solana execution
           </div>
         </Card>
       </div>
 
       {/* Role Switcher Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/25 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-white/25 pb-4">
         <div
-          className="inline-flex rounded-lg border border-white/[0.14] bg-[#121215] p-1"
+          className="flex w-full sm:w-auto overflow-x-auto rounded-lg border border-white/[0.14] bg-[#121215] p-1"
           role="tablist"
           aria-label="Filter escrows by role"
         >
           {(
             [
               { id: "all", label: "All Escrows" },
-              { id: "client", label: "As Client (Payer)" },
-              { id: "provider", label: "As Provider (Merchant/Freelancer)" },
+              { id: "client", label: "As Client" },
+              { id: "provider", label: "As Provider" },
             ] as const
           ).map((tab) => {
             const active = roleTab === tab.id;
@@ -264,7 +266,7 @@ export default function DashboardPage() {
                 aria-selected={active}
                 type="button"
                 onClick={() => setRoleTab(tab.id)}
-                className={`rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                className={`flex-1 sm:flex-initial whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                   active
                     ? "bg-[#C6F432] text-[#0B0B0C] font-bold shadow-sm"
                     : "bg-[#121215] text-[#D4D4D8] hover:text-white hover:bg-white/[0.06]"
@@ -280,9 +282,9 @@ export default function DashboardPage() {
           <img
             src="/wallet.png"
             alt="Wallet status"
-            className="h-6 w-6 shrink-0 object-contain"
+            className="h-5 w-5 shrink-0 object-contain"
           />
-          <span>
+          <span className="truncate">
             {isWalletConnected
               ? "Wallet connected · Live + Local State"
               : "Demo Mode active · Connect Phantom for wallet signing"}
@@ -292,13 +294,13 @@ export default function DashboardPage() {
 
       {/* Escrow Grid */}
       {loading ? (
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
           {[1, 2, 3].map((n) => (
             <Card key={n} className="h-60 animate-pulse p-5" />
           ))}
         </div>
       ) : filteredEscrows.length === 0 ? (
-        <Card elevated className="p-12 text-center space-y-3">
+        <Card elevated className="p-8 sm:p-12 text-center space-y-3">
           <p className="text-sm font-semibold text-[#0B3D91]">
             No escrows found for this role filter.
           </p>
@@ -312,39 +314,39 @@ export default function DashboardPage() {
           </div>
         </Card>
       ) : (
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
           {filteredEscrows.map((escrow) => {
             const item = escrow as Record<string, any>;
             return (
               <TiltEscrowCard
                 key={escrow.publicKey}
-                className="flex flex-col justify-between rounded-xl border border-white/25 bg-[#121215] p-5 space-y-4 hover:border-[#C6F432]"
+                className="min-w-0 flex flex-col justify-between rounded-xl border border-white/25 bg-[#121215] p-4 sm:p-5 space-y-4 hover:border-[#C6F432]"
               >
-                <div className="space-y-2">
+                <div className="min-w-0 space-y-2">
                   <div className="flex items-center justify-between gap-2 text-xs text-[#A1A1AA]">
-                    <span className="font-mono">
+                    <span className="font-mono truncate">
                       #
                       {item.escrowId ??
                         item.id ??
                         shortenAddress(escrow.publicKey, 4)}
                     </span>
-                    <span className="rounded border border-white/[0.12] bg-[#18181D] px-2 py-0.5 font-mono text-[11px] font-semibold uppercase text-[#C6F432]">
+                    <span className="shrink-0 rounded border border-white/[0.12] bg-[#18181D] px-2 py-0.5 font-mono text-[11px] font-semibold uppercase text-[#C6F432]">
                       {escrow.status}
                     </span>
                   </div>
-                  <h3 className="text-base font-bold text-white truncate">
+                  <h3 className="text-sm sm:text-base font-bold text-white break-words line-clamp-2">
                     {item.title ?? item.deliverableTitle ?? "Milestone Escrow"}
                   </h3>
                   {item.description && (
-                    <p className="text-xs text-[#A1A1AA] line-clamp-2">
+                    <p className="text-xs text-[#A1A1AA] line-clamp-2 break-words">
                       {item.description}
                     </p>
                   )}
                 </div>
 
-                <div className="flex items-center justify-between gap-3 border-t border-white/[0.08] pt-4">
-                  <div>
-                    <div className="font-mono text-lg font-bold text-white tabular-nums">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-4">
+                  <div className="min-w-0">
+                    <div className="font-mono text-base sm:text-lg font-bold text-white tabular-nums">
                       {formatInSelectedCurrency(escrow.amount)}
                     </div>
                     <div className="font-mono text-xs text-[#3BA7F2] tabular-nums">
@@ -355,13 +357,13 @@ export default function DashboardPage() {
                   <GateStatusIndicator escrow={item} />
                 </div>
 
-                <div className="flex items-center justify-between border-t border-white/[0.08] pt-3 text-xs text-[#A1A1AA]">
-                  <span className="font-mono">
+                <div className="flex items-center justify-between gap-2 border-t border-white/[0.08] pt-3 text-xs text-[#A1A1AA]">
+                  <span className="font-mono truncate">
                     Provider: {shortenAddress(escrow.provider, 4)}
                   </span>
                   <Link
                     href={`/escrow/${escrow.publicKey}`}
-                    className="inline-flex items-center gap-1 font-semibold text-[#C6F432] hover:underline"
+                    className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap font-semibold text-[#C6F432] hover:underline"
                   >
                     Inspect Vault
                     <ArrowUpRight className="h-3.5 w-3.5" />
@@ -375,5 +377,7 @@ export default function DashboardPage() {
     </div>
   );
 }
+
+
 
 
