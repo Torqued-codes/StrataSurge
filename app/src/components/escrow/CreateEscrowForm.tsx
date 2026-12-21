@@ -6,6 +6,7 @@ import { useWallet } from "@solana/wallet-adapter-react";
 import { ArrowRight } from "lucide-react";
 import {
   DEMO_PROVIDER_PUBKEY,
+  USDC_INR_FALLBACK_RATE,
   formatInrFromUsdc,
 } from "@/lib/constants";
 import { safePublicKey } from "@/lib/pda";
@@ -42,6 +43,13 @@ export function CreateEscrowForm({
   const { publicKey } = useWallet();
   const { usdcInrRate } = useFxRate();
   const spot = useCryptoSpotPrices();
+  const effectiveInrRate =
+    typeof usdcInrRate === "number" &&
+    Number.isFinite(usdcInrRate) &&
+    usdcInrRate > 0
+      ? usdcInrRate
+      : USDC_INR_FALLBACK_RATE;
+
   const [provider, setProvider] = useState(DEMO_PROVIDER_PUBKEY);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
@@ -59,7 +67,7 @@ export function CreateEscrowForm({
       case "ETH":
         return val * spot.ethUsd;
       case "INR":
-        return val / usdcInrRate;
+        return val / effectiveInrRate;
       case "USDC":
       default:
         return val * spot.usdcUsd;
@@ -73,7 +81,7 @@ export function CreateEscrowForm({
       case "ETH":
         return (usdcVal / spot.ethUsd).toFixed(5);
       case "INR":
-        return (usdcVal * usdcInrRate).toFixed(2);
+        return (usdcVal * effectiveInrRate).toFixed(2);
       case "USDC":
       default:
         return (usdcVal / spot.usdcUsd).toFixed(2);
@@ -102,7 +110,8 @@ export function CreateEscrowForm({
   };
 
   const handleCycleCurrency = () => {
-    const nextIdx = (CURRENCY_ORDER.indexOf(currencyMode) + 1) % CURRENCY_ORDER.length;
+    const nextIdx =
+      (CURRENCY_ORDER.indexOf(currencyMode) + 1) % CURRENCY_ORDER.length;
     const nextMode = CURRENCY_ORDER[nextIdx];
     const formatted = fromUsdc(amountUsdc, nextMode);
     setCurrencyMode(nextMode);
@@ -162,23 +171,28 @@ export function CreateEscrowForm({
   };
 
   const nextCurrency =
-    CURRENCY_ORDER[(CURRENCY_ORDER.indexOf(currencyMode) + 1) % CURRENCY_ORDER.length];
+    CURRENCY_ORDER[
+      (CURRENCY_ORDER.indexOf(currencyMode) + 1) % CURRENCY_ORDER.length
+    ];
 
   const amountHint = (() => {
     switch (currencyMode) {
       case "SOL": {
-        const solInr = formatInrFromUsdc(spot.solUsd, usdcInrRate);
+        const solInr = formatInrFromUsdc(spot.solUsd, effectiveInrRate);
         return `1 SOL = ${spot.solUsd.toFixed(2)} USDC · 1 SOL = ₹${solInr}`;
       }
       case "ETH": {
-        const ethInr = formatInrFromUsdc(spot.ethUsd, usdcInrRate);
+        const ethInr = formatInrFromUsdc(spot.ethUsd, effectiveInrRate);
         return `1 ETH = ${spot.ethUsd.toFixed(2)} USDC · 1 ETH = ₹${ethInr}`;
       }
       case "INR":
         return `≈ ${amountUsdc.toFixed(2)} USDC (Customer pays ₹0 extra fee)`;
       case "USDC":
       default:
-        return `≈ ₹${formatInrFromUsdc(amountUsdc, usdcInrRate)} INR (Customer pays ₹0 extra fee)`;
+        return `≈ ₹${formatInrFromUsdc(
+          amountUsdc,
+          effectiveInrRate
+        )} INR (Customer pays ₹0 extra fee)`;
     }
   })();
 
@@ -260,7 +274,13 @@ export function CreateEscrowForm({
           <Input
             label={`Escrow Amount (${currencyMode})`}
             type="number"
-            step={currencyMode === "ETH" ? "0.00001" : currencyMode === "SOL" ? "0.0001" : "0.01"}
+            step={
+              currencyMode === "ETH"
+                ? "0.00001"
+                : currencyMode === "SOL"
+                ? "0.0001"
+                : "0.01"
+            }
             min="0.00001"
             mono
             value={rawInputAmount}
@@ -302,7 +322,7 @@ export function CreateEscrowForm({
                 provider,
                 title,
                 amountUsdc,
-                Number(e.target.value) || 7
+                Number(deadlineDays) || 7
               );
             }}
             hint="Auto-refundable to Client if Provider misses deadline."
@@ -328,3 +348,4 @@ export function CreateEscrowForm({
     </Card>
   );
 }
+
