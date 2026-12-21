@@ -35,10 +35,11 @@ export function Navbar() {
 
   return (
     <header
-      className="sticky top-0 z-40 border-b backdrop-blur-xl transition-colors duration-150"
+      className="sticky top-0 z-40 border-b-[3px] backdrop-blur-xl transition-colors duration-150"
       style={{
         backgroundColor: "var(--ss-nav-bg)",
-        borderColor: "var(--ss-border)",
+        borderBottomColor: "#0B3D91",
+        boxShadow: "0 2px 0 0 rgba(59, 167, 242, 0.25)",
       }}
     >
       {/* Subtle top accent hairline */}
