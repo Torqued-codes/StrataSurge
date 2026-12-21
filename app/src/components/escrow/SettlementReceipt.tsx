@@ -4,7 +4,6 @@ import React, { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   Check,
-  CheckCircle2,
   Clipboard,
   Copy,
   Download,
@@ -236,31 +235,31 @@ export function SettlementReceipt({
       }}
       aria-label="Settlement receipt"
     >
-      <div className="relative shrink-0 border-b border-white/15 px-5 py-5 sm:px-7">
+      <div className="relative shrink-0 border-b border-white/15 px-4 py-4 sm:px-7 sm:py-5">
         <div
           className="ss-receipt-perforation ss-receipt-perforation-top opacity-35"
           aria-hidden="true"
         />
-        <div className="flex items-start justify-between gap-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
           <div className="min-w-0">
             <div
-              className="ss-receipt-ledger-heading flex items-center gap-2.5 font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-[#C6F432]"
+              className="ss-receipt-ledger-heading flex items-center gap-2 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-[#C6F432] sm:gap-2.5 sm:tracking-[0.18em]"
               style={{ color: "#C6F432" }}
             >
               <img
                 src="/logo.png"
                 alt="StrataSurge"
-                className="h-7 w-7 shrink-0 rounded border border-[#C6F432]/30 object-cover"
+                className="h-6 w-6 shrink-0 rounded border border-[#C6F432]/30 object-cover sm:h-7 sm:w-7"
               />
-              StrataSurge / Settlement Ledger
+              <span className="truncate">StrataSurge / Settlement Ledger</span>
             </div>
             <h2
-              className="mt-1.5 text-xl font-bold tracking-tight text-white sm:text-2xl"
+              className="mt-1.5 text-lg font-bold tracking-tight text-white sm:text-2xl"
               style={{ color: "#FFFFFF" }}
             >
               Settlement Receipt & Tax Invoice
             </h2>
-            <div className="mt-2 flex flex-wrap items-center gap-2">
+            <div className="mt-2 flex flex-wrap items-center gap-1.5 sm:gap-2">
               <span
                 className="font-mono text-xs font-semibold tabular-nums text-zinc-300"
                 style={{ color: "#D4D4D8" }}
@@ -277,7 +276,7 @@ export function SettlementReceipt({
             </div>
           </div>
 
-          <div className="flex shrink-0 flex-col items-end gap-2">
+          <div className="flex shrink-0 items-center justify-between gap-2 sm:flex-col sm:items-end">
             <div
               className="ss-receipt-stamp hidden sm:flex"
               style={{
@@ -307,9 +306,9 @@ export function SettlementReceipt({
         </div>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5 sm:px-7">
+      <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-7 sm:py-5">
         <div
-          className="mb-4 flex items-center gap-2 rounded-lg border border-white/15 bg-[#18181C] px-3 py-2 text-[10px] font-semibold text-white sm:hidden"
+          className="mb-3.5 flex items-center gap-2 rounded-lg border border-white/15 bg-[#18181C] px-3 py-2 text-[10px] font-semibold text-white sm:hidden"
           style={{ backgroundColor: "#18181C", color: "#FFFFFF" }}
         >
           <img
@@ -327,7 +326,7 @@ export function SettlementReceipt({
           ].map((party) => (
             <div
               key={party.key}
-              className="ss-receipt-dark-card rounded-lg border border-white/15 bg-[#18181C] p-3.5"
+              className="ss-receipt-dark-card min-w-0 rounded-lg border border-white/15 bg-[#18181C] p-3.5"
               style={{ backgroundColor: "#18181C" }}
             >
               <div
@@ -364,14 +363,14 @@ export function SettlementReceipt({
         </div>
 
         <div
-          className="ss-receipt-dark-card mt-4 rounded-lg border border-white/15 bg-[#18181C] p-4"
+          className="ss-receipt-dark-card mt-4 min-w-0 rounded-lg border border-white/15 bg-[#18181C] p-3.5 sm:p-4"
           style={{ backgroundColor: "#18181C" }}
         >
           <div className="flex items-start gap-3">
             <img
               src="/de.png"
               alt="Deliverable"
-              className="h-11 w-11 shrink-0 rounded-lg border border-white/15 bg-[#121215] object-contain p-1"
+              className="h-10 w-10 shrink-0 rounded-lg border border-white/15 bg-[#121215] object-contain p-1 sm:h-11 sm:w-11"
             />
             <div className="min-w-0 flex-1">
               <div
@@ -381,13 +380,13 @@ export function SettlementReceipt({
                 Deliverable
               </div>
               <div
-                className="mt-1 text-sm font-semibold text-white"
+                className="mt-1 break-words text-sm font-semibold text-white"
                 style={{ color: "#FFFFFF" }}
               >
                 {receipt.title}
               </div>
               <p
-                className="mt-1 text-xs leading-relaxed text-zinc-300"
+                className="mt-1 break-words text-xs leading-relaxed text-zinc-300"
                 style={{ color: "#D4D4D8" }}
               >
                 {receipt.description}
@@ -437,14 +436,14 @@ export function SettlementReceipt({
           style={{ backgroundColor: "#18181C" }}
         >
           <div
-            className="ss-receipt-line-header grid grid-cols-[1fr_auto] gap-4 border-b border-white/15 bg-[#0B0B0C] px-4 py-2.5 text-[9px] font-bold uppercase tracking-wider text-zinc-400"
+            className="ss-receipt-line-header grid grid-cols-[minmax(0,1fr)_auto] gap-3 border-b border-white/15 bg-[#0B0B0C] px-3.5 py-2.5 text-[9px] font-bold uppercase tracking-wider text-zinc-400 sm:gap-4 sm:px-4"
             style={{ backgroundColor: "#0B0B0C", color: "#A1A1AA" }}
           >
             <span>Settlement line item</span>
             <span>Amount</span>
           </div>
           <div
-            className="ss-receipt-line-item grid grid-cols-[1fr_auto] gap-4 border-b border-white/10 bg-[#18181C] px-4 py-3 text-xs"
+            className="ss-receipt-line-item grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-white/10 bg-[#18181C] px-3.5 py-3 text-xs sm:gap-4 sm:px-4"
             style={{ backgroundColor: "#18181C" }}
           >
             <span
@@ -461,7 +460,7 @@ export function SettlementReceipt({
             </span>
           </div>
           <div
-            className="ss-receipt-line-item grid grid-cols-[1fr_auto] gap-4 border-b border-white/10 bg-[#18181C] px-4 py-3 text-xs"
+            className="ss-receipt-line-item grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-white/10 bg-[#18181C] px-3.5 py-3 text-xs sm:gap-4 sm:px-4"
             style={{ backgroundColor: "#18181C" }}
           >
             <span
@@ -478,7 +477,7 @@ export function SettlementReceipt({
             </span>
           </div>
           <div
-            className="ss-receipt-line-item grid grid-cols-[1fr_auto] gap-4 border-b border-white/10 bg-[#18181C] px-4 py-3 text-xs"
+            className="ss-receipt-line-item grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-white/10 bg-[#18181C] px-3.5 py-3 text-xs sm:gap-4 sm:px-4"
             style={{ backgroundColor: "#18181C" }}
           >
             <span
@@ -495,7 +494,7 @@ export function SettlementReceipt({
             </span>
           </div>
           <div
-            className="ss-receipt-line-item grid grid-cols-[1fr_auto] gap-4 border-b border-white/10 bg-[#18181C] px-4 py-3 text-xs"
+            className="ss-receipt-line-item grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-white/10 bg-[#18181C] px-3.5 py-3 text-xs sm:gap-4 sm:px-4"
             style={{ backgroundColor: "#18181C" }}
           >
             <span
@@ -512,31 +511,31 @@ export function SettlementReceipt({
             </span>
           </div>
           <div
-            className="ss-receipt-line-item grid grid-cols-[1fr_auto] gap-4 border-b border-white/15 bg-[#18181C] px-4 py-3 text-xs"
+            className="ss-receipt-line-item grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-white/15 bg-[#18181C] px-3.5 py-3 text-xs sm:gap-4 sm:px-4"
             style={{ backgroundColor: "#18181C" }}
           >
             <span
-              className="ss-receipt-line-label font-medium text-zinc-300"
+              className="ss-receipt-line-label min-w-0 font-medium text-zinc-300"
               style={{ color: "#D4D4D8" }}
             >
               Provider settlement fee ({receipt.providerFeePercent}%)
             </span>
             <span
-              className="ss-receipt-line-amount font-mono font-bold tabular-nums text-zinc-300"
+              className="ss-receipt-line-amount shrink-0 font-mono font-bold tabular-nums text-zinc-300"
               style={{ color: "#D4D4D8" }}
             >
               -{receipt.providerFeeUsdc.toFixed(2)} USDC
             </span>
           </div>
           <div
-            className="ss-receipt-dark-card grid grid-cols-[1fr_auto] gap-4 bg-[#0B0B0C] px-4 py-3.5 text-xs"
+            className="ss-receipt-dark-card grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 bg-[#0B0B0C] px-3.5 py-3.5 text-xs sm:gap-4 sm:px-4"
             style={{ backgroundColor: "#0B0B0C", color: "#FFFFFF" }}
           >
             <span className="font-semibold text-white" style={{ color: "#FFFFFF" }}>
               Net provider payout
             </span>
             <span
-              className="text-right font-mono font-bold tabular-nums text-white"
+              className="shrink-0 text-right font-mono font-bold tabular-nums text-white"
               style={{ color: "#FFFFFF" }}
             >
               {receipt.providerNetUsdc.toFixed(2)} USDC
@@ -557,7 +556,7 @@ export function SettlementReceipt({
           ].map((item) => (
             <div
               key={item.key}
-              className="ss-receipt-dark-card rounded-lg border border-white/15 bg-[#18181C] p-3.5"
+              className="ss-receipt-dark-card min-w-0 rounded-lg border border-white/15 bg-[#18181C] p-3.5"
               style={{ backgroundColor: "#18181C" }}
             >
               <div
@@ -593,7 +592,7 @@ export function SettlementReceipt({
         </div>
 
         <div
-          className="mt-4 rounded-lg border border-white/15 bg-[#18181C] p-3.5"
+          className="mt-4 min-w-0 rounded-lg border border-white/15 bg-[#18181C] p-3.5"
           style={{ backgroundColor: "#18181C" }}
         >
           <div className="flex items-center justify-between gap-3">
@@ -604,7 +603,7 @@ export function SettlementReceipt({
               Transaction signature
             </div>
             <span
-              className="font-mono text-[9px] font-bold uppercase tracking-wider text-[#C6F432]"
+              className="shrink-0 font-mono text-[9px] font-bold uppercase tracking-wider text-[#C6F432]"
               style={{ color: "#C6F432" }}
             >
               {receipt.demoMode ? "Demo Mode" : "Confirmed"}
@@ -661,7 +660,7 @@ export function SettlementReceipt({
 
   const overlay = (
     <div
-      className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-black/80 px-3 py-8 backdrop-blur-sm sm:px-6 sm:py-10"
+      className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-black/80 px-2.5 py-4 backdrop-blur-sm sm:px-6 sm:py-10"
       role="dialog"
       aria-modal="true"
       aria-label={animated ? "Settlement confirmation receipt" : "Settlement invoice"}
@@ -669,7 +668,7 @@ export function SettlementReceipt({
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className="relative flex max-h-[calc(100vh-4.5rem)] w-full max-w-2xl flex-col pt-8 sm:pt-10">
+      <div className="relative flex max-h-[calc(100dvh-2rem)] w-full max-w-2xl flex-col pt-4 sm:max-h-[calc(100dvh-5rem)] sm:pt-10">
         {animated && (
           <div className="ss-receipt-printer" aria-hidden="true">
             <div className="ss-receipt-printer-top">STRATASURGE THERMAL LEDGER</div>
@@ -682,22 +681,24 @@ export function SettlementReceipt({
             animated ? "ss-receipt-paper-wrap" : "pt-1"
           }`}
         >
-          <div className="mb-3 flex shrink-0 items-center justify-between gap-3 print:hidden">
+          <div className="mb-2.5 flex shrink-0 items-center justify-between gap-2 print:hidden sm:mb-3 sm:gap-3">
             <div
-              className="ss-receipt-invoice-pill flex items-center gap-2 rounded-full border border-white/20 bg-[#121215] px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm"
+              className="ss-receipt-invoice-pill flex min-w-0 items-center gap-2 rounded-full border border-white/20 bg-[#121215] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm sm:px-3.5"
               style={{ backgroundColor: "#121215", color: "#FFFFFF" }}
             >
               <img
                 src="/bi.png"
                 alt="Invoice / Bill"
-                className="h-5 w-5 shrink-0 object-contain"
+                className="h-4 w-4 shrink-0 object-contain sm:h-5 sm:w-5"
               />
-              {animated ? "Confirmed settlement receipt" : "Invoice / Bill"}
+              <span className="truncate">
+                {animated ? "Confirmed settlement receipt" : "Invoice / Bill"}
+              </span>
             </div>
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-[#121215] text-white shadow-sm transition hover:border-white/40"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/20 bg-[#121215] text-white shadow-sm transition hover:border-white/40"
               style={{ backgroundColor: "#121215", color: "#FFFFFF" }}
               aria-label="Close receipt"
             >
@@ -708,51 +709,57 @@ export function SettlementReceipt({
           {receiptBody}
 
           <div
-            className="ss-receipt-action-bar mt-3 shrink-0 rounded-xl border border-white/20 bg-[#121215] px-3.5 py-3 shadow-lg print:hidden sm:px-4"
+            className="ss-receipt-action-bar mt-2.5 shrink-0 rounded-xl border border-white/20 bg-[#121215] p-2.5 shadow-lg print:hidden sm:mt-3 sm:px-4 sm:py-3"
             style={{ backgroundColor: "#121215" }}
           >
-            <div className="grid grid-cols-2 items-center gap-2.5 sm:grid-cols-4">
+            <div className="grid grid-cols-2 items-stretch gap-2 sm:grid-cols-4 sm:gap-2.5">
               <button
                 type="button"
                 onClick={shareReceipt}
-                className="ss-receipt-action flex h-[38px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-white/20 bg-[#18181C] px-3 text-xs font-semibold text-white transition hover:border-white/40"
+                className="ss-receipt-action flex min-h-[40px] min-w-0 w-full items-center justify-center gap-1.5 rounded-lg border border-white/20 bg-[#18181C] px-2 text-[11px] font-semibold leading-tight text-white transition hover:border-white/40 sm:px-3 sm:text-xs sm:whitespace-nowrap"
                 style={{ backgroundColor: "#18181C", color: "#FFFFFF" }}
               >
-                <Share2 className="h-3.5 w-3.5 shrink-0" />{" "}
-                {shared ? "Shared" : "Share / Copy"}
+                <Share2 className="h-3.5 w-3.5 shrink-0" />
+                <span className="truncate">
+                  {shared ? "Shared" : "Share / Copy"}
+                </span>
               </button>
               <button
                 type="button"
                 onClick={copyAudit}
-                className="ss-receipt-action flex h-[38px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-white/20 bg-[#18181C] px-3 text-xs font-semibold text-white transition hover:border-white/40"
+                className="ss-receipt-action flex min-h-[40px] min-w-0 w-full items-center justify-center gap-1.5 rounded-lg border border-white/20 bg-[#18181C] px-2 text-[11px] font-semibold leading-tight text-white transition hover:border-white/40 sm:px-3 sm:text-xs sm:whitespace-nowrap"
                 style={{ backgroundColor: "#18181C", color: "#FFFFFF" }}
               >
                 {copied ? (
                   <Check className="h-3.5 w-3.5 shrink-0" />
                 ) : (
                   <Clipboard className="h-3.5 w-3.5 shrink-0" />
-                )}{" "}
-                {copied ? "Copied" : "Copy Audit"}
+                )}
+                <span className="truncate">
+                  {copied ? "Copied" : "Copy Audit"}
+                </span>
               </button>
               <button
                 type="button"
                 onClick={downloadAudit}
-                className="ss-receipt-action flex h-[38px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-white/20 bg-[#18181C] px-3 text-xs font-semibold text-white transition hover:border-white/40"
+                className="ss-receipt-action flex min-h-[40px] min-w-0 w-full items-center justify-center gap-1.5 rounded-lg border border-white/20 bg-[#18181C] px-2 text-[11px] font-semibold leading-tight text-white transition hover:border-white/40 sm:px-3 sm:text-xs sm:whitespace-nowrap"
                 style={{ backgroundColor: "#18181C", color: "#FFFFFF" }}
               >
-                <Download className="h-3.5 w-3.5 shrink-0" /> Download JSON
+                <Download className="h-3.5 w-3.5 shrink-0" />
+                <span className="truncate">Download JSON</span>
               </button>
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="ss-receipt-action ss-receipt-action-primary flex h-[38px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-[#C6F432] bg-[#C6F432] px-3 text-xs font-bold text-[#0B0B0C] transition hover:bg-[#D4FF4D]"
+                className="ss-receipt-action ss-receipt-action-primary flex min-h-[40px] min-w-0 w-full items-center justify-center gap-1.5 rounded-lg border border-[#C6F432] bg-[#C6F432] px-2 text-[11px] font-bold leading-tight text-[#0B0B0C] transition hover:bg-[#D4FF4D] sm:px-3 sm:text-xs sm:whitespace-nowrap"
                 style={{
                   backgroundColor: "#C6F432",
                   borderColor: "#C6F432",
                   color: "#0B0B0C",
                 }}
               >
-                <Printer className="h-3.5 w-3.5 shrink-0" /> Print / Save PDF
+                <Printer className="h-3.5 w-3.5 shrink-0" />
+                <span className="truncate">Print / Save PDF</span>
               </button>
             </div>
           </div>
@@ -769,11 +776,4 @@ export function SettlementReceipt({
 
   return createPortal(overlay, document.body);
 }
-
-
-
-
-
-
-
 
