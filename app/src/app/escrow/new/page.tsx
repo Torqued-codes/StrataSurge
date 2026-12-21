@@ -8,6 +8,7 @@ import { useProtocolConfig } from "@/hooks/useProtocolConfig";
 import { useCryptoSpotPrices } from "@/hooks/useCryptoSpotPrices";
 import {
   DEMO_PROVIDER_PUBKEY,
+  USDC_INR_FALLBACK_RATE,
   calculateFeeBreakdown,
   formatInrFromUsdc,
   shortenAddress,
@@ -24,6 +25,13 @@ export default function NewEscrowPage() {
   const { usdcInrRate } = useFxRate();
   const { config } = useProtocolConfig();
   const spot = useCryptoSpotPrices();
+
+  const effectiveInrRate =
+    typeof usdcInrRate === "number" &&
+    Number.isFinite(usdcInrRate) &&
+    usdcInrRate > 0
+      ? usdcInrRate
+      : USDC_INR_FALLBACK_RATE;
 
   const [preview, setPreview] = useState<{
     provider: string;
@@ -55,7 +63,7 @@ export default function NewEscrowPage() {
       case "ETH":
         return `${(usdcValue / spot.ethUsd).toFixed(5)} ETH`;
       case "INR":
-        return `₹${formatInrFromUsdc(usdcValue, usdcInrRate)} INR`;
+        return `₹${formatInrFromUsdc(usdcValue, effectiveInrRate)} INR`;
       case "USDC":
       default:
         return `${(usdcValue / spot.usdcUsd).toFixed(2)} USDC`;
@@ -96,7 +104,6 @@ export default function NewEscrowPage() {
           <CreateEscrowForm
             onCreate={createEscrow}
             onChangePreview={setPreview}
-            spotPrices={spot}
             headerIcon={
               <img
                 src="/mil.png"
@@ -134,7 +141,7 @@ export default function NewEscrowPage() {
                       ? `≈ ${breakdown.customerPaysUsdc.toFixed(2)} USDC`
                       : `≈ ₹${formatInrFromUsdc(
                           breakdown.customerPaysUsdc,
-                          usdcInrRate
+                          effectiveInrRate
                         )} INR`}
                   </div>
                 </div>
@@ -183,7 +190,7 @@ export default function NewEscrowPage() {
                       ? `≈ ${breakdown.providerReceivesUsdc.toFixed(2)} USDC`
                       : `≈ ₹${formatInrFromUsdc(
                           breakdown.providerReceivesUsdc,
-                          usdcInrRate
+                          effectiveInrRate
                         )} INR`}
                   </div>
                 </div>
