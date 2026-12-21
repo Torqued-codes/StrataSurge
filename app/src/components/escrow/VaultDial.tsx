@@ -237,22 +237,22 @@ export function VaultDial({ mode, onAuthorize, protectedContent, requiredTurns =
   const progressOffset = circumference * (1 - progress / 100);
 
   return (
-    <div className="space-y-4">
-      <div className="ss-vault-dial-shell rounded-xl border border-[#3BA7F2]/25 bg-white/70 p-4 backdrop-blur-md">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
+    <div className="min-w-0 space-y-4">
+      <div className="ss-vault-dial-shell min-w-0 rounded-xl border border-[#3BA7F2]/25 bg-white/70 p-3.5 backdrop-blur-md sm:p-4">
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between sm:gap-3">
+          <div className="min-w-0">
             <h3 className="text-sm font-semibold text-[#0B3D91]">{modeLabel}</h3>
             <p className="mt-1 max-w-xl text-[11px] leading-relaxed text-[#476C9B]">
               Complete {safeRequiredTurns} full clockwise turns as a tactile confirmation gate. Wallet authorization and the escrow&apos;s confirmed state remain authoritative; rotation alone never reveals protected data.
             </p>
           </div>
-          <span className={`rounded-full border px-2 py-1 font-mono text-[9px] font-bold uppercase tracking-wider ${isOpen ? "border-[#7FE7D6] bg-[#7FE7D6]/25 text-[#0B3D91]" : "border-[#3BA7F2]/25 bg-[#E8F6FF] text-[#1E4E8C]"}`}>
+          <span className={`w-fit shrink-0 rounded-full border px-2 py-1 font-mono text-[9px] font-bold uppercase tracking-wider ${isOpen ? "border-[#7FE7D6] bg-[#7FE7D6]/25 text-[#0B3D91]" : "border-[#3BA7F2]/25 bg-[#E8F6FF] text-[#1E4E8C]"}`}>
             {isOpen ? "GATE OPEN" : busy ? "VERIFYING" : "GATE LOCKED"}
           </span>
         </div>
 
-        <div className="mt-4 grid gap-4 md:grid-cols-[220px_1fr] md:items-center">
-          <div className="mx-auto w-[210px] select-none">
+        <div className="mt-4 grid min-w-0 gap-4 md:grid-cols-[220px_1fr] md:items-center">
+          <div className="mx-auto w-full max-w-[184px] select-none sm:max-w-[210px]">
             <div
               role="slider"
               aria-label={`${modeLabel} rotary dial`}
@@ -266,8 +266,8 @@ export function VaultDial({ mode, onAuthorize, protectedContent, requiredTurns =
               onPointerMove={handlePointerMove}
               onPointerUp={releaseDial}
               onPointerCancel={releaseDial}
-              className={`ss-vault-dial ${isOpen ? "ss-vault-dial-open" : ""} ${isDisabled ? "ss-vault-dial-disabled" : ""}`}
-              style={{ "--dial-angle": `${rotation}deg` } as React.CSSProperties}
+              style={{ "--dial-angle": `${rotation}deg`, touchAction: "none" } as React.CSSProperties}
+              className={`ss-vault-dial aspect-square w-full ${isOpen ? "ss-vault-dial-open" : ""} ${isDisabled ? "ss-vault-dial-disabled" : ""}`}
             >
               <svg className="pointer-events-none absolute inset-0 z-0 h-full w-full" viewBox="0 0 210 210" aria-hidden="true">
                 <circle cx="105" cy="105" r="98" fill="none" stroke="rgba(59,167,242,0.16)" strokeWidth="5" />
@@ -304,38 +304,38 @@ export function VaultDial({ mode, onAuthorize, protectedContent, requiredTurns =
                 </div>
               </div>
             </div>
-            <div className="mt-2 flex items-center justify-between px-1 font-mono text-[9px] uppercase tracking-wider text-[#476C9B]">
+            <div className="mt-2 flex items-center justify-between gap-1 px-0.5 font-mono text-[9px] uppercase tracking-wider text-[#476C9B] sm:px-1">
               <span>LOCKED</span>
               <span className={isArmed ? "font-bold text-[#0B3D91]" : ""}>{completedTurns}/{safeRequiredTurns} TURNS</span>
               <span>OPEN</span>
             </div>
           </div>
 
-          <div className="space-y-3">
+          <div className="min-w-0 space-y-3">
             {disabledReason && (
-              <div role="status" className="rounded-lg border border-[#3BA7F2]/25 bg-[#E8F6FF]/75 px-3 py-2.5 text-[11px] leading-relaxed text-[#1E4E8C]">
+              <div role="status" className="rounded-lg border border-[#3BA7F2]/25 bg-[#E8F6FF]/75 px-3 py-2.5 text-[11px] leading-relaxed text-[#1E4E8C] break-words">
                 <div className="font-semibold text-[#0B3D91]">Vault dial inactive</div>
                 <div className="mt-0.5">{disabledReason}</div>
               </div>
             )}
 
-            <div className="grid grid-cols-3 gap-2 text-center select-none">
-              <div className="ss-vault-stat rounded-lg border border-[#3BA7F2]/20 bg-[#E8F6FF]/60 px-2 py-2">
+            <div className="grid grid-cols-3 gap-1.5 text-center select-none sm:gap-2">
+              <div className="ss-vault-stat min-w-0 rounded-lg border border-[#3BA7F2]/20 bg-[#E8F6FF]/60 px-1.5 py-2 sm:px-2">
                 <div className="ss-vault-stat-label font-mono text-[9px] uppercase text-[#476C9B]">Turns</div>
-                <div className="ss-vault-stat-value mt-0.5 font-mono text-sm font-bold tabular-nums text-[#0B3D91]">{completedTurns} / {safeRequiredTurns}</div>
+                <div className="ss-vault-stat-value mt-0.5 font-mono text-xs font-bold tabular-nums text-[#0B3D91] sm:text-sm">{completedTurns} / {safeRequiredTurns}</div>
               </div>
-              <div className="ss-vault-stat rounded-lg border border-[#3BA7F2]/20 bg-[#E8F6FF]/60 px-2 py-2">
+              <div className="ss-vault-stat min-w-0 rounded-lg border border-[#3BA7F2]/20 bg-[#E8F6FF]/60 px-1.5 py-2 sm:px-2">
                 <div className="ss-vault-stat-label font-mono text-[9px] uppercase text-[#476C9B]">Progress</div>
-                <div className="ss-vault-stat-value mt-0.5 font-mono text-sm font-bold tabular-nums text-[#0B3D91]" data-progress={progress > 0 ? "positive" : "zero"}>{Math.round(progress)}%</div>
+                <div className="ss-vault-stat-value mt-0.5 font-mono text-xs font-bold tabular-nums text-[#0B3D91] sm:text-sm" data-progress={progress > 0 ? "positive" : "zero"}>{Math.round(progress)}%</div>
               </div>
-              <div className="ss-vault-stat rounded-lg border border-[#7FE7D6] bg-[#7FE7D6]/15 px-2 py-2">
+              <div className="ss-vault-stat min-w-0 rounded-lg border border-[#7FE7D6] bg-[#7FE7D6]/15 px-1.5 py-2 sm:px-2">
                 <div className="ss-vault-stat-label font-mono text-[9px] uppercase text-[#476C9B]">State</div>
-                <div className="ss-vault-stat-value mt-0.5 font-mono text-sm font-bold text-[#0B3D91]">{stateLabel}</div>
+                <div className="ss-vault-stat-value truncate mt-0.5 font-mono text-[11px] font-bold text-[#0B3D91] sm:text-sm">{stateLabel}</div>
               </div>
             </div>
 
             {error && (
-              <div role="alert" className="rounded-lg border border-[#EF4444]/30 bg-[#FEF2F2] px-3 py-2.5 text-[11px] leading-relaxed text-[#991B1B]">
+              <div role="alert" className="rounded-lg border border-[#EF4444]/30 bg-[#FEF2F2] px-3 py-2.5 text-[11px] leading-relaxed text-[#991B1B] break-words">
                 <div className="font-semibold">Authorization failed · Vault remains locked</div>
                 <div className="mt-0.5">{error}</div>
                 <button type="button" onClick={resetLocked} className="mt-2 inline-flex items-center gap-1.5 rounded-md border border-[#EF4444]/25 bg-white px-2.5 py-1.5 font-semibold text-[#991B1B]">
@@ -348,13 +348,15 @@ export function VaultDial({ mode, onAuthorize, protectedContent, requiredTurns =
               type="button"
               disabled={busy || isOpen || isDisabled}
               onClick={() => void authorize(true)}
-              className="ss-vault-unseal-action inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#0B3D91] bg-[#0B3D91] px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-55"
+              className="ss-vault-unseal-action inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#0B3D91] bg-[#0B3D91] px-3 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-55 sm:px-4"
             >
-              {isOpen ? <CheckCircle2 className="h-4 w-4" /> : <Unlock className="h-4 w-4" />}
-              {isOpen ? "Vault Opened" : isDisabled ? "Vault Dial Inactive" : busy ? "Verifying Secure Authorization…" : actionLabel}
+              {isOpen ? <CheckCircle2 className="h-4 w-4 shrink-0" /> : <Unlock className="h-4 w-4 shrink-0" />}
+              <span className="truncate">
+                {isOpen ? "Vault Opened" : isDisabled ? "Vault Dial Inactive" : busy ? "Verifying Secure Authorization…" : actionLabel}
+              </span>
             </button>
 
-            <p className="text-[10px] leading-relaxed text-[#476C9B]">
+            <p className="text-[10px] leading-relaxed text-[#476C9B] break-words">
               {isDisabled
                 ? "The vault dial activates after the required deliverable lifecycle state is reached."
                 : <>Spin the dial {safeRequiredTurns} full clockwise turns (or use <span className="font-mono font-semibold text-[#0B3D91]">→</span> arrow keys / the button below) to authorize &amp; unseal. Counter-clockwise rotation smoothly unwinds progress.</>}
@@ -363,13 +365,13 @@ export function VaultDial({ mode, onAuthorize, protectedContent, requiredTurns =
         </div>
       </div>
 
-      <div className={`ss-vault-gate ${isOpen ? "ss-vault-gate-open" : ""}`} aria-live="polite">
+      <div className={`ss-vault-gate min-w-0 ${isOpen ? "ss-vault-gate-open" : ""}`} aria-live="polite">
         {isOpen ? (
-          <div className="ss-vault-gate-content">
+          <div className="ss-vault-gate-content min-w-0">
             {protectedContent}
           </div>
         ) : (
-          <div className="rounded-lg border border-[#3BA7F2]/20 bg-[#E8F6FF]/55 px-3.5 py-3 text-[11px] text-[#476C9B]">
+          <div className="rounded-lg border border-[#3BA7F2]/20 bg-[#E8F6FF]/55 px-3.5 py-3 text-[11px] leading-relaxed text-[#476C9B] break-words">
             Protected AES-256 key material and unlocked deliverable content remain sealed until the existing authorization/completion check succeeds.
           </div>
         )}
