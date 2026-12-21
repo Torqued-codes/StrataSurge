@@ -205,10 +205,17 @@ function asPublicKey(value: unknown): PublicKey | null {
 }
 
 function asNumber(value: unknown, fallback = 0): number {
-  if (value instanceof BN) return Number(value.toString());
+  if (typeof value === "number") return Number.isFinite(value) ? value : fallback;
   if (typeof value === "bigint") return Number(value);
-  const parsed = Number(value);
-  return Number.isFinite(parsed) ? parsed : fallback;
+  if (typeof value === "string") {
+    const parsed = Number(value);
+    return Number.isFinite(parsed) ? parsed : fallback;
+  }
+  if (value && typeof value === "object" && "toString" in value) {
+    const parsed = Number((value as { toString: () => string }).toString());
+    return Number.isFinite(parsed) ? parsed : fallback;
+  }
+  return fallback;
 }
 
 function asBytes(value: unknown, length: number): number[] {
@@ -1067,3 +1074,6 @@ export function useEscrows() {
     refreshEscrows: refreshFromChain,
   };
 }
+
+
+
