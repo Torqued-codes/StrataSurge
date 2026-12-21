@@ -111,7 +111,7 @@ export default function EscrowDetailPage() {
     return (
       <div className="mx-auto max-w-4xl px-4 py-16 text-center space-y-4">
         <h1 className="text-xl font-bold text-[#0B3D91]">Escrow Not Found</h1>
-        <p className="text-sm text-[#1E4E8C]">
+        <p className="text-sm text-[#1E4E8C] break-all">
           No vault matched identifier{" "}
           <span className="font-mono text-[#3BA7F2]">{escrowIdParam}</span>.
         </p>
@@ -195,24 +195,24 @@ export default function EscrowDetailPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-6">
-      <div className="flex items-center justify-between">
+    <div className="mx-auto max-w-7xl overflow-x-clip px-4 py-6 sm:py-10 sm:px-6 lg:px-8 space-y-5 sm:space-y-6">
+      <div className="flex items-center justify-between gap-2">
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1E4E8C] hover:text-[#0B3D91]"
+          className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-[#1E4E8C] hover:text-[#0B3D91]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to Dashboard
         </Link>
-        <span className="font-mono text-xs text-[#476C9B]">
+        <span className="truncate font-mono text-xs text-[#476C9B]">
           Escrow #{escrow.escrowId}
         </span>
       </div>
 
       {/* Title & Status */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-        <div>
-          <div className="flex items-center gap-3">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             <StatusBadge status={escrow.status} />
             <span className="font-mono text-xs text-[#476C9B]">
               Deadline:{" "}
@@ -223,17 +223,17 @@ export default function EscrowDetailPage() {
               })}
             </span>
           </div>
-          <h1 className="mt-2 text-2xl font-bold tracking-tight text-[#0B3D91]">
+          <h1 className="mt-2 text-xl sm:text-2xl font-bold tracking-tight text-[#0B3D91] break-words">
             {escrow.title}
           </h1>
-          <p className="mt-1 max-w-3xl text-sm text-[#1E4E8C]">
+          <p className="mt-1 max-w-3xl text-xs sm:text-sm text-[#1E4E8C] break-words">
             {escrow.description}
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 shrink-0 w-full sm:w-auto">
           <div
-            className="inline-flex rounded-lg border border-white/[0.14] bg-[#121215] p-1"
+            className="inline-flex w-fit rounded-lg border border-white/[0.14] bg-[#121215] p-1"
             role="group"
             aria-label="Select display currency"
           >
@@ -256,11 +256,11 @@ export default function EscrowDetailPage() {
             })}
           </div>
 
-          <Card elevated className="px-5 py-3.5 shrink-0 text-right">
+          <Card elevated className="w-full sm:w-auto px-4 sm:px-5 py-3 sm:py-3.5 shrink-0 text-left sm:text-right">
             <div className="text-[11px] font-semibold uppercase tracking-wider text-[#476C9B]">
               Vaulted Principal
             </div>
-            <div className="mt-1 font-mono text-2xl font-bold text-[#0B3D91] tabular-nums">
+            <div className="mt-1 font-mono text-xl sm:text-2xl font-bold text-[#0B3D91] tabular-nums">
               {principalDisplay.value}{" "}
               <span className="text-xs text-[#476C9B]">
                 {principalDisplay.unit}
@@ -274,15 +274,15 @@ export default function EscrowDetailPage() {
       </div>
 
       {/* 4-Step Visual State Stepper */}
-      <Card elevated className="p-5">
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <Card elevated className="p-4 sm:p-5">
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-3 sm:grid-cols-4">
           {STEPPER.map((step, idx) => {
             const done = idx < activeStepIndex || isSettled;
             const current = idx === activeStepIndex && !isSettled;
             return (
               <div
                 key={step.label}
-                className={`rounded-lg border px-3.5 py-3 ${
+                className={`min-w-0 rounded-lg border px-3 py-2.5 sm:px-3.5 sm:py-3 ${
                   done
                     ? "border-[#7FE7D6] bg-[#7FE7D6]/25"
                     : current
@@ -313,7 +313,7 @@ export default function EscrowDetailPage() {
                     />
                   </div>
                 </div>
-                <div className="mt-1.5 text-xs font-semibold text-[#0B3D91]">
+                <div className="mt-1.5 text-xs font-semibold text-[#0B3D91] truncate">
                   {step.label}
                 </div>
               </div>
@@ -322,10 +322,10 @@ export default function EscrowDetailPage() {
         </div>
       </Card>
 
-      <div className="grid gap-6 lg:grid-cols-12">
+      <div className="grid gap-5 sm:gap-6 lg:grid-cols-12">
         {/* Left: On-Chain Metadata Inspector + Unlocked Key Vault */}
-        <div className="lg:col-span-7 space-y-6">
-          <Card elevated className="p-6 space-y-4">
+        <div className="min-w-0 lg:col-span-7 space-y-5 sm:space-y-6">
+          <Card elevated className="min-w-0 p-4 sm:p-6 space-y-4">
             <div className="flex items-center gap-2 border-b border-[#3BA7F2]/20 pb-3">
               <img
                 src="/insp.png"
@@ -337,15 +337,15 @@ export default function EscrowDetailPage() {
               </h2>
             </div>
             <div className="space-y-3 text-xs">
-              <div className="flex items-center justify-between gap-4">
-                <span className="text-[#476C9B]">Escrow State PDA</span>
-                <span className="font-mono font-medium text-[#3BA7F2] truncate">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
+                <span className="shrink-0 text-[#476C9B]">Escrow State PDA</span>
+                <span className="font-mono font-medium text-[#3BA7F2] break-all sm:truncate sm:max-w-[65%]">
                   {escrow.publicKey}
                 </span>
               </div>
-              <div className="flex items-center justify-between gap-4">
-                <span className="text-[#476C9B]">Token Vault PDA</span>
-                <span className="font-mono text-[#0B3D91] truncate">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
+                <span className="shrink-0 text-[#476C9B]">Token Vault PDA</span>
+                <span className="font-mono text-[#0B3D91] break-all sm:truncate sm:max-w-[65%]">
                   {vaultAddress}
                 </span>
               </div>
@@ -361,9 +361,9 @@ export default function EscrowDetailPage() {
                   {shortenAddress(escrow.provider, 8)}
                 </span>
               </div>
-              <div className="flex items-center justify-between gap-4">
-                <span className="text-[#476C9B]">Deliverable SHA-256</span>
-                <span className="font-mono text-[#1E4E8C] truncate max-w-xs">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
+                <span className="shrink-0 text-[#476C9B]">Deliverable SHA-256</span>
+                <span className="font-mono text-[#1E4E8C] break-all sm:truncate sm:max-w-xs">
                   {escrow.keyLen > 0 ? `0x${hashHex}` : "Not committed yet"}
                 </span>
               </div>
@@ -375,11 +375,11 @@ export default function EscrowDetailPage() {
               {/* Unlocked Decryption Key Vault */}
               <Card
                 elevated
-                className={`p-6 pb-8 space-y-4 overflow-visible ${
+                className={`min-w-0 p-4 sm:p-6 pb-6 sm:pb-8 space-y-4 overflow-visible ${
                   isSettled ? "border-[#7FE7D6]" : ""
                 }`}
               >
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <img
                       src="/lock.png"
@@ -390,7 +390,7 @@ export default function EscrowDetailPage() {
                       Decryption Key Vault
                     </h2>
                   </div>
-                  <span className="rounded bg-[#E8F6FF] px-2 py-0.5 font-mono text-[11px] font-semibold uppercase text-[#0B3D91]">
+                  <span className="rounded bg-[#E8F6FF] px-2 py-0.5 font-mono text-[10px] sm:text-[11px] font-semibold uppercase text-[#0B3D91]">
                     {isSettled ? "ATOMICALLY UNLOCKED" : "GATE LOCKED"}
                   </span>
                 </div>
@@ -477,7 +477,7 @@ export default function EscrowDetailPage() {
                             <span>SECURE AUTHORIZATION CONFIRMED</span>
                           </div>
 
-                          <div className="flex items-center justify-between gap-2 rounded-lg border border-[#7FE7D6] bg-[#7FE7D6]/20 px-3.5 py-2.5 w-full">
+                          <div className="flex items-center justify-between gap-2 rounded-lg border border-[#7FE7D6] bg-[#7FE7D6]/20 px-3 py-2.5 w-full">
                             <div className="flex items-center gap-2 overflow-hidden min-w-0 flex-1">
                               <KeyRound className="h-4 w-4 shrink-0 text-[#0B3D91]" />
                               <span className="font-mono text-xs font-semibold text-[#0B3D91] truncate">
@@ -544,11 +544,11 @@ export default function EscrowDetailPage() {
         </div>
 
         {/* Right: Role-Aware Action Panels */}
-        <div className="lg:col-span-5 space-y-6">
+        <div className="min-w-0 lg:col-span-5 space-y-5 sm:space-y-6">
           {isClientView && escrow.status === "Submitted" && (
-            <Card elevated className="p-5 space-y-4">
+            <Card elevated className="min-w-0 p-4 sm:p-5 space-y-4">
               <div className="flex items-center gap-2 border-b border-[#3BA7F2]/20 pb-3">
-                <FileCheck2 className="h-4 w-4 text-[#3BA7F2]" />
+                <FileCheck2 className="h-4 w-4 shrink-0 text-[#3BA7F2]" />
                 <h2 className="text-sm font-semibold text-[#0B3D91]">
                   Pre-Unlock Verification Preview
                 </h2>
@@ -579,7 +579,7 @@ export default function EscrowDetailPage() {
                     <div className="text-[10px] font-bold uppercase tracking-wider text-[#476C9B]">
                       Release Notes / Test Checklist
                     </div>
-                    <p className="mt-2 whitespace-pre-wrap text-xs leading-relaxed text-[#1E4E8C]">
+                    <p className="mt-2 whitespace-pre-wrap break-words text-xs leading-relaxed text-[#1E4E8C]">
                       {currentMetadata.releaseNotes ||
                         "No release notes were supplied."}
                     </p>
@@ -596,7 +596,7 @@ export default function EscrowDetailPage() {
                         </span>
                       </div>
                       <div className="flex items-start justify-between gap-3">
-                        <span className="text-[#476C9B]">SHA-256</span>
+                        <span className="shrink-0 text-[#476C9B]">SHA-256</span>
                         <span className="max-w-[70%] break-all text-right font-mono font-semibold">
                           0x{currentMetadata.deliverableHash}
                         </span>
@@ -615,14 +615,14 @@ export default function EscrowDetailPage() {
           )}
 
           {escrow.status === "Disputed" && (
-            <Card elevated className="p-5 space-y-3">
+            <Card elevated className="min-w-0 p-4 sm:p-5 space-y-3">
               <div className="flex items-center gap-2">
-                <AlertTriangle className="h-4 w-4 text-[#B45309]" />
+                <AlertTriangle className="h-4 w-4 shrink-0 text-[#B45309]" />
                 <h2 className="text-sm font-semibold text-[#0B3D91]">
                   Vault Frozen in Dispute
                 </h2>
               </div>
-              <p className="text-xs leading-relaxed text-[#1E4E8C]">
+              <p className="text-xs leading-relaxed text-[#1E4E8C] break-words">
                 {escrow.disputeReason}
               </p>
               {isArbitratorView && (
@@ -635,7 +635,7 @@ export default function EscrowDetailPage() {
             </Card>
           )}
 
-          <Card elevated className="p-6 space-y-4">
+          <Card elevated className="min-w-0 p-4 sm:p-6 space-y-4">
             <div className="flex items-center gap-2 border-b border-[#3BA7F2]/20 pb-3">
               <img
                 src="/lo.png"
@@ -648,13 +648,13 @@ export default function EscrowDetailPage() {
             </div>
 
             <div className="rounded-lg border border-[#3BA7F2]/25 bg-[#E8F6FF]/75 p-3.5 space-y-2 text-xs">
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-2">
                 <span className="text-[#1E4E8C]">Provider Net Payout (98%)</span>
                 <span className="font-mono font-semibold text-[#0B3D91] tabular-nums">
                   {breakdown.providerReceivesUsdc.toFixed(2)} USDC
                 </span>
               </div>
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-2">
                 <span className="text-[#1E4E8C]">Protocol Fee (2.00%)</span>
                 <span className="font-mono text-[#476C9B] tabular-nums">
                   {breakdown.protocolFeeUsdc.toFixed(2)} USDC
