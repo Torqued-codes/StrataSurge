@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { WalletMultiButton } from "@solana/wallet-adapter-react-ui";
-import { Plus } from "lucide-react";
+import { Menu, Plus, X } from "lucide-react";
 
 const navLinks = [
   { href: "/dashboard", label: "Dashboard" },
@@ -16,8 +16,22 @@ const navLinks = [
 export function Navbar() {
   const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => setMounted(true), []);
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileMenuOpen]);
 
   return (
     <header
@@ -37,14 +51,14 @@ export function Navbar() {
         }}
       />
 
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 sm:gap-4 px-4 sm:px-6 lg:px-8">
         {/* Left: Brand */}
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-3 text-[var(--ss-text-primary)] transition-opacity hover:opacity-90"
+          className="flex shrink-0 items-center gap-2.5 sm:gap-3 text-[var(--ss-text-primary)] transition-opacity hover:opacity-90"
         >
           <div
-            className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border shadow-sm"
+            className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center overflow-hidden rounded-xl border shadow-sm"
             style={{
               borderColor: "var(--ss-border)",
               backgroundColor: "var(--ss-surface-elevated)",
@@ -57,7 +71,7 @@ export function Navbar() {
             />
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-base font-bold tracking-tight">
+            <span className="text-sm sm:text-base font-bold tracking-tight">
               StrataSurge
             </span>
             <span
@@ -120,7 +134,7 @@ export function Navbar() {
         </nav>
 
         {/* Right: Actions */}
-        <div className="flex shrink-0 items-center gap-2.5">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
           <Link
             href="/escrow/new"
             style={{
@@ -136,18 +150,99 @@ export function Navbar() {
             />
             New Escrow
           </Link>
-          {mounted ? (
-            <WalletMultiButton />
-          ) : (
-            <div
-              className="wallet-adapter-button wallet-adapter-button-trigger"
-              aria-hidden="true"
-            >
-              Select Wallet
-            </div>
-          )}
+
+          <div className="[&_.wallet-adapter-button]:!h-9 [&_.wallet-adapter-button]:!px-3 [&_.wallet-adapter-button]:!text-xs sm:[&_.wallet-adapter-button]:!h-10 sm:[&_.wallet-adapter-button]:!px-4 sm:[&_.wallet-adapter-button]:!text-sm">
+            {mounted ? (
+              <WalletMultiButton />
+            ) : (
+              <div
+                className="wallet-adapter-button wallet-adapter-button-trigger"
+                aria-hidden="true"
+              >
+                Select Wallet
+              </div>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-nav-drawer"
+            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            style={{
+              borderColor: mobileMenuOpen
+                ? "var(--ss-accent-cyan)"
+                : "var(--ss-border)",
+              backgroundColor: mobileMenuOpen
+                ? "var(--ss-surface-elevated)"
+                : "var(--ss-surface)",
+              color: "var(--ss-text-primary)",
+            }}
+            className="ss-tactile inline-flex h-9 w-9 items-center justify-center rounded-full border transition-all hover:border-[var(--ss-accent-cyan)] active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ss-accent-cyan)] md:hidden"
+          >
+            {mobileMenuOpen ? (
+              <X className="h-4 w-4" />
+            ) : (
+              <Menu className="h-4 w-4" />
+            )}
+          </button>
         </div>
       </div>
+
+      {/* Mobile Dropdown Drawer */}
+      {mobileMenuOpen && (
+        <nav
+          id="mobile-nav-drawer"
+          aria-label="Mobile navigation"
+          className="border-t px-4 py-3 md:hidden"
+          style={{
+            borderColor: "var(--ss-border)",
+            backgroundColor: "var(--ss-nav-bg)",
+          }}
+        >
+          <div className="mx-auto flex max-w-7xl flex-col gap-1.5">
+            {navLinks.map((item) => {
+              const isActive =
+                pathname === item.href ||
+                (item.href !== "/" && pathname.startsWith(item.href));
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  style={
+                    isActive
+                      ? {
+                          backgroundColor: "var(--ss-surface-elevated)",
+                          borderColor: "var(--ss-border)",
+                          color: "var(--ss-text-primary)",
+                        }
+                      : {
+                          color: "var(--ss-text-secondary)",
+                          borderColor: "transparent",
+                        }
+                  }
+                  className={`flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-sm font-medium transition-colors ${
+                    isActive
+                      ? "ss-nav-link-active"
+                      : "hover:bg-[var(--ss-surface)] hover:text-[var(--ss-text-primary)]"
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 rounded-full"
+                      style={{ backgroundColor: "var(--ss-accent-cyan)" }}
+                    />
+                  )}
+                </Link>
+              );
+            })}
+          </div>
+        </nav>
+      )}
     </header>
   );
 }
