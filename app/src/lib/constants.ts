@@ -33,6 +33,12 @@ export const DEMO_ARBITRATOR_PUBKEY =
 export const DEMO_TREASURY_PUBKEY =
   "Tr3asury11111111111111111111111111111111111";
 
+function resolveInrRate(rate?: number | null): number {
+  return typeof rate === "number" && Number.isFinite(rate) && rate > 0
+    ? rate
+    : USDC_INR_FALLBACK_RATE;
+}
+
 export function formatUsdc(rawAmount: number): string {
   const usdc = rawAmount / USDC_BASE_UNIT;
   return usdc.toLocaleString("en-US", {
@@ -43,10 +49,10 @@ export function formatUsdc(rawAmount: number): string {
 
 export function formatInrFromRaw(
   rawAmount: number,
-  rate = USDC_INR_FALLBACK_RATE
+  rate?: number | null
 ): string {
   const usdc = rawAmount / USDC_BASE_UNIT;
-  const inr = usdc * rate;
+  const inr = usdc * resolveInrRate(rate);
   return inr.toLocaleString("en-IN", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
@@ -55,10 +61,10 @@ export function formatInrFromRaw(
 
 export function formatInrFromUsdc(
   usdc: number | null | undefined,
-  rate = USDC_INR_FALLBACK_RATE
+  rate?: number | null
 ): string {
   const safeUsdc = typeof usdc === "number" && Number.isFinite(usdc) ? usdc : 0;
-  const inr = safeUsdc * rate;
+  const inr = safeUsdc * resolveInrRate(rate);
   return inr.toLocaleString("en-IN", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
@@ -85,5 +91,3 @@ export function calculateFeeBreakdown(
     feePercent: (feeBps / 100).toFixed(2),
   };
 }
-
-
