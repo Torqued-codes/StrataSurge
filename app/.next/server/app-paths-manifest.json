@@ -1,10 +1,5 @@
 {
-  "/api/ipfs/route": "app/api/ipfs/route.js",
-  "/_not-found/page": "app/_not-found/page.js",
   "/dashboard/page": "app/dashboard/page.js",
   "/escrow/new/page": "app/escrow/new/page.js",
-  "/escrow/[id]/page": "app/escrow/[id]/page.js",
-  "/arbitrator/page": "app/arbitrator/page.js",
-  "/vaults/page": "app/vaults/page.js",
   "/page": "app/page.js"
 }

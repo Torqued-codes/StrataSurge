@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useWallet } from "@solana/wallet-adapter-react";
-import { ArrowRight } from "lucide-react";
+import { Check, ChevronRight, Loader2 } from "lucide-react";
 import {
   DEMO_PROVIDER_PUBKEY,
   USDC_INR_FALLBACK_RATE,
@@ -11,7 +11,6 @@ import {
 } from "@/lib/constants";
 import { safePublicKey } from "@/lib/pda";
 import { CreateEscrowInput } from "@/types/escrow";
-import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Card } from "@/components/ui/Card";
 import { useFxRate } from "@/context/FxRateContext";
@@ -32,6 +31,176 @@ interface CreateEscrowFormProps {
     inputAmount?: number;
   }) => void;
   headerIcon?: React.ReactNode;
+}
+
+interface SwipeLockButtonProps {
+  label: string;
+  confirmedLabel?: string;
+  loadingLabel?: string;
+  loading?: boolean;
+  onConfirm: () => Promise<void>;
+}
+
+function SwipeLockButton({
+  label,
+  confirmedLabel = "Transaction Confirmed",
+  loadingLabel = "Locking in Vault...",
+  loading = false,
+  onConfirm,
+}: SwipeLockButtonProps) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const draggingRef = useRef(false);
+  const startXRef = useRef(0);
+  const offsetRef = useRef(0);
+  const triggeredRef = useRef(false);
+
+  const [dragX, setDragX] = useState(0);
+  const [maxDrag, setMaxDrag] = useState(0);
+  const [trackWidth, setTrackWidth] = useState(0);
+  const [completed, setCompleted] = useState(false);
+
+  const knobSize = 48;
+  const padding = 6;
+
+  const measureTrack = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const width = track.clientWidth;
+    setTrackWidth(width);
+    setMaxDrag(Math.max(0, width - knobSize - padding * 2));
+  }, []);
+
+  useEffect(() => {
+    measureTrack();
+    window.addEventListener("resize", measureTrack);
+    return () => window.removeEventListener("resize", measureTrack);
+  }, [measureTrack]);
+
+  useEffect(() => {
+    if (!loading && completed) {
+      const timer = window.setTimeout(() => {
+        setCompleted(false);
+        setDragX(0);
+        offsetRef.current = 0;
+        triggeredRef.current = false;
+      }, 900);
+      return () => window.clearTimeout(timer);
+    }
+  }, [loading, completed]);
+
+  const executeConfirm = useCallback(async () => {
+    if (triggeredRef.current && loading) return;
+    triggeredRef.current = true;
+    setCompleted(true);
+    try {
+      await onConfirm();
+    } catch {
+      triggeredRef.current = false;
+      setCompleted(false);
+      offsetRef.current = 0;
+      setDragX(0);
+    }
+  }, [loading, onConfirm]);
+
+  const finishDrag = useCallback(async () => {
+    if (!draggingRef.current) return;
+    draggingRef.current = false;
+
+    const threshold = maxDrag * 0.78;
+    if (maxDrag > 0 && offsetRef.current >= threshold && !triggeredRef.current) {
+      offsetRef.current = maxDrag;
+      setDragX(maxDrag);
+      await executeConfirm();
+      return;
+    }
+
+    offsetRef.current = 0;
+    setDragX(0);
+  }, [executeConfirm, maxDrag]);
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (loading || completed) return;
+    measureTrack();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    draggingRef.current = true;
+    startXRef.current = e.clientX - offsetRef.current;
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!draggingRef.current || loading || completed) return;
+    const next = Math.min(Math.max(0, e.clientX - startXRef.current), maxDrag);
+    offsetRef.current = next;
+    setDragX(next);
+  };
+
+  const progress = maxDrag > 0 ? Math.min(1, dragX / maxDrag) : 0;
+  const activeOffset = completed ? maxDrag : dragX;
+  const innerWidth = Math.max(1, trackWidth - padding * 2);
+
+  return (
+    <div
+      ref={trackRef}
+      role="button"
+      tabIndex={loading ? -1 : 0}
+      aria-disabled={loading}
+      aria-label={label}
+      onKeyDown={(e) => {
+        if (loading || completed) return;
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          offsetRef.current = maxDrag;
+          setDragX(maxDrag);
+          void executeConfirm();
+        }
+      }}
+      className={`relative flex h-[60px] w-full select-none items-center rounded-full border border-[#3BA7F2]/35 bg-[#121215] p-1.5 overflow-hidden shadow-sm ${
+        loading ? "cursor-not-allowed opacity-80" : "cursor-pointer"
+      }`}
+    >
+      {/* Fill trail */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-1.5 left-1.5 rounded-full bg-[#C6F432]/25"
+        style={{
+          width: `${Math.min(100, ((activeOffset + knobSize) / innerWidth) * 100)}%`,
+          transition: draggingRef.current ? "none" : "width 220ms ease-out",
+        }}
+      />
+
+      {/* Centered label */}
+      <span
+        className="pointer-events-none w-full pl-12 pr-4 text-center text-sm font-medium tracking-normal text-[#F4F4F5] transition-opacity"
+        style={{
+          opacity:
+            completed || loading ? 0.95 : Math.max(0.18, 1 - progress * 1.15),
+        }}
+      >
+        {loading ? loadingLabel : completed ? confirmedLabel : label}
+      </span>
+
+      {/* Circular > knob */}
+      <div
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={() => void finishDrag()}
+        onPointerCancel={() => void finishDrag()}
+        style={{
+          transform: `translateX(${activeOffset}px)`,
+          transition: draggingRef.current ? "none" : "transform 220ms ease-out",
+          touchAction: "none",
+        }}
+        className="absolute left-1.5 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#C6F432] text-[#0B0B0C] shadow-md"
+      >
+        {loading ? (
+          <Loader2 className="h-5 w-5 animate-spin" />
+        ) : completed ? (
+          <Check className="h-5 w-5 stroke-[2.5]" />
+        ) : (
+          <ChevronRight className="h-5 w-5 stroke-[2.5]" />
+        )}
+      </div>
+    </div>
+  );
 }
 
 export function CreateEscrowForm({
@@ -126,8 +295,7 @@ export function CreateEscrowForm({
     );
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const submitEscrow = useCallback(async () => {
     setError(null);
 
     if (!safePublicKey(provider)) {
@@ -168,6 +336,20 @@ export function CreateEscrowForm({
     } finally {
       setSubmitting(false);
     }
+  }, [
+    amountUsdc,
+    deadlineDays,
+    description,
+    onCreate,
+    provider,
+    publicKey,
+    router,
+    title,
+  ]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await submitEscrow();
   };
 
   const nextCurrency =
@@ -335,17 +517,13 @@ export function CreateEscrowForm({
           </div>
         )}
 
-        <Button
-          type="submit"
-          size="lg"
+        <SwipeLockButton
+          label={`Swipe to Lock ${amountUsdc.toFixed(2)} USDC`}
+          loadingLabel="Locking in Vault..."
           loading={submitting}
-          className="w-full"
-        >
-          Lock {amountUsdc.toFixed(2)} USDC in Atomic Vault
-          <ArrowRight className="h-4 w-4" />
-        </Button>
+          onConfirm={submitEscrow}
+        />
       </form>
     </Card>
   );
 }
-
