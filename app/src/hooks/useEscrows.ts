@@ -195,6 +195,9 @@ type AnchorEscrowAccount = Record<string, unknown> & {
   vault_bump?: number;
 };
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type AnchorMethodsClient = Record<string, (...args: unknown[]) => any>;
+
 function asPublicKey(value: unknown): PublicKey | null {
   if (value instanceof PublicKey) return value;
   if (typeof value !== "string") return null;
@@ -319,8 +322,9 @@ export function useEscrows() {
     const config = await accountNamespace.protocolConfig?.fetchNullable(configPda);
 
     if (!config) {
+      const methods = program.methods as unknown as AnchorMethodsClient;
       try {
-        await program.methods
+        await methods
           .initializeConfig(PROTOCOL_FEE_BPS)
           .accountsPartial({
             admin: client,
@@ -384,47 +388,52 @@ export function useEscrows() {
     try {
       const local = readMetadata();
       const metadataByPublicKey = new Map(local.map((item) => [item.publicKey, item]));
-      const escrowAccountNs = currentProgram.account.escrowState as unknown as {
-        all: (
-          filters?: Array<{ memcmp: { offset: number; bytes: string } }>
-        ) => Promise<Array<{ publicKey: PublicKey; account: AnchorEscrowAccount }>>;
-        fetchMultiple: (
-          pubkeys: PublicKey[]
-        ) => Promise<Array<AnchorEscrowAccount | null>>;
+      const accountNamespace = currentProgram.account as unknown as {
+        escrowState?: {
+          all: (
+            filters?: Array<{ memcmp: { offset: number; bytes: string } }>
+          ) => Promise<Array<{ publicKey: PublicKey; account: AnchorEscrowAccount }>>;
+          fetchMultiple: (
+            pubkeys: PublicKey[]
+          ) => Promise<Array<AnchorEscrowAccount | null>>;
+        };
       };
+      const escrowAccountNs = accountNamespace.escrowState;
 
       const rowMap = new Map<string, { publicKey: PublicKey; account: AnchorEscrowAccount }>();
 
-      if (activeWallet) {
-        const [clientRows, providerRows] = await Promise.all([
-          escrowAccountNs
-            .all([{ memcmp: { offset: 8, bytes: activeWallet } }])
-            .catch(() => []),
-          escrowAccountNs
-            .all([{ memcmp: { offset: 40, bytes: activeWallet } }])
-            .catch(() => []),
-        ]);
+      if (escrowAccountNs) {
+        if (activeWallet) {
+          const [clientRows, providerRows] = await Promise.all([
+            escrowAccountNs
+              .all([{ memcmp: { offset: 8, bytes: activeWallet } }])
+              .catch(() => []),
+            escrowAccountNs
+              .all([{ memcmp: { offset: 40, bytes: activeWallet } }])
+              .catch(() => []),
+          ]);
 
-        for (const row of [...clientRows, ...providerRows]) {
-          rowMap.set(row.publicKey.toBase58(), row);
-        }
-      }
-
-      const missingTrackedKeys = Array.from(trackedPdas)
-        .filter((pda) => !rowMap.has(pda))
-        .map((pda) => safePublicKey(pda))
-        .filter((pk): pk is PublicKey => pk !== null);
-
-      if (missingTrackedKeys.length > 0 && typeof escrowAccountNs.fetchMultiple === "function") {
-        const fetchedAccounts = await escrowAccountNs
-          .fetchMultiple(missingTrackedKeys)
-          .catch(() => []);
-        fetchedAccounts.forEach((account, idx) => {
-          if (account) {
-            const pk = missingTrackedKeys[idx];
-            rowMap.set(pk.toBase58(), { publicKey: pk, account });
+          for (const row of [...clientRows, ...providerRows]) {
+            rowMap.set(row.publicKey.toBase58(), row);
           }
-        });
+        }
+
+        const missingTrackedKeys = Array.from(trackedPdas)
+          .filter((pda) => !rowMap.has(pda))
+          .map((pda) => safePublicKey(pda))
+          .filter((pk): pk is PublicKey => pk !== null);
+
+        if (missingTrackedKeys.length > 0 && typeof escrowAccountNs.fetchMultiple === "function") {
+          const fetchedAccounts = await escrowAccountNs
+            .fetchMultiple(missingTrackedKeys)
+            .catch(() => []);
+          fetchedAccounts.forEach((account, idx) => {
+            if (account) {
+              const pk = missingTrackedKeys[idx];
+              rowMap.set(pk.toBase58(), { publicKey: pk, account });
+            }
+          });
+        }
       }
 
       const now = Math.floor(Date.now() / 1000);
@@ -517,6 +526,7 @@ export function useEscrows() {
       }
 
       const { pda: configPda } = await ensureProtocolConfig();
+      const methods = program.methods as unknown as AnchorMethodsClient;
       const escrowIdNum = Math.floor(Date.now() % 900000000);
       const [escrowPda, bump] = getEscrowStatePda(client, escrowIdNum);
       const [vaultPda, vaultBump] = getVaultPda(escrowPda);
@@ -532,9 +542,7 @@ export function useEscrows() {
 
       let txSignature: string;
       try {
-        // Build transaction and simulate against our configured Devnet RPC first
-        // so any Anchor program error is surfaced directly instead of Phantom's generic warning.
-        const tx = await program.methods
+        const tx = await methods
           .createEscrow(
             new BN(escrowIdNum),
             new BN(amountRaw),
@@ -663,9 +671,10 @@ export function useEscrows() {
       }
 
       const { pda: configPda } = await ensureProtocolConfig();
+      const methods = program.methods as unknown as AnchorMethodsClient;
       let txSignature: string;
       try {
-        txSignature = await program.methods
+        txSignature = await methods
           .submitDeliverable(encrypted.deliverableHash, padded, keyLen)
           .accountsPartial({
             provider: client,
@@ -720,6 +729,7 @@ export function useEscrows() {
       }
 
       const { pda: configPda, config } = await ensureProtocolConfig();
+      const methods = program.methods as unknown as AnchorMethodsClient;
       const escrowPk = new PublicKey(target.publicKey);
       const vaultPda = getVaultPda(escrowPk)[0];
       const providerPk = new PublicKey(target.provider);
@@ -742,7 +752,7 @@ export function useEscrows() {
 
       let txSignature: string;
       try {
-        txSignature = await program.methods
+        txSignature = await methods
           .approveAndUnlock()
           .accountsPartial({
             client,
@@ -803,6 +813,7 @@ export function useEscrows() {
       }
 
       const { pda: configPda } = await ensureProtocolConfig();
+      const methods = program.methods as unknown as AnchorMethodsClient;
       const escrowPk = new PublicKey(target.publicKey);
       const vaultPda = getVaultPda(escrowPk)[0];
       const clientUsdc = getAssociatedTokenAddressSync(USDC_MINT, client);
@@ -815,7 +826,7 @@ export function useEscrows() {
 
       let txSignature: string;
       try {
-        txSignature = await program.methods
+        txSignature = await methods
           .cancelExpiredEscrow()
           .accountsPartial({
             client,
@@ -874,9 +885,10 @@ export function useEscrows() {
         throw new Error("A dispute can only be raised after deliverable submission.");
       }
 
+      const methods = program.methods as unknown as AnchorMethodsClient;
       let txSignature: string;
       try {
-        txSignature = await program.methods
+        txSignature = await methods
           .raiseDispute()
           .accountsPartial({
             caller,
@@ -931,6 +943,7 @@ export function useEscrows() {
       if (!target) throw new Error("Escrow not found.");
 
       const { pda: configPda, config } = await ensureProtocolConfig();
+      const methods = program.methods as unknown as AnchorMethodsClient;
       const configuredArbitrator = asPublicKey(config.arbitrator);
       if (!configuredArbitrator || !configuredArbitrator.equals(arbitrator)) {
         throw new Error("The connected wallet is not the configured Devnet arbitrator for this escrow.");
@@ -971,7 +984,7 @@ export function useEscrows() {
 
       let txSignature: string;
       try {
-        txSignature = await program.methods
+        txSignature = await methods
           .resolveDispute(new BN(rawProviderAward), new BN(clientRefund), input.releaseKey)
           .accountsPartial({
             arbitrator,
