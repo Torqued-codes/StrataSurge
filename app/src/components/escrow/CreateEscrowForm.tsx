@@ -59,8 +59,8 @@ function SwipeLockButton({
   const [trackWidth, setTrackWidth] = useState(0);
   const [completed, setCompleted] = useState(false);
 
-  const knobSize = 48;
-  const padding = 6;
+  const knobSize = 56;
+  const padding = 2;
 
   const measureTrack = useCallback(() => {
     const track = trackRef.current;
@@ -133,9 +133,8 @@ function SwipeLockButton({
     setDragX(next);
   };
 
-  const progress = maxDrag > 0 ? Math.min(1, dragX / maxDrag) : 0;
   const activeOffset = completed ? maxDrag : dragX;
-  const innerWidth = Math.max(1, trackWidth - padding * 2);
+  const displayText = loading ? loadingLabel : completed ? confirmedLabel : label;
 
   return (
     <div
@@ -153,29 +152,34 @@ function SwipeLockButton({
           void executeConfirm();
         }
       }}
-      className={`relative flex h-[60px] w-full select-none items-center rounded-full border border-[#3BA7F2]/35 bg-[#121215] p-1.5 overflow-hidden shadow-sm ${
+      style={{ WebkitTapHighlightColor: "transparent" }}
+      className={`relative flex h-[60px] w-full select-none items-center rounded-full border border-[#3BA7F2]/35 bg-[#121215] p-0.5 overflow-hidden shadow-sm outline-none ${
         loading ? "cursor-not-allowed opacity-80" : "cursor-pointer"
       }`}
     >
-      {/* Fill trail */}
+      {/* Solid lime fill trail with clipped dark label */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-1.5 left-1.5 rounded-full bg-[#C6F432]/25"
+        className="pointer-events-none absolute inset-y-0 left-0 z-10 overflow-hidden rounded-full bg-[#C6F432]"
         style={{
-          width: `${Math.min(100, ((activeOffset + knobSize) / innerWidth) * 100)}%`,
+          width: `${Math.min(
+            100,
+            ((activeOffset + knobSize + padding) / Math.max(1, trackWidth)) * 100
+          )}%`,
           transition: draggingRef.current ? "none" : "width 220ms ease-out",
         }}
-      />
-
-      {/* Centered label */}
-      <span
-        className="pointer-events-none w-full pl-12 pr-4 text-center text-sm font-medium tracking-normal text-[#F4F4F5] transition-opacity"
-        style={{
-          opacity:
-            completed || loading ? 0.95 : Math.max(0.18, 1 - progress * 1.15),
-        }}
       >
-        {loading ? loadingLabel : completed ? confirmedLabel : label}
+        <span
+          className="flex h-full items-center justify-center pl-14 pr-4 text-center text-sm font-semibold tracking-normal text-[#0B0B0C]"
+          style={{ width: trackWidth || "100%" }}
+        >
+          {displayText}
+        </span>
+      </div>
+
+      {/* Light label over dark track */}
+      <span className="pointer-events-none relative z-0 w-full pl-14 pr-4 text-center text-sm font-medium tracking-normal text-[#F4F4F5]">
+        {displayText}
       </span>
 
       {/* Circular > knob */}
@@ -188,8 +192,9 @@ function SwipeLockButton({
           transform: `translateX(${activeOffset}px)`,
           transition: draggingRef.current ? "none" : "transform 220ms ease-out",
           touchAction: "none",
+          WebkitTapHighlightColor: "transparent",
         }}
-        className="absolute left-1.5 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#C6F432] text-[#0B0B0C] shadow-md"
+        className="absolute left-0.5 z-20 flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#C6F432] text-[#0B0B0C] shadow-md outline-none ring-0 focus:outline-none focus:ring-0"
       >
         {loading ? (
           <Loader2 className="h-5 w-5 animate-spin" />
